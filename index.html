@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Stripping ve water test</title>
-<meta name="claude:search" content="Turkish interactive study chapter on MARPOL Annex II regulation 12 stripping limits and the Appendix 5 water performance test for chemical tankers. The reader moves sliders on a cargo tank cross-section, looks up residue limits by build date, steps through the test and answers scored questions. Petrol and white layout with orange residue. Also: exam prep app, tank stripping simulator.">
+<meta name="claude:search" content="Turkish interactive study chapter on MARPOL Annex II regulation 12 stripping limits and the Appendix 5 water performance test for chemical tankers. The reader moves sliders on a cargo tank cross-section, reads the current 75 litre limit, steps through the test and answers scored questions. Petrol and white layout with orange residue. Also: exam prep app, tank stripping simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d3b45">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
@@ -51,8 +51,7 @@ header .bar{background:#062229}
 dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:600;padding-right:18px}dt span{display:block;font-weight:400;color:var(--soft);font-size:15px}dd{max-width:none}
 ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
-.span{display:grid;grid-template-columns:1fr 1.7fr 1.5fr;gap:4px;margin:18px 0}
-.span div{background:var(--bg);padding:12px;border-top:8px solid var(--line)}.span div.on{border-color:var(--res)}.span b{display:block}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px}.when div{border-top:8px solid var(--line);padding:12px 12px 0 0}.when .on{border-color:var(--res)}.when b{display:block;font-size:20px}
 .cond{list-style:none;padding:0}.cond li{padding-left:92px;position:relative}.cond li::before{content:attr(data-s);position:absolute;left:0;font-weight:600}
 .cond li.no,.no{color:var(--res)}
 .q{border-top:1px solid var(--line);padding:22px 0;max-width:860px!important;margin:0!important}
@@ -62,7 +61,7 @@ ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
 .pts{float:right;margin-left:12px;font-weight:600;color:var(--key)}
 a{color:var(--key)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
-@media(max-width:560px){.span{grid-template-columns:1fr}.cond li{padding-left:0}.cond li::before{position:static;display:block}}
+@media(max-width:560px){.cond li{padding-left:0}.cond li::before{position:static;display:block}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
 
@@ -79,7 +78,7 @@ a{color:var(--key)}
 </div></div>
 </header>
 
-<nav aria-label="Bölüm içi"><a href="#terimler">Terimler</a><a href="#sinirlar">Reg. 12 sınırları</a><a href="#toplam">Toplam nasıl bulunur</a><a href="#kosullar">Test koşulları</a><a href="#islem">Test adımları</a><a href="#gemide">Gemideki belge</a><a href="#sorular">Sorular</a><a href="#kayit">Kayıt ve kaynak</a></nav>
+<nav aria-label="Bölüm içi"><a href="#terimler">Terimler</a><a href="#sinirlar">Reg. 12 sınırı</a><a href="#toplam">Toplam nasıl bulunur</a><a href="#kosullar">Test koşulları</a><a href="#islem">Test adımları</a><a href="#gemide">Gemideki belge</a><a href="#sorular">Sorular</a><a href="#kayit">Kayıt ve kaynak</a></nav>
 
 <section id="terimler">
 <h2>Önce kuralın kullandığı kelimeler</h2>
@@ -100,46 +99,37 @@ a{color:var(--key)}
 </section>
 
 <section id="sinirlar">
-<h2>Sınırı geminin inşa tarihi belirler</h2>
+<h2>Güncel sınır: her tankta en fazla 75 litre</h2>
 <div class="two"><div>
-<p>Reg. 12'nin ilk üç paragrafı aynı cümleyi üç farklı yaş grubu için kurar. Her gemide öyle bir pompa ve boru düzeni bulunmalıdır ki, ilgili kategoriyi taşımaya sertifikalı <b>her bir tank</b>, tankın içinde ve ona bağlı hatta belirtilen miktardan fazla artık bırakmasın. Sınır geminin tamamı için değil, tank başınadır.</p>
-<p><b>Reg. 12.1</b> 1 Temmuz 1986'dan önce inşa edilen gemilere uygulanır. X veya Y için sınır 300 litre, Z için 900 litredir.</p>
-<p><b>Reg. 12.2</b> 1 Temmuz 1986'da veya sonrasında, ama 1 Ocak 2007'den önce inşa edilen gemilere uygulanır. X veya Y için sınır 100 litre, Z için 300 litredir.</p>
-<p><b>Reg. 12.3</b> 1 Ocak 2007'de veya sonrasında inşa edilen gemilere uygulanır. X, Y ve Z arasında artık fark yoktur; hepsi için sınır 75 litredir. Örneğin 2010 yapımı bir kimyasal tanker bu gruptadır. Ölçüt omurga tarihi olduğu için, kendi geminin kesin tarihini gemi belgelerinden teyit et.</p>
-<p>Üç paragraf da aynı cümleyle biter: Appendix 5'e göre bir performans testi (performance test) yapılır.</p>
-<p><b>Reg. 12.4</b> dar bir istisnadır. 1 Ocak 2007'den önce inşa edilmiş, <b>kimyasal tanker olmayan</b> ve Z kategorisi için 12.1 veya 12.2'deki düzeni karşılayamayan gemiye litre sınırı uygulanmaz. Tank uygulanabilir en son noktaya kadar (to the most practicable extent) boşaltılırsa kurala uyulmuş sayılır. X ve Y için böyle bir kolaylık yazmaz.</p>
+<p><b>Reg. 12.3</b>'e göre gemide öyle bir pompa ve boru düzeni bulunmalıdır ki, X, Y veya Z kategorisi madde taşımaya sertifikalı <b>her bir tank</b>, tankın içinde ve ona bağlı hatta 75 litreden fazla artık bırakmasın. Sınır geminin tamamı için değil, tank başınadır. X, Y ve Z arasında fark yoktur.</p>
+<p>Bu kural, yenilenmiş Annex II ile geldi. IMO metni 15 Ekim 2004'te kabul etti (adopted), metin 1 Ocak 2007'de yürürlüğe girdi (entered into force). 75 litre, 1 Ocak 2007'de veya sonrasında inşa edilen gemilere uygulanır. Ölçüt teslim tarihi değil, omurga tarihidir.</p>
+<p>Kurala uyulduğu, Appendix 5'e göre yapılan bir performans testiyle (performance test) gösterilir.</p>
 <p><b>Reg. 12.5</b> testin iki şartını koyar: testi İdare onaylar ve testte su kullanılır.</p>
+<p class="src">Daha önce inşa edilmiş gemilerin sınırı farklıdır. Öyle bir gemiye katılırsan geminin P&amp;A Manual'ına bak.</p>
 </div>
 <div class="tool">
-<h3 style="margin-top:0">Hangi sınır uygulanır?</h3>
-<label for="kd">Omurganın kızağa konduğu tarih</label><input type="date" id="kd" min="1960-01-01" max="2030-12-31">
-<div class="btns" style="margin-top:0"><button data-kd="1986-06-30">30.06.1986</button><button data-kd="1986-07-01">01.07.1986</button><button data-kd="2006-12-31">31.12.2006</button><button data-kd="2007-01-01">01.01.2007</button></div>
-<label for="ty">Gemi tipi</label><select id="ty"><option value="c">Kimyasal tanker</option><option value="o">Kimyasal tanker değil</option></select>
-<label for="ct">Tankın sertifikalı olduğu kategori</label><select id="ct"><option>X</option><option>Y</option><option>Z</option></select>
-<label class="check" id="cmw"><input type="checkbox" id="cm"> Gemi, Z için pompa ve boru düzeni şartını karşılayamıyor</label>
-<div class="num" id="lim"></div><p id="limt" aria-live="polite"></p>
-<p class="src">Araç yalnızca Reg. 12.1–12.4'ü uygular; Annex II'deki muafiyetleri (Reg. 4 gibi) hesaba katmaz.</p>
+<div class="num">75 L</div>
+<p>X, Y ve Z için, tank ve bağlı hat toplamı</p>
+<div class="when"><div><b>15 Ekim 2004</b>Kabul edildi, MEPC.118(52)</div><div class="on"><b>1 Ocak 2007</b>Yürürlüğe girdi; bu tarihte ve sonrasında inşa edilen gemilere uygulanır</div></div>
 </div></div>
-<div class="span" id="era"></div>
-<p class="src">Kaynak: MEPC.118(52), Annex II Reg. 12.1–12.5 ve Reg. 1.14.1.</p>
+<p class="src">Kaynak: MEPC.118(52), karar metni par. 3; Annex II Reg. 12.3, 12.5 ve Reg. 1.14.1.</p>
 <h3>Reg. 12'nin kalan paragrafları</h3>
-<p>Reg. 12.6–12.10 su altı deşarj çıkışını (underwater discharge outlet) düzenler: X, Y veya Z taşımaya sertifikalı gemide bulunmalıdır, ancak 2007'den önce inşa edilip Z taşımaya sertifikalı gemide zorunlu değildir. Konumu ve çap formülü Bölüm 4'ün, yani deniz deşarjının konusudur. Reg. 12.11'e göre Annex II ayrı bir slop tank (yıkama suyu ve artık toplama tankı) zorunlu tutmaz; bazı yıkama usullerinde gerekebilir ve kargo tankları bu amaçla kullanılabilir.</p>
+<p>Reg. 12.6–12.10 su altı deşarj çıkışını (underwater discharge outlet) düzenler: X, Y veya Z taşımaya sertifikalı gemide bulunmalıdır. Konumu ve çap formülü Bölüm 4'ün, yani deniz deşarjının konusudur. Reg. 12.11'e göre Annex II ayrı bir slop tank (yıkama suyu ve artık toplama tankı) zorunlu tutmaz; bazı yıkama usullerinde gerekebilir ve kargo tankları bu amaçla kullanılabilir.</p>
 </section>
 
 <section id="toplam">
 <h2>Testte ölçülen miktar nasıl toplanır</h2>
 <div class="two"><div>
-<p>Appendix 5'in amacı, kargo pompa sisteminin verimini sınayacak usulü vermektir (par. 1.1.1). Bir tankın pompa sisteminin Reg. 12.1, 12.2 veya 12.3'ü karşılayıp karşılamadığı bu testle belirlenir. Ölçülen stripping quantity, her tank için geminin Manual'ına yazılır (par. 1.2.1).</p>
+<p>Appendix 5'in amacı, kargo pompa sisteminin verimini sınayacak usulü vermektir (par. 1.1.1). Bir tankın pompa sisteminin Reg. 12.3'ü karşılayıp karşılamadığı bu testle belirlenir. Ölçülen stripping quantity, her tank için geminin Manual'ına yazılır (par. 1.2.1).</p>
 <p>Her tankın ayrı ayrı test edilmesi her zaman gerekmez. İdare, bir tankta bulunan değeri <b>benzer</b> bir tank için de kullanabilir; ama o tanktaki pompa sisteminin benzer olduğuna ve düzgün çalıştığına ikna olmalıdır (par. 1.2.2).</p>
 <p>Su, par. 3.2.4'e göre dört yerden toplanır: emme noktası ve çevresi, tank dibinde sıvının hapsolduğu yerler, kargo pompasının en alt dreni (low point drain) ve manifold vanasına kadar hattın bütün alt drenleri. Kaynak bu listeyi "inter alia", yani "bunlarla sınırlı olmamak üzere" diye verir. Toplam hacim o tankın stripping quantity değeridir (par. 3.2.5).</p>
-<h3>50 litrelik tolerans kimin için?</h3>
-<p>Par. 2.2, Reg. 12.1 ve 12.2 için tank başına 50 litre tolerans kabul eder. Reg. 12.3 bu cümlede <b>yer almaz</b>. Bu yüzden 1 Ocak 2007 ve sonrası bir gemide 76 litre bile sınırın üstündedir.</p>
+<h3>Tolerans var mı?</h3>
+<p>Hayır. Appendix 5, 75 litrelik sınır için tolerans vermez. Testte 76 litre ölçülürse sınır aşılmıştır.</p>
 <h3>Ortak pompa veya hat</h3>
 <p>Birkaç tank aynı pompayı veya hattı kullanıyorsa, ortak sistemdeki su tanklara <b>eşit</b> bölünebilir (par. 3.2.6). Bunun şartı, onaylı Manual'da şu işletme kısıtlamasının yazmasıdır: gruptaki tanklar art arda tahliye edilirken, gruptaki bütün tanklar boşalana kadar pompa veya hat yıkanmaz.</p>
 </div>
 <div class="tool">
 <h3 style="margin-top:0">Ölçümü kendin hesapla</h3>
-<label for="pr">Geminin sınırı</label><select id="pr"><option value="75">Reg. 12.3: X/Y/Z, 75 L</option><option value="100">Reg. 12.2: X/Y, 100 L</option><option value="300z">Reg. 12.2: Z, 300 L</option><option value="300">Reg. 12.1: X/Y, 300 L</option><option value="900">Reg. 12.1: Z, 900 L</option></select>
 <div id="calc"></div>
 <div class="num" id="sum"></div>
 <div class="bar"><i id="cbar"></i><em id="cl"></em></div>
@@ -221,10 +211,11 @@ a{color:var(--key)}
 <script>{
 const $=i=>document.getElementById(i),KEY='zabit.h5b2';
 const fmt=n=>(Math.round(n*10)/10).toLocaleString('tr-TR');
-const DEF={h:[20,10,15,20],kd:'2010-01-01',ty:'c',ct:'Y',cm:false,pr:'75',c:[30,15,24,36],n:1,rest:false,tr:1.5,li:0.5,kp:100,step:0,q:{},o:{},note:''};
+const DEF={v:2,h:[20,10,15,20],c:[30,15,24,36],n:1,rest:false,tr:1.5,li:0.5,kp:100,step:0,q:{},o:{},note:''};
 let S=structuredClone(DEF);
 const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
 function merge(d){const r=structuredClone(DEF);if(valid(d))for(const k in DEF){const a=DEF[k],b=d[k];if(b!=null&&typeof a===typeof b&&Array.isArray(a)===Array.isArray(b)&&(!Array.isArray(a)||(b.length===a.length&&b.every(Number.isFinite)))&&(typeof b!=='number'||Number.isFinite(b)))r[k]=b}
+ /* v2: 2. ve 7. soru değişti, eski cevapları silinir */ if(!valid(d)||d.v!==2){r.q={...r.q};delete r.q[1];delete r.q[6]}r.v=2;
  r.step=Math.max(0,Math.min(4,r.step|0));r.n=Math.max(1,Math.min(6,r.n|0));return r}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 
@@ -245,21 +236,10 @@ function drawTank(){const v=S.h;$('tank').innerHTML=vessel(
  const t=v.reduce((a,b)=>a+b,0);$('hbar').style.width=Math.min(100,t/1.5)+'%';
  $('hv').textContent=`Toplam ${fmt(t)} L. `+(t<=75?`2007 ve sonrası bir gemi için sınırın içinde; ${fmt(75-t)} L pay var.`:`Sınır ${fmt(t-75)} L aşıldı. Tek tek hiçbiri 75 L olmasa da toplam uygun değil.`)}
 
-/* sınır aracı */
-function limit(){const {kd,ty,ct,cm}=S,e=kd<'1986-07-01'?1:kd<'2007-01-01'?2:3,x=ty==='o'&&ct==='Z'&&e<3;
- $('cmw').hidden=!x;$('cmw').style.display=x?'':'none';
- const L={1:ct==='Z'?900:300,2:ct==='Z'?300:100,3:75}[e];let t;
- if(!/^\d{4}-\d\d-\d\d$/.test(kd)){$('lim').textContent='–';$('limt').textContent='Önce geçerli bir omurga tarihi gir.';return}
- if(x&&cm){$('lim').textContent='Litre sınırı yok';t='Reg. 12.4 uygulanır. Tank uygulanabilir en son noktaya kadar boşaltılırsa kurala uyulmuş sayılır.'}
- else{$('lim').textContent=L+' L';t=`Reg. 12.${e} uygulanır. `+(e<3?`Testte tank başına 50 L tolerans kabul edilir (App. 5 par. 2.2), yani ölçülen değer en fazla ${L+50} L olabilir.`:'Bu paragraf için 50 L tolerans yoktur.');
-  if(ty==='o'&&ct!=='Z'&&e<3)t+=' Appendix 4\'teki özet tablo, 2007 öncesi "Other ships" satırında X ve Y için N/A yazar; Reg. 12.4 istisnası da yalnızca Z içindir.'}
- $('limt').textContent=t;
- $('era').innerHTML=[['Reg. 12.1','1 Temmuz 1986 öncesi','X/Y 300 L, Z 900 L'],['Reg. 12.2','1 Temmuz 1986 – 31 Aralık 2006','X/Y 100 L, Z 300 L'],['Reg. 12.3','1 Ocak 2007 ve sonrası','X/Y/Z 75 L']].map((a,i)=>`<div class="${i+1===e?'on':''}"><b>${a[0]}${i+1===e?', seçili gemi':''}</b>${a[1]}<b>${a[2]}</b></div>`).join('')}
-
 /* ölçüm hesabı */
-function calc(){const L=parseInt(S.pr),tol=S.pr==='75'?0:50,m=L+tol,ok=S.n===1||S.rest,n=ok?S.n:1,[a,b,c,d]=S.c,s=a+b+(c+d)/n,max=m*1.4;
- $('sum').textContent=fmt(s)+' L';$('cbar').style.width=Math.min(100,s/max*100)+'%';const e=$('cl');e.className='l';e.style.left=m/max*100+'%';e.textContent=tol?`${L} + 50 L`:'75 L';
- $('cv').textContent=(s<=L?'Sınırın içinde.':s<=m?`${L} L aşıldı, ama 50 L toleransın içinde olduğu için kabul edilir.`:'Kabul edilmez.')+(S.n>1&&!S.rest?' Manual kısıtlaması olmadığı için ortak hat bölünmedi.':'')}
+function calc(){const L=75,ok=S.n===1||S.rest,n=ok?S.n:1,[a,b,c,d]=S.c,s=a+b+(c+d)/n,max=140;
+ $('sum').textContent=fmt(s)+' L';$('cbar').style.width=Math.min(100,s/max*100)+'%';const e=$('cl');e.className='l';e.style.left=L/max*100+'%';e.textContent='75 L';
+ $('cv').textContent=(s<=L?'Sınırın içinde.':`Kabul edilmez, sınır ${fmt(s-L)} L aşıldı.`)+(S.n>1&&!S.rest?' Manual kısıtlaması olmadığı için ortak hat bölünmedi.':'')}
 
 /* eğik su yüzeyi: taban boyu L, eğim t, alan A → çokgen */
 function wedge(x0,y0,len,deg,A){const t=Math.tan(Math.abs(deg)*Math.PI/180);let h0,h1,x=len;if(t<1e-6)h0=h1=A/len;else{h0=Math.sqrt(2*A*t);x=h0/t;h1=0;if(x>len){h0=A/len+t*len/2;h1=h0-t*len;x=len}}
@@ -295,13 +275,13 @@ function proc(anim){const s=S.step,to=s===1?80:0;cancelAnimationFrame(raf);
 
 /* sorular */
 const Q=[
-['Omurgası 2009\'da kızağa konmuş bir kimyasal tankerde, Z kategorisine sertifikalı bir tank için sınır nedir?',['900 L','300 L','75 L','Litre sınırı yoktur'],2,'Reg. 12.3, 1 Ocak 2007 ve sonrası gemilerde X, Y ve Z\'yi ayırmaz; hepsi için 75 L uygulanır.'],
-['Omurgası 1995\'te konmuş bir kimyasal tankerde Y kategorisi için su testi 140 L verdi. Sonuç kabul edilir mi?',['Hayır, sınır 100 L\'dir ve hiç aşılamaz','Evet, 100 L sınıra 50 L tolerans eklenir','Evet, sınır zaten 300 L\'dir','Hayır, sınır 75 L\'dir'],1,'Reg. 12.2\'de Y için sınır 100 L\'dir. App. 5 par. 2.2, 12.1 ve 12.2 için tank başına 50 L tolerans verir; 140 L, 150 L\'nin altındadır.'],
-['Omurgası 2012\'de konmuş bir gemide test 82 L verdi. Hangisi doğru?',['Kabul edilir, 125 L\'ye kadar tolerans var','Yalnızca Z için kabul edilir','İdare onaylamadan 100 L\'ye kadar geçerlidir','Kabul edilmez, 12.3 için tolerans yok'],3,'Tolerans cümlesi yalnızca 12.1 ve 12.2\'yi sayar. 12.3 gemisinde 82 L, 75 L sınırını aşar.'],
+['Omurgası 2009\'da kızağa konmuş bir kimyasal tankerde, Z kategorisine sertifikalı bir tank için sınır nedir?',['50 L','100 L','75 L','Litre sınırı yoktur'],2,'Reg. 12.3, 1 Ocak 2007 ve sonrası gemilerde X, Y ve Z\'yi ayırmaz; hepsi için 75 L uygulanır.'],
+['Bir tankta test sonucu şöyle: emme noktası 30 L, tank dibi 10 L, pompa dreni 15 L, hat drenleri 25 L. Ortak sistem yok. Sonuç nedir?',['Uygun, noktaların hiçbiri 75 L\'yi geçmiyor','Uygun değil, toplam 80 L','Uygun, yalnızca tanktaki 40 L sayılır','Uygun değil, her nokta için sınır 20 L\'dir'],1,'30 + 10 + 15 + 25 = 80 L. Sınır, tank ile bağlı hattın toplamına uygulanır (Reg. 12.3); pompa ve hat da sayılır.'],
+['Omurgası 2012\'de konmuş bir gemide test 82 L verdi. Hangisi doğru?',['Kabul edilir, küçük aşımlara tolerans var','Yalnızca Z için kabul edilir','Kaptan onaylarsa kabul edilir','Kabul edilmez, 75 L sınırı aşılmıştır'],3,'Reg. 12.3 sınırı 75 L\'dir ve Appendix 5 bu sınır için tolerans vermez.'],
 ['Reg. 12.3\'teki 75 litre hangi miktarı anlatır?',['Tankta ve bağlı hatta kalan toplam','Yalnızca tank dibinde kalan yük','Yalnızca pompada kalan yük','Gemideki bütün tankların toplamı'],0,'Metin "in the tank and its associated piping" der. Reg. 1.2\'ye göre associated piping, pompa ve filtreleri de kapsar. Sınır tank başınadır.'],
 ['Su testinde karşı basınç nerede ve ne kadar olmalıdır?',['Pompa çıkışında, en çok 100 kPa','Kargo tankının tahliye manifoldunda, en az 100 kPa','Emme noktasında, en az 10 kPa','Sahil tankında, tam 100 kPa'],1,'App. 5 par. 3.1.3: kargo tankının tahliye manifoldunda (unloading manifold) 100 kPa\'dan az olmayan karşı basınç.'],
 ['Test sırasında geminin duruşu için sınırlar hangisidir?',['Trim başa 3°, list 1°','Trim kıça 1°, list 3°','Trim kıça en fazla 3°, list en fazla 1°','Trim ve list sıfır olmalıdır'],2,'App. 5 par. 3.1.1. Ayrıca trim ve list, emme noktasına elverişli akış sağlamalıdır.'],
-['Reg. 12.4\'teki "most practicable extent" ölçütü hangi gemi içindir?',['Her 2007 öncesi kimyasal tanker','2007 öncesi, kimyasal tanker olmayan ve Z için düzeni karşılayamayan gemi','Bütün kategorilerde, 1986 öncesi her gemi','2007 sonrası küçük gemiler'],1,'Üç şart birlikte aranır: kimyasal tanker olmamak, 1 Ocak 2007\'den önce inşa edilmek ve Z için 12.1/12.2 düzenini karşılayamamak.'],
+['Reg. 12.3\'teki 75 L sınırı hangi gemilere uygulanır?',['2004\'ten sonra teslim edilen gemilere','1 Ocak 2007\'de veya sonrasında inşa edilen, yani omurgası konan gemilere','1 Ocak 2007\'den sonra teslim edilen gemilere','Yalnızca X kategorisi taşıyan gemilere'],1,'Kural 1 Ocak 2007\'de yürürlüğe girdi. Reg. 1.14.1\'e göre inşa tarihi, omurganın konduğu veya inşanın benzer aşamada olduğu tarihtir; teslim tarihi değildir.'],
 ['Performans testini kim onaylar ve testte ne kullanılır?',['İdare onaylar, su kullanılır','Terminal onaylar, taşınan yük kullanılır','Kaptan onaylar, su kullanılır','Yük sahibi onaylar, solvent kullanılır'],0,'Reg. 12.5: testler İdare tarafından onaylanır ve test ortamı sudur.'],
 ['Üç tank aynı hattı kullanıyor. Ortak hatta kalan su hangi şartla üçe bölünebilir?',['Tanklar aynı hacimdeyse','Her tank ayrı günde test edilirse','Hat her tanktan sonra yıkanırsa','Manual\'da, gruptaki tüm tanklar boşalana kadar pompa veya hattın yıkanmayacağı yazıyorsa'],3,'App. 5 par. 3.2.6. Kısıtlama onaylı Manual\'da yazmalıdır.'],
 ['Testten sonra hangi trim ve list kaydedilir?',['En büyük trim ve list','Yalnızca trim','Testte kullanılan en küçük elverişli trim ve list','Yükleme limanındaki trim ve list'],2,'App. 5 par. 3.1.2, "minimum favourable trim and list used during the water test" der.']];
@@ -324,26 +304,22 @@ function quiz(){$('qs').innerHTML=Q.map((_,i)=>`<div class="q" id="q${i}">${qhtm
 /* kontroller */
 const slider=(id,l,v,max)=>`<label for="${id}" class="r">${l} <output id="${id}o">${v} L</output></label><input type="range" id="${id}" min="0" max="${max}" value="${v}">`;
 function controls(){$('pts').innerHTML=names.map((n,i)=>slider('h'+i,`${i+1}. ${n}`,S.h[i],60)).join('');
- const mx=parseInt(S.pr)>=300?400:120;S.c=S.c.map(x=>Math.min(x,mx));
+ const mx=120;S.c=S.c.map(x=>Math.min(x,mx));
  $('calc').innerHTML=names.map((n,i)=>slider('c'+i,`V${'₁₂₃₄'[i]} ${n}`,S.c[i],mx)).join('')+`<label for="n" class="r">Ortak sistemi paylaşan tank sayısı (n) <output id="no">${S.n}</output></label><input type="range" id="n" min="1" max="6" value="${S.n}"><label class="check"><input type="checkbox" id="rest" ${S.rest?'checked':''}> Manual'da "grup boşalmadan yıkama yok" kısıtlaması yazıyor</label>`;
- for(const k of['kd','ty','ct','pr','tr','li','kp','note'])$(k).value=S[k];$('cm').checked=S.cm}
-function all(){controls();drawTank();limit();calc();cond();proc(false);quiz()}
+ for(const k of['tr','li','kp','note'])$(k).value=S[k]}
+function all(){controls();drawTank();calc();cond();proc(false);quiz()}
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
  if(/^h\d$/.test(i)){S.h[i[1]]=+t.value;$(i+'o').textContent=t.value+' L';drawTank()}
  else if(/^c\d$/.test(i)){S.c[i[1]]=+t.value;$(i+'o').textContent=t.value+' L';calc()}
  else if(i==='n'){S.n=+t.value;$('no').textContent=t.value;calc()}
  else if(i==='rest'){S.rest=t.checked;calc()}
- else if(i==='pr'){S.pr=t.value;controls();calc()}
- else if(['kd','ty','ct'].includes(i)){S[i]=t.value;limit()}
- else if(i==='cm'){S.cm=t.checked;limit()}
  else if(['tr','li','kp'].includes(i)){S[i]=+t.value;cond()}
  else if(i==='note')S.note=t.value;
  else if(t.dataset.o){S.o[t.dataset.o]={...oq(t.dataset.o),t:t.value}}
  else if(t.dataset.oc){const k=t.dataset.oc,o=oq(k);S.o[k]={...o,c:{...o.c,[t.dataset.k]:t.checked}};const p=$('oq'+k).querySelector('.pts');if(p)p.textContent=op(k)+'/2 puan';score()}
  else return;save()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.kd){S.kd=$('kd').value=d.kd;limit()}
- else if(b.id==='pn'){S.step=(S.step+1)%5;proc(true)}else if(b.id==='pp'){S.step=Math.max(0,S.step-1);proc(true)}
+ if(b.id==='pn'){S.step=(S.step+1)%5;proc(true)}else if(b.id==='pp'){S.step=Math.max(0,S.step-1);proc(true)}
  else if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
  else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
  else if(b.id==='again'){Q.forEach((_,i)=>{if(qp(i)!==null&&qp(i)<2)delete S.q[i]});O.forEach((_,i)=>{if(op(i)!==null&&op(i)<2)S.o[i]={t:oq(i).t}});quiz()}
