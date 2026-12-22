@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
@@ -28,8 +28,19 @@ header{background:var(--band);color:#fff;color-scheme:dark}
 header p{color:#dcebed}
 .where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding-inline:max(5vw - 12px,4px)}
-nav a{flex:none;padding:10px 12px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
 svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
 .tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
 label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
@@ -78,6 +89,9 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 @media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
 @keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.tw{overflow-x:auto;margin:14px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-weight:600}dl+.two{margin-top:22px}#av text{font-size:22px}
+.leg{margin-top:12px;font-size:16px}.leg li{margin-bottom:4px}
+
 </style></head><body>
 
 <header>
@@ -97,12 +111,12 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p class="verdict" id="dv" aria-live="polite" style="font-size:22px"></p><p id="dw"></p>
 </header>
 
-<nav aria-label="Bölüm içi"><a href="#neden">Neden limanda?</a><a href="#gerek">Ne zaman gerekir?</a><a href="#muaf">Kim muaf olur?</a><a href="#su">Ne kadar su?</a><a href="#yikama">Prewash nasıl yapılır?</a><a href="#bitti">Ne zaman biter?</a><a href="#defter">Neyi yazarım?</a><a href="#uygulama">Gemide ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></nav>
+<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden limanda?</a><a href="#gerek">Ne zaman gerekir?</a><a href="#muaf">Kim muaf olur?</a><a href="#su">Ne kadar su?</a><a href="#yikama">Prewash nasıl yapılır?</a><a href="#bitti">Ne zaman biter?</a><a href="#defter">Neyi yazarım?</a><a href="#uygulama">Gemide ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
 
 <section id="neden">
 <h2>Tank zaten boş, neden bir de limanda prewash yapıyoruz?</h2>
 <p>Bölüm 2'nin sonunda tankta en fazla 75 litre artık kalmıştı. Sıradan bir Y yükünde gemi denize çıkar, <b>normal tank yıkama</b> yapar ve suyu şartlara uyarak denize verir. O şartlar Bölüm 4'ün konusudur.</p>
-<p>Ama iki tür yükte bu yol sorunludur. Birincisi çok zararlı yüktür: <b>Category X</b> için Annex II'nin tanımı, denize verilmesinin yasaklanmasını haklı görür (Reg. 6.1.1). İkincisi tankta fazla kalan yüktür: ya koyudur (<b>high-viscosity</b>), ya donmaya yakındır (<b>solidifying</b>), ya da tahliye düzgün yapılamamıştır.</p>
+<p>Ama iki tür yükte bu yol sorunludur. Birincisi çok zararlı yüktür: <b>Category X</b> için Annex II'nin tanımı, denize verilmesinin yasaklanmasını haklı görür. İkincisi tankta fazla kalan yüktür: ya koyudur (<b>high-viscosity</b>), ya donmaya yakındır (<b>solidifying</b>), ya da tahliye düzgün yapılamamıştır.</p>
 <p>Çözüm, artığın büyük kısmını gemi rıhtımdayken almaktır. Prewash yapılır ve kirli su <b>reception facility</b>'ye (alım tesisi) verilir. Alım tesisi sahilde bir tank, bir atık barcı veya bir tanker kamyon olabilir.</p>
 <p>Bundan sonra üç terimi hep aynı anlamda kullanacağız:</p>
 <dl><dt>Prewash</dt><dd>Annex II'nin zorunlu kıldığı ön yıkama. Gemi limandayken yapılır. Bu bölümün konusu yalnızca budur.</dd>
@@ -123,30 +137,30 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p>Bölüm 2'de stripping arızasını görmüştük. <b>Reg. 13.7.1.2</b>: Y veya Z maddesi P&amp;A Manual'a uygun boşaltılmadıysa, gemi limandan ayrılmadan prewash yapılır. Sörveyörü tatmin eden başka bir önlemle artık Annex II'deki miktarlara indirilirse prewash gerekmez.</p>
 <h3>3. Yük Category Y ve high-viscosity veya solidifying mi?</h3>
 <p><b>Reg. 13.7.1.3</b>, Category Y'deki <b>high-viscosity</b> ve <b>solidifying</b> maddeler için prewash ister. İki tanımı hatırla:</p>
-<ul><li><b>High-viscosity</b> (Reg. 1.17.1): <b>tahliye sıcaklığında</b> viskozitesi 50 mPa·s veya üstünde olan X ya da Y maddesi. Viskozite akmaya karşı dirençtir, mPa·s (milipaskal saniye) birimidir.</li>
-<li><b>Solidifying</b> (Reg. 1.15.1): erime noktasına çok yakın sıcaklıkta boşaltılan madde. Erime noktası 15 °C'nin altındaysa fark 5 °C'den az, 15 °C veya üstündeyse 10 °C'den az olmalıdır.</li></ul>
+<ul><li><b>High-viscosity</b>: <b>tahliye sıcaklığında</b> viskozitesi 50 mPa·s veya üstünde olan X ya da Y maddesi. Viskozite akmaya karşı dirençtir, mPa·s (milipaskal saniye) birimidir.</li>
+<li><b>Solidifying</b>: erime noktasına çok yakın sıcaklıkta boşaltılan madde. Erime noktası 15 °C'nin altındaysa fark 5 °C'den az, 15 °C veya üstündeyse 10 °C'den az olmalıdır.</li></ul>
 <p>Buradan pratik bir sonuç çıkar: aynı yük, daha sıcak boşaltılırsa bu iki sınıfın dışına çıkabilir. Bu yüzden tahliye sıcaklığını kaydetmek önemlidir.</p>
 <h3>4. Yük, belirli alanlarda boşaltılan bir persistent floater mı?</h3>
-<p>Bazı Y maddeleri suda erimez, buharlaşmaz ve kıyıya vurana kadar yüzer. Annex II bunlara <b>persistent floater</b> (kalıcı yüzen madde) der (Reg. 1.23). <b>Reg. 13.7.1.4</b> bunlardan 20 °C'de viskozitesi 50 mPa·s veya üstünde olanlar ve/veya erime noktası 0 °C veya üstünde olanlar için prewash ister. Kural 1 Ocak 2021'de yürürlüğe girdi.</p>
+<p>Bazı Y maddeleri suda erimez, buharlaşmaz ve kıyıya vurana kadar yüzer. Annex II bunlara <b>persistent floater</b> (kalıcı yüzen madde) der. <b>Reg. 13.7.1.4</b> bunlardan 20 °C'de viskozitesi 50 mPa·s veya üstünde olanlar ve/veya erime noktası 0 °C veya üstünde olanlar için prewash ister. Kural 1 Ocak 2021'de yürürlüğe girdi.</p>
 <p>Bu kural her yerde geçerli değildir. Yalnızca Reg. 13.9'daki alanlarda uygulanır: Kuzeybatı Avrupa suları, Baltık Denizi, Batı Avrupa suları ve Norveç Denizi. Yükü tek tek ölçmene de gerek yoktur: IBC Code bölüm 17'de, yükün satırında <b>sütun o</b>'da <b>16.2.7</b> yazıyorsa bu gruptadır.</p>
 <details><summary>Önce sen düşün: Y kategorisi yük 20 °C'de 120 mPa·s, tahliye sıcaklığı olan 45 °C'de 30 mPa·s. Bu yük high-viscosity midir?</summary><p>Hayır. Tanım <b>tahliye sıcaklığına</b> bakar ve 30, 50'nin altındadır. Yalnız iki şeyi ayrıca kontrol et. Yükün 16.2.7 işareti varsa ve liman Reg. 13.9 alanındaysa dördüncü soru onu yakalar; o ölçüt 20 °C'ye bakar. Prewash yapılacaksa sıcak su şartı da 20 °C'deki değere bakar. Bunu prewash'ın yapılışında göreceğiz.</p></details>
 <h3>Prewash suyu hangi limanda verilir?</h3>
 <p>Kuralın dili burada dört durumda aynı değildir:</p>
-<dl><dt>Category X<span>Reg. 13.6.1.1</span></dt><dd>Prewash tahliye limanından ayrılmadan yapılır, prewash suyu alım tesisine verilir.</dd>
-<dt>Manual'a uyulmadı<span>Reg. 13.7.1.2</span></dt><dd>Prewash limandan ayrılmadan yapılır. Prewash suyu o limanda veya başka bir limanda verilebilir; başka limandaysa alım tesisinin var ve yeterli olduğu <b>yazılı</b> doğrulanmalıdır.</dd>
-<dt>High-viscosity veya solidifying Y<span>Reg. 13.7.1.3</span></dt><dd>Prewash suyu, tank boşalana kadar alım tesisine verilir. Metin burada ayrıca liman belirtmez.</dd>
-<dt>Persistent floater<span>Reg. 13.7.1.4</span></dt><dd>Prewash suyu, tank boşalana kadar <b>tahliye limanındaki</b> alım tesisine verilir.</dd></dl>
+<dl><dt>Category X</dt><dd>Prewash tahliye limanından ayrılmadan yapılır, prewash suyu alım tesisine verilir.</dd>
+<dt>Manual'a uyulmadı</dt><dd>Prewash limandan ayrılmadan yapılır. Prewash suyu o limanda veya başka bir limanda verilebilir; başka limandaysa alım tesisinin var ve yeterli olduğu <b>yazılı</b> doğrulanmalıdır.</dd>
+<dt>High-viscosity veya solidifying Y</dt><dd>Prewash suyu, tank boşalana kadar alım tesisine verilir. Metin burada ayrıca liman belirtmez.</dd>
+<dt>Persistent floater</dt><dd>Prewash suyu, tank boşalana kadar <b>tahliye limanındaki</b> alım tesisine verilir.</dd></dl>
 <p class="next">Dört sorudan birine "evet" dediysen prewash gerekir. Yine de bazen hemen prewash yapmak anlamsızdır; örneğin aynı yükü yeniden yükleyeceksen. <a href="#muaf">Kural buna izin verir mi?</a></p>
 </section>
 
 <section id="muaf">
 <h2>Prewash'tan ne zaman muaf olunur?</h2>
 <p>Verir, ama kararı gemi vermez. <b>Reg. 13.4</b>'e göre kaptan ister (request), muafiyeti ise yükü alan ülkenin hükûmeti verir. Bunun için üç durumdan biri olmalıdır:</p>
-<dl><dt>Aynı veya uyumlu yük<span>Reg. 13.4.1</span></dt><dd>Tanka aynı madde veya önceki yükle uyumlu bir madde yüklenecek ve tank yüklemeden önce <b>hiç yıkanmayacak ve balastlanmayacak</b>.</dd>
-<dt>Başka limanda prewash<span>Reg. 13.4.2</span></dt><dd>Tank denizde hiç yıkanmayacak ve balastlanmayacak. Prewash başka bir limanda yapılacak ve oradaki alım tesisinin var ve yeterli olduğu <b>yazılı</b> doğrulanmış.</dd>
-<dt>Havalandırmayla temizlik<span>Reg. 13.4.3</span></dt><dd>Artık, İdare'nin onayladığı bir <b>ventilation procedure</b> ile giderilecek. Appendix 7 bunu 20 °C'de buhar basıncı 5 kPa'dan yüksek yükler için kabul eder; yani kolay buharlaşan yükler için.</dd></dl>
+<dl><dt>Aynı veya uyumlu yük</dt><dd>Tanka aynı madde veya önceki yükle uyumlu bir madde yüklenecek ve tank yüklemeden önce <b>hiç yıkanmayacak ve balastlanmayacak</b>.</dd>
+<dt>Başka limanda prewash</dt><dd>Tank denizde hiç yıkanmayacak ve balastlanmayacak. Prewash başka bir limanda yapılacak ve oradaki alım tesisinin var ve yeterli olduğu <b>yazılı</b> doğrulanmış.</dd>
+<dt>Havalandırmayla temizlik</dt><dd>Artık, İdare'nin onayladığı bir <b>ventilation procedure</b> ile giderilecek. Appendix 7 bunu 20 °C'de buhar basıncı 5 kPa'dan yüksek yükler için kabul eder; yani kolay buharlaşan yükler için.</dd></dl>
 <p class="logic"><b>Mantığı:</b> İlk iki durumda tanka su girmez, dolayısıyla denize verilecek kirli su da oluşmaz. Üçüncüde artık zaten kalmaz. Üçünün ortak noktası, denize yük gitmemesidir.</p>
-<p>Muafiyet yalnızca MARPOL'e taraf başka devletlerin limanlarına giden gemiye verilebilir ve Cargo Record Book kaydını sörveyör onaylar (Reg. 16.7).</p>
+<p>Muafiyet yalnızca MARPOL'e taraf başka devletlerin limanlarına giden gemiye verilebilir ve Cargo Record Book kaydını sörveyör onaylar.</p>
 <details><summary>Önce sen düşün: X yükünü boşalttın, sonraki limanda aynı yükü alacaksın. Kaptan "prewash yapmıyoruz" derse yeter mi?</summary><p>Yetmez. Durum Reg. 13.4.1'e uyar, ama muafiyeti liman devleti vermelidir ve sörveyör deftere işlemelidir. Onay gelmeden gemi, prewash yapmadan ayrılamaz. Sonra plan değişir ve tankı herhangi bir nedenle yıkaman gerekirse muafiyetin dayanağı da ortadan kalkar.</p></details>
 <p class="next">Muafiyet yok, prewash yapılacak. Az su kullanırsan artık tankta kalır, çok su kullanırsan boşuna atık ödersin. <a href="#su">Öyleyse en az miktar ne kadardır?</a></p>
 </section>
@@ -186,23 +200,35 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <li><b>Üsleri al.</b> 0,1<sup>0,8</sup> = 0,158 ve 0,1<sup>0,7</sup> = 0,200.</li>
 <li><b>Yerine koy.</b> Q = 1,0 × (15 × 0,158 + 5 × 0,200 × 1200/1000) = 2,37 + 1,20 = 3,57. Bu bir alt sınırdır, yukarı yuvarla: <b>3,6 m³</b>.</li>
 <li><b>Süreye çevir.</b> 3,6 / 40 × 60 = <b>5,4 dakika</b>.</li></ol>
-<p>Süre kısa görünebilir ama gerçekçidir. Bir MAIB raporundaki gemide Manual, X yükü için 9–12 dakikalık en az prewash süreleri veriyordu. Bu hesap yalnızca su miktarını sağlar. Manual daha uzun süre veya belirli bir çevrim sayısı istiyorsa ona uyarsın.</p>
+<p>Süre kısa görünebilir ama gerçekçidir. Bir MAIB raporundaki gemide Manual, X yükü için 8,8–11,6 dakikalık en az prewash süreleri veriyordu. Bu hesap yalnızca su miktarını sağlar. Manual daha uzun süre veya belirli bir çevrim sayısı istiyorsa ona uyarsın.</p>
 <h3>Şimdi sen çöz</h3>
 <div class="tool"><p id="ex"></p><p class="src">Üsler: r = 0,100 için 0,158 ve 0,200. r = 0,9 için 0,919 ve 0,929.</p><label for="exa">En az prewash suyu Q (m³)</label><input id="exa" type="text" inputmode="decimal" autocomplete="off" style="max-width:12em"><div class="btns"><button id="exc" class="main">Kontrol et</button><button id="exn">Yeni soru</button></div><p id="exr" aria-live="polite"></p></div>
-<p class="src">Kaynak: Appendix 6, kısım B par. 20 ve 21. Bu kısım 1 Temmuz 1994 ve sonrasında inşa edilen gemilere uygulanır. Par. 21'e göre İdare, testle kanıtlanırsa daha az suya izin verebilir; o zaman miktar Manual'da yazar. Süre hesabı bizim eklememizdir.</p>
+<p class="src">Bu miktar kuralı 1 Temmuz 1994 ve sonrasında inşa edilen gemilere uygulanır. İdare, testle kanıtlanırsa daha az suya izin verebilir; o zaman miktar Manual'da yazar. Süre hesabı bizim eklememizdir.</p>
 <p class="next">Prewash suyunun miktarını biliyoruz. Ama aynı suyu tankın dibinde biriktirirsen kir yer değiştirir, tanktan çıkmaz. <a href="#yikama">Peki prewash nasıl yapılırsa işe yarar?</a></p>
 </section>
 <section id="yikama">
 <h2>Prewash nasıl yapılır, her adım neden gerekli?</h2>
 <p><b>Aklında lavabo gibi kalsın:</b> Yağlı tabağı gideri kapalı lavaboda yıkarsan kirli suyun içinde kalır. Gideri açarsan kir suyla birlikte gider. Prewash'ta tank lavabodur, pompa da giderdir.</p>
 <p><b>Altı iş:</b> boşalt, hazırla, prewash'ı yap ve bas, say, süzdür, imzalat.</p>
-<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 452" role="img" aria-label="Prewash sırasında tank, tank yıkama makinesi, pompa ve alım tesisi"></svg></div>
+<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 594" role="img" aria-label="Prewash sırasında tank, tank yıkama makinesi, pompa ve alım tesisi"></svg></div>
 <div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<h3 id="prewash-parca">Çizimdeki numaralar ne?</h3>
+<dl><dt>1. Tank yıkama makinesi<span>Tank washing machine</span></dt><dd>Döner memesiyle suyu tankın yüzeylerine püskürtür.</dd>
+<dt>2. Su girişi<span>Washing water line</span></dt><dd>Makineye basınçlı suyu getiren hat veya hortum.</dd>
+<dt>3. Pompa<span>Cargo pump</span></dt><dd>Prewash suyunu dipten alıp hatta basar. Lavabonun gideri budur.</dd>
+<dt>4. Tahliye hattı<span>Discharge line</span></dt><dd>Önce yükü, sonra prewash suyunu manifolda taşır.</dd>
+<dt>5. Manifold valfi<span>Manifold valve</span></dt><dd>Gemi hattını sahil hortumundan ayırır.</dd>
+<dt>6. Sahildeki tank<span>Shore tank</span></dt><dd>1. adımda terminalin yük tankı, sonra alım tesisinin tankıdır. İkisi ayrı yerlerdir; çizimde aynı kutuyla gösterildi.</dd>
+<dt>7. Geçen su göstergesi</dt><dd>Tanktan geçen prewash suyunu gösterir. Sarı çizgi, formülle bulduğun en az miktar olan <b>Q</b>'dur. Gemide böyle bir gösterge olmayabilir; miktarı makinenin debisi ve süreyle hesaplarsın.</dd>
+<dt>8. Yük artığı<span>Cargo residue</span></dt><dd>Duvarda ve dipte kalan turuncu tabaka.</dd></dl>
+<p>Kelebek biçimli işaret valftir: <b>içi dolu</b> olan açık, <b>içi boş</b> olan kapalıdır.</p>
 <p class="src">Adımlar Appendix 6 kısım B par. 1–12, Reg. 13 ve 16'dan derlendi; altıya bölme ve anahtar kelimeler bizimdir. Çizim temsilîdir.</p>
 
 <p>Sıranın en kritik yeri üçüncü adımdı: prewash sürerken pompayla basmak. Bunu sayılarla görelim.</p>
 <h3 id="seviye">Pompa makineye yetişemezse ne olur?</h3>
-<div class="two"><div class="tool"><svg id="lv" viewBox="0 0 440 200" role="img" aria-label="Tanktaki su seviyesi"></svg>
+<div class="two"><div class="tool"><svg id="lv" viewBox="0 0 440 206" role="img" aria-label="Tanktaki su seviyesi"></svg>
+<p class="src">Tanka yandan bakıyorsun.</p><ol class="leg"><li><b>Tank yıkama makinesi:</b> suyu püskürtür.</li><li><b>Tahliye hattı:</b> pompa suyu buradan çıkarır.</li><li><b>Yük artığı:</b> tabandaki turuncu tabaka. Jet buna ulaşmalı.</li><li><b>Biriken prewash suyu:</b> kalınlaştıkça tabanı jetten saklar.</li></ol>
+<div class="btns"><button id="lgo">Uygun örnek</button><button id="lgx">Uygun olmayan örnek</button></div>
 <label class="r" for="li"><span>Tanka giren su (makineler)</span><output id="lio"></output></label><input id="li" type="range" min="10" max="80" step="5" value="40">
 <label class="r" for="lo"><span>Tanktan çıkan su (pompa)</span><output id="loo"></output></label><input id="lo" type="range" min="0" max="80" step="5" value="40">
 <p class="verdict" id="lvv" aria-live="polite"></p><p class="src">Örnek: 100 m² tank tabanı, 10 dakika sonra. Seviye çizimde büyütülmüştür.</p></div>
@@ -213,20 +239,36 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <p>Su akıyor. Sıradaki soru, bu suyun nereye çarpması gerektiği.</p>
 <h3 id="yuzey">Makineyi nereye koyarım, su sıcak mı olmalı?</h3>
-<dl><dt>Bütün yüzeyler yıkanır<span>App. 6 par. 1 ve 8</span></dt><dd>X yükünde ve solidifying yüklerde makineler, tankın bütün yüzeyleri yıkanacak yerlerde çalıştırılır.</dd>
-<dt>Tek konum yeter<span>App. 6 par. 1</span></dt><dd>Solidifying olmayan Y yükünde makineyi tek yerde çalıştırmak yeterlidir.</dd>
-<dt>Sıcak su, en az 60 °C<span>App. 6 par. 3 ve 10</span></dt><dd>Solidifying yüklerde ve viskozitesi <b>20 °C'de</b> 50 mPa·s veya üstünde olan yüklerde kullanılır. Yükün özelliği yüzünden sıcak su prewash'ı zayıflatacaksa kullanılmaz.</dd></dl>
+<dl><dt>Bütün yüzeyler yıkanır</dt><dd>X yükünde ve solidifying yüklerde makineler, tankın bütün yüzeyleri yıkanacak yerlerde çalıştırılır.</dd>
+<dt>Tek konum yeter</dt><dd>Solidifying olmayan Y yükünde makineyi tek yerde çalıştırmak yeterlidir.</dd>
+<dt>Sıcak su, en az 60 °C</dt><dd>Solidifying yüklerde ve viskozitesi <b>20 °C'de</b> 50 mPa·s veya üstünde olan yüklerde kullanılır. Yükün özelliği yüzünden sıcak su prewash'ı daha az etkili yapacaksa bu şart uygulanmaz. Aşağıda üç yükte göreceğiz.</dd>
+<dt>Erime noktasının 20–25 °C üstü</dt><dd>Erime noktası yüksek yükte tank temizliği kılavuzunun önerdiği su sıcaklığıdır. Kuralın 60 °C'si alt sınırdır; örneğin 45 °C'de eriyen bir yükte bu öneri 65–70 °C eder (hesap bizim).</dd>
+<dt>Önce soğuk, sonra sıcak</dt><dd>Parlama noktası düşük (low flashpoint) yükte sıcak suya, ancak tank yukarıdan aşağıya tam bir <b>soğuk</b> çevrimden geçtikten sonra başlanır. Sıcak su yükü buharlaştırır; soğuk çevrim bu yükün çoğunu önceden alır.</dd></dl>
 <p>Burada sınavda karıştırılan bir ayrıntı var. Yükün high-viscosity sayılması için <b>tahliye sıcaklığındaki</b> viskoziteye, sıcak su gerekip gerekmediği için <b>20 °C'deki</b> viskoziteye bakılır.</p>
-<p>Sıcaklık bu kadar önemliyse, en zor yük donmaya en yakın olandır.</p>
+<h3 id="sicaksu">Sıcak su ne zaman zorunlu, ne zaman yanlış?</h3>
+<p>Tank temizliği kılavuzu (Dr. Verwey's Tank Cleaning Guide) bazı yüklerde ilk suyun <b>ortam sıcaklığında</b> olmasını önerir. MARPOL ise bazı yüklerin prewash'ında en az 60 °C ister. İlk bakışta çelişki gibi görünür, ama <b>değildir</b>. Üç soruyu sırayla sorunca nedenini görürsün.</p>
+<ol><li><b>Bu tankta prewash zorunlu mu?</b> Değilse sıcak su şartı da yoktur, çünkü şart prewash usulünün içindedir. Yaptığın iş normal tank yıkamadır.</li>
+<li><b>Zorunluysa, yük sıcak su grubunda mı?</b> Yalnızca iki grup vardır: 20 °C'de viskozitesi 50 mPa·s veya üstünde olan yük ve solidifying yük.</li>
+<li><b>Gruptaysa, istisna var mı?</b> Kural aynı cümlede istisnayı da yazar: yükün özelliği yüzünden sıcak su prewash'ı <b>daha az etkili</b> yapıyorsa sıcak su şartı uygulanmaz.</li></ol>
+<p>Kural bu istisnaya giren yükleri saymaz. Gemindeki cevabı <b>P&amp;A Manual, Addendum B</b>'de ararsın: sıcak su gereği orada yazılı olmak zorundadır. Manual sıcak su yazıyorsa, kılavuza bakıp suyu kendin soğutmazsın; Manual'ı uygular, şüpheni işe başlamadan şirkete ve sörveyöre bildirirsin.</p>
+<p>Şimdi üç yükte dene. Kural sütunu IBC Code bölüm 17'den, kılavuz sütunu Verwey ile TSG(C)'den gelir:</p>
+<div class="tw"><table><tr><th>Yük</th><th>Kural ne diyor?</th><th>Kılavuz ne öneriyor?</th></tr>
+<tr><td><b>Styrene monomer</b><br>Polimerleşir: küçük moleküller birbirine bağlanıp katılaşır.</td><td>Sütun o'da 16.2.6 ve 16.2.9 <b>yok</b>. Yük sıcak su grubunda değildir. Manual'a uygun boşaltıldıysa prewash da gerekmez.</td><td>Önce ortam sıcaklığındaki su, sonra en çok 50 °C. Sıcak başlarsan zor çıkan katı artık kalabilir.</td></tr>
+<tr><td><b>Linseed oil</b><br>Kuruyan yağ (drying oil): havadaki oksijenle film oluşturur.</td><td>Sütun o'da 16.2.6 ve 16.2.9 <b>var</b>. Prewash gerekirse sıcak su şartı doğabilir. Kararı shipping document'taki viskozite ve erime noktası ile Addendum B verir.</td><td>Beklemeden ortam sıcaklığındaki su, sonra 50–60 °C. Isı, filmin oluşmasını hızlandırır.</td></tr>
+<tr><td><b>Toluene diisocyanate (TDI)</b><br>İzosiyanattır, suyla tepkimeye girer.</td><td>Sütun o'da 15.16.2 var: yüke su bulaştırılmaz. Su yerine başka sıvıyla yıkama usulü Manual'da yazılı ve İdare onaylı olmalıdır.</td><td>Artığına bile su değmez, susuz uygun solvent kullanılır. TSG(C) tepkimenin <b>şiddetli</b> olduğunu, boğucu CO₂ gazı çıktığını ve tankta aşırı basınç yapabileceğini yazar.</td></tr></table></div>
+<p class="src">Kaynaklar arasında bir fark: Verwey s. 558, linseed oil için 48 mPa·s ve -19 °C yazar. IBC Code'daki 16.2.6 ise 50 mPa·s ve üstü, 16.2.9 da 0 °C ve üstü yüklere konur. Bu yüzden kitaptaki sayıyla değil, shipping document'taki değerle karar ver; IBC Code 16.2.6 ve 16.2.9 bu değerin orada yazılmasını ister.</p>
+<p class="logic"><b>Mantığı:</b> Çiğ yumurta bulaşan tabağı sıcak suyla yıkarsan yumurta pişip yapışır. Isı koyu yükü akıtır, ama tepkimeye giren yükte tepkimeyi de hızlandırır.</p>
+<p>Donan yükte ise durum tersidir: düşman ısı değil, soğumadır.</p>
 <h3>Yük solidifying ise ne değişir?</h3>
 <p>Zaman düşmanın olur. Par. 6 ve 7, solidifying yükte tankın tahliyeden sonra mümkün olan en kısa sürede prewash'tan geçmesini, mümkünse prewash'tan önce ısıtılmasını ve ambar ağzı (hatch) ile menhollerdeki (manhole) artığın tercihen önceden temizlenmesini ister.</p>
 <p class="logic"><b>Mantığı:</b> Donmuş yükü su jeti sökemez. Ağızlardaki kalıntı prewash suyuna karışmaz, sonra eriyip temiz tanka damlar.</p>
 <p>Sıcak ve bol su pahalıdır; hem ısıtmak hem de atık olarak vermek gerekir. Akla hemen şu soru gelir.</p>
 <h3>Aynı prewash suyunu yeniden kullanabilir miyim?</h3>
-<p>Evet, buna <b>recycling</b> (prewash suyunu dolaştırma) denir ve birden çok tankta prewash yaparken su tasarrufu sağlar (par. 13–19). Üç şartını bil: su yalnızca aynı veya benzer maddeyi taşımış tanklarda kullanılır, sudaki yük oranı hesapla en fazla <b>%5</b> olur ve en sonda tank süzdürülüp <b>temiz</b> suyla durulanır. Durulama en az tank dibini kaplar, hattı, pompayı ve filtreyi temizler; durulama suyu da alım tesisine gider.</p>
+<p>MARPOL'e göre evet. Buna <b>recycling</b> (prewash suyunu dolaştırma) denir ve birden çok tankta prewash yaparken su tasarrufu sağlar. Üç şartını bil: su yalnızca aynı veya benzer maddeyi taşımış tanklarda kullanılır, sudaki yük oranı hesapla en fazla <b>%5</b> olur ve en sonda tank süzdürülüp <b>temiz</b> suyla durulanır. Durulama en az tank dibini kaplar, hattı, pompayı ve filtreyi temizler; durulama suyu da alım tesisine gider.</p>
+<p><b>Bir engel var:</b> MARPOL'ün izin vermesi emniyetli olduğu anlamına gelmez. Yanıcı yük taşımış ve inert olmayan tankta dolaştırılan su <b>kullanılmaz</b>. Sudaki yük izleri daha çok statik elektrik üretir. Bu tankta temiz su kullan.</p>
 <p>Suyu azaltmanın başka bir yolu, onu daha etkili hâle getirmektir.</p>
 <h3>Deterjan ekleyebilir miyim?</h3>
-<p>Az miktarda, evet. <b>Reg. 13.5.2</b>, katkıda Category X bileşeni istemez; tek istisna, kolay biyobozunur olan ve toplamda katkının %10'undan azını oluşturan bileşenlerdir. Persistent floater prewash'ında ise katkı ancak alım tesisiyle önceden anlaşılarak kullanılır (App. 6 kısım C). Su yerine başka bir sıvıyla, örneğin solventle tank yıkarsan o sıvının kendisi yük gibi değerlendirilir (Reg. 13.5.1).</p>
+<p>Az miktarda, evet. <b>Reg. 13.5.2</b>, katkıda Category X bileşeni istemez; tek istisna, kolay biyobozunur olan ve toplamda katkının %10'undan azını oluşturan bileşenlerdir. Persistent floater prewash'ında ise katkı ancak alım tesisiyle önceden anlaşılarak kullanılır. Su yerine başka bir sıvıyla, örneğin solventle tank yıkarsan o sıvının kendisi yük gibi değerlendirilir.</p>
 <p class="next">Makineler sustu, su çekildi. Tank gözüne temiz görünüyor. <a href="#bitti">Ama prewash'ın bittiğine kim, neye bakarak karar verir?</a></p>
 </section>
 
@@ -234,10 +276,10 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <h2>Prewash'ın bittiğini nereden biliyoruz?</h2>
 <p>Göz kararıyla değil. X için kural iki yol tanır, Y için ölçü usulün kendisidir.</p>
 <div class="two"><div class="tool"><h3 style="margin-top:0">X, birinci yol: ölç</h3><div class="num">%0,1</div>
-<p>Sörveyör alım tesisine giden prewash suyundan numune alır. Maddenin oranı ağırlıkça <b>%0,1 veya altına</b> inene kadar prewash sürer. Sonra kalan prewash suyu da tank boşalana kadar alım tesisine basılır (Reg. 13.6.1.1).</p></div>
+<p>Sörveyör alım tesisine giden prewash suyundan numune alır. Maddenin oranı ağırlıkça <b>%0,1 veya altına</b> inene kadar prewash sürer. Sonra kalan prewash suyu da tank boşalana kadar alım tesisine basılır.</p></div>
 <div class="tool"><h3 style="margin-top:0">X, ikinci yol: usulü uygula</h3><div class="num">Q</div>
-<p>Ölçüm gemiyi gereksiz geciktirecekse ülke, eşdeğer usulü kabul edebilir: Appendix 6'ya uygun prewash (Reg. 13.6.1.3). Sörveyör üç şeyi onaylar: tank, pompa ve hat boşaltıldı; prewash Appendix 6'ya göre yapıldı; prewash suyu alım tesisine verildi ve tank boş (Reg. 16.5).</p></div></div>
-<p style="margin-top:18px">Y yüklerinde metin bir oran istemez. Appendix 6 usulü uygulanır ve prewash suyu, tank boşalana kadar alım tesisine verilir (Reg. 13.7.1.3 ve 13.7.1.4).</p>
+<p>Ölçüm gemiyi gereksiz geciktirecekse ülke, eşdeğer usulü kabul edebilir: Appendix 6'ya uygun prewash. Sörveyör üç şeyi onaylar: tank, pompa ve hat boşaltıldı; prewash Appendix 6'ya göre yapıldı; prewash suyu alım tesisine verildi ve tank boş.</p></div></div>
+<p style="margin-top:18px">Y yüklerinde metin bir oran istemez. Appendix 6 usulü uygulanır ve prewash suyu, tank boşalana kadar alım tesisine verilir.</p>
 <details><summary>Önce sen düşün: %0,1 ne kadar az? 4 ton prewash suyunda kaç kilo madde demek?</summary><p>%0,1 binde birdir. 4 ton = 4000 kg, binde biri <b>4 kg</b>. Numune 4 tonda 3 kg gösteriyorsa oran %0,075'tir ve uygundur. 8 kg gösteriyorsa %0,2'dir, prewash sürer.</p></details>
 <h3>Peki tanka sonradan koyduğum su ne olur?</h3>
 <p>Prewash bitip tank boşaldıktan sonra tanka giren su artık denize verilebilir, ama serbestçe değil. <b>Reg. 13.2</b>'nin şartları geçerlidir: gemi yol almalı, en az 7 deniz mili hızla gitmeli, en yakın karadan en az 12 deniz mili uzakta ve en az 25 m derinlikte olmalı, su da su altı çıkışından verilmelidir. Bunların nedenini Bölüm 4'te göreceğiz.</p>
@@ -254,25 +296,25 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <dt>D 14.1<span>Tahliye limanındaki alım tesisi</span></dt><dd>Slops to reception facility, [liman adı]. Başka limana verildiyse 14.2 kullanılır.</dd></dl>
 <p class="src">Örnekteki tank, süre ve sıcaklık uydurmadır.</p>
 <h3>Kim imzalar?</h3>
-<p>Kaydı, işi yürüten zabit imzalar; her sayfayı da kaptan (Reg. 15.4). Sörveyör ise defterin <b>(J)</b> kısmını doldurur: tank, pompa ve hat boş mu (31), prewash Manual'a göre yapıldı mı (32), prewash suyu alım tesisine verildi ve tank boş mu (33), muafiyet verildi mi ve nedeni (34–35), adı ve imzası (36).</p>
-<p>X yükünde ve prewash muafiyetinde sörveyörün onayı kuralda açıkça yazar (Reg. 13.6.1.1, 16.4, 16.7). Kaydın tamlığından ise kaptan sorumludur (Reg. 16.3). Yani sörveyör gemiden inmeden önce (J) kısmına bakmak sana düşer.</p>
+<p>Kaydı, işi yürüten zabit imzalar; her sayfayı da kaptan. Defter, İdare onaylıysa elektronik de olabilir; o zaman kaptan kayıt grubunu imzalar (1 Ekim 2020'den beri). Sörveyör ise defterin <b>(J)</b> kısmını doldurur: tank, pompa ve hat boş mu (31), prewash Manual'a göre yapıldı mı (32), prewash suyu alım tesisine verildi ve tank boş mu (33), muafiyet verildi mi ve nedeni (34–35), adı ve imzası (36), bağlı olduğu kurum (37).</p>
+<p>X yükünde ve prewash muafiyetinde sörveyörün onayı kuralda açıkça yazar. Kaydın tamlığından ise kaptan sorumludur. Yani sörveyör gemiden inmeden önce (J) kısmına bakmak sana düşer.</p>
 <h3>Hangi kâğıdı saklarım?</h3>
-<p>Alım tesisinden, teslim edilen prewash suyunun <b>miktarını, saatini ve tarihini</b> gösteren makbuz veya sertifika al. Defterin dipnotu bunun Cargo Record Book ile birlikte saklanmasını ister. Defter son kayıttan sonra <b>üç yıl</b> gemide tutulur (Reg. 15.5).</p>
+<p>Alım tesisinden, teslim edilen prewash suyunun <b>miktarını, saatini ve tarihini</b> gösteren makbuz veya sertifika al. Defterin dipnotu bunun Cargo Record Book ile birlikte saklanmasını ister. Defter son kayıttan sonra <b>üç yıl</b> gemide tutulur.</p>
 <details><summary>Önce sen düşün: Bir sonraki yük için yaptığın normal tank yıkamayı de (D)'ye mi yazarsın?</summary><p>Hayır. (D) yalnızca zorunlu prewash içindir. Normal tank yıkama, son yıkama ve havalandırma <b>(E)</b> kısmına, tank yıkama suyunun denize verilmesi <b>(F)</b> kısmına yazılır.</p></details>
 <p class="next">Kuralı, miktarı, sırayı ve kaydı biliyorsun. <a href="#uygulama">Şimdi hepsini gerçek bir limana, saatlerin sıkıştığı bir güverteye taşıyalım: önce ne yaparsın?</a></p>
 </section>
 
 <section id="uygulama">
 <h2>Gemide prewash gününü nasıl yönetirim?</h2>
-<p>Buradan sonrası uygulamadır. Reg., App. veya IBC Code numarası olmayan bilgi kural değildir; kaynağını yanında görürsün. Son söz her zaman kendi geminin P&amp;A Manual'ındadır.</p>
+<p>Buradan sonrası uygulamadır. Hangisinin kural, hangisinin kılavuz önerisi olduğu sondaki Kaynaklar listesinde yazar. ISGOTT petrol tankerleri, <b>TSG(C)</b> (Tanker Safety Guide (Chemicals)) kimyasal tankerler için yazılmış emniyet kılavuzudur. Son söz her zaman kendi geminin P&amp;A Manual'ındadır.</p>
 <h3>Limana varmadan neyi hazırlarım?</h3>
 <p>Prewash'ın çoğu varıştan önce kazanılır ya da kaybedilir. Alım barcı gelmediyse, hazır bir tank bile gemiyi ayıramaz.</p>
 <ul><li><b>Yükün belgeleri:</b> kategori, erime noktası, viskozite. IBC Code sütun o'da 16.2.6 görürsen yük X veya Y'dir ve 20 °C'de viskozitesi 50 mPa·s veya üstündedir. 16.2.9 görürsen erime noktası 0 °C veya üstündedir. 16.2.7, persistent floater kuralıdır.</li>
 <li><b>P&amp;A Manual, Addendum B:</b> makine yerleri, prewash suyunu basma usulü, sıcak su gereği, çevrim sayısı veya süre, en düşük basınç. Suyla yıkanmaması gereken yükleri de Manual'da ara.</li>
-<li><b>Alım tesisi ve sörveyör:</b> acente üzerinden ayarla. Bazı ülkeler önceden bildirim ister. Örneğin Hollanda X yükü için en az 24 saat önce bildirim ister ve müfettiş, tank süzdürülmeden veya atık aracı hazır olmadan gelirse gemiden ayrılabilir.</li>
+<li><b>Alım tesisi ve sörveyör:</b> acente üzerinden ayarla. Bazı ülkeler önceden bildirim ister. Örneğin Hollanda, X yükü ve Y kategorisindeki parafin mumu (paraffin wax) için en az 24 saat, prewash isteyen diğer yükler için en az 3 saat önce bildirim ister. Müfettiş geldiğinde tank süzdürülmemişse veya atığı alacak araç hazır değilse gemiden ayrılabilir.</li>
 <li><b>Makineler:</b> sabit tank yıkama makinelerini limana varmadan dene. Aşağıdaki kazada 65 makinenin yalnızca 7'si tam çalışıyordu; ekip bu yüzden portatif makine kullandı ve tank kapaklarını açmak zorunda kaldı.</li>
-<li><b>Toplantı:</b> kim nerede duracak, hangi donanımı giyecek, yükün SDS'i (güvenlik bilgi formu) ne diyor, dur işareti ne?</li></ul>
-<p>Hazırlığın son maddesi boşuna değil. Aşağıdaki kazada bu toplantı yapılmamıştı.</p>
+<li><b>Toplantı:</b> kim nerede duracak, hangi donanımı giyecek, yükün SDS'i (güvenlik bilgi formu) ne diyor, dur işareti ne? Limanda prewash ve havalandırma için terminalin iznini tahliye öncesi toplantıda al.</li></ul>
+<p>Hazırlığın son maddesi boşuna değil. Aşağıdaki kazada varış öncesi toplantı bu liman için tekrarlanmamış, altı gün önceki sayılmıştı. O toplantıda solunum koruması da söylenmemişti.</p>
 <h3 id="kaza">Bu işte insana ne zarar verir?</h3>
 <p>2009'da Teesside'da bir kimyasal tankerde, X yükünün prewash'ı biterken iki kişi zehirlendi. MAIB raporundan üç an seçelim:</p>
 <ol><li><b>Kapak açık kaldı.</b> Portatif makinenin hortumu tank kapağından sarkıtıldı ve kapak açık bırakıldı. Su jeti tanktaki buharı bu ağızdan güverteye itti.</li>
@@ -280,20 +322,58 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <li><b>Kurtarıcı da düştü.</b> İkinci kaptan solunum cihazı (BA, breathing apparatus) olmadan yardıma indi ve o da etkilendi.</li></ol>
 <details><summary>Önce sen düşün: O çukurda oksijen %20,9, yani normal ölçüldü. Hava neden yine de tehlikeliydi?</summary><p>Oksijen ölçeri yalnızca oksijeni gösterir, zehri göstermez. Milyonda birkaç yüz parça zehirli buhar, oksijen yüzdesini gözle görülür biçimde değiştirmez. Yükün buharını, o buhar için uygun ölçerle ayrıca ölçmelisin.</p></details>
 <dl><dt>Yük buharı</dt><dd>Mümkünse sabit makineyle, prewash'ı <b>kapaklar kapalı</b> yap. Portatif makine şartsa hortum ağzını kapat, rüzgârı ve çukur yerleri düşün. "Güvertedeyim, hava temizdir" deme.</dd>
-<dt>Sıcak su ve basınç<span>Genel bilgi</span></dt><dd>60 °C'lik basınçlı su ciddi yanık yapar. Hortum bağlantısını basınç vermeden önce kontrol et, basınç altındaki bağlantıyı gevşetme.</dd>
-<dt>Statik elektrik<span>Genel bilgi</span></dt><dd>Su jeti ve oluşan sis elektrik yükü üretebilir. Yanıcı yükte tank atmosferini, su basıncını ve portatif hortumun elektriksel sürekliliğini Manual ve ISGOTT'a göre kontrol et.</dd>
-<dt>Suyla tepkiyen yük</dt><dd>Bazı tanklar yükün yapısı yüzünden suyla yıkanamaz; Manual'da yazar. Bu durumda uygulanacak usulü ve atığın yerini liman yetkilisine bildirirsin (Paris MoU kılavuzu, 2026).</dd></dl>
+<dt>Sıcak su ve basınç<span>Mantığı</span></dt><dd>Sıcak su gereken prewash'ta su en az 60 °C'dir ve hatta basınç vardır. Bağlantı açılırsa bu su doğrudan insana gelir. Bağlantıyı basınç vermeden önce kontrol et, basınç altındayken gevşetme.</dd>
+<dt>Statik elektrik</dt><dd>Jet, memede ve çarptığı yüzeyde elektrik yükü üretir; tankta yüklü bir su sisi kalır. Yanıcı yükte bu, patlama demek olabilir. <a href="#atmosfer">Nasıl önlediğini birazdan göreceğiz</a>.</dd>
+<dt>Suyla tepkiyen yük</dt><dd>Bazı tanklar yükün yapısı yüzünden suyla yıkanamaz; Manual'da yazar. Bu durumda uygulanacak usulü ve atığın yerini liman yetkilisine bildirirsin.</dd></dl>
+<p>Bu listedeki en büyük olayı, yani patlamayı ayrı ele alalım. Yanıcı yükten sonra su jetini açmak, tankın içinde kıvılcım kaynağı çalıştırmak gibidir.</p>
+<h3 id="atmosfer">Su jetini açmadan önce tankın havasına neden bakarım?</h3>
+<p>Yangın için üç şey bir araya gelmelidir: yanıcı buhar, oksijen ve kıvılcım. Kıvılcımı su jeti kendisi üretebilir. Öyleyse işi kalan ikisinden birini çıkararak güvene alırsın. Bunun iki yolu vardır:</p>
+<dl><dt>Oksijeni çıkar<span>Inert tank</span></dt><dd>Tank azot veya inert gazla doldurulur, oksijen <b>%8</b>'i geçmez. Her tankta prewash'tan önce, güvertenin yaklaşık 1 m altında ölçersin. İş boyunca tankta pozitif basınç tutar, bütün açıklıkları kapalı bırakır, <b>sabit</b> makine kullanırsın.</dd>
+<dt>Buharı azalt<span>Non-inert tank</span></dt><dd>Ölçü <b>LFL</b>'dir (lower flammable limit): havadaki buharın tutuşabileceği en düşük oran. Tank dibi ve hat suyla geçirilir (makineyle değil), süzdürülür, tank havalandırılır. Buhar LFL'nin <b>%10</b>'una inince jet açılır, <b>%35</b>'ine çıkınca hemen durdurulur. Yeniden başlamak için yine %10'a inmek gerekir.</dd></dl>
+<div class="two"><div class="tool"><h3 style="margin-top:0">Jeti açabilir miyim?</h3>
+<label class="check"><input type="checkbox" id="ay" checked> Tank yanıcı yük taşıdı</label>
+<label class="check"><input type="checkbox" id="ap"> Portatif makine kullanılacak</label>
+<label class="check"><input type="checkbox" id="as"> Prewash başladı, sürüyor</label>
+<label class="r" for="ao"><span>Tankta oksijen</span><output id="aoo"></output></label><input id="ao" type="range" min="1" max="21" step="0.5" value="20.5">
+<label class="r" for="al"><span>Yanıcı buhar (LFL'nin yüzdesi)</span><output id="alo"></output></label><input id="al" type="range" min="0" max="60" value="22">
+<svg id="av" viewBox="0 0 440 74" role="img" aria-label="Buhar oranı, yüzde 10 ve yüzde 35 sınırlarına göre"></svg>
+<p class="verdict" id="ar" aria-live="polite"></p><p id="aw"></p></div>
+<div><p class="logic"><b>Mantığı:</b> %10 ile %35 arasındaki boşluk pay içindir. Jet dipteki yükü karıştırır ve buhar yükselir. %10'dan başlarsan sınıra gelmeden fark edip durdurmaya zamanın olur.</p>
+<p><b>%10 başlama sınırı</b> ISGOTT'undur, yani petrol yükleri için yazılmıştır. TSG(C) non-inert tankı yanıcı kabul eder ve kıvılcım kaynaklarının yok edilmesini ister; %35'te durma sınırını sıcak su için o da verir. Şirketinin usulü hangisini kullanıyorsa ona uy.</p>
+<p><b>Buharı (steam) hiç verme.</b> Atmosferi yanıcı olabilecek tanka steam verilmez; yüklü sis çok hızlı oluşur.</p></div></div>
+<h3 id="debi">Non-inert tanka ne kadar su verebilirim?</h3>
+<p>Prewash hesabında en <b>az</b> suyu bulmuştun. Burada tersine bir üst sınır var, ama toplam suya değil, <b>saatteki</b> suya. Jet güçlendikçe tankta kalan yüklü sis de artar.</p>
+<div class="tw"><table><thead><tr><th>Non-inert tankta</th><th>TSG(C), kimyasal</th><th>ISGOTT, petrol</th></tr></thead><tbody>
+<tr><td>Bir makine</td><td>60 m³/saatten az</td><td>En çok 60 m³/saat</td></tr>
+<tr><td>Bir meme (nozzle)</td><td>17,5 m³/saatten az</td><td>Sınır verilmez</td></tr>
+<tr><td>Tanka giren toplam su</td><td><b>En çok 110 m³/saat</b></td><td>En çok 180 m³/saat</td></tr></tbody></table></div>
+<p>TSG(C) yalnızca Annex II yüklerinden sonraki tank temizliğini anlatır, Annex I yükleri için ISGOTT'a gönderir. Kimyasal yükten sonra sınırın <b>110</b>'dur.</p>
+<details><summary>Önce sen düşün: Üç makinen var, her biri 40 m³/saat veriyor. Non-inert bir kimyasal tankta üçünü birden açar mısın?</summary><p>Hayır. 3 × 40 = 120 m³/saat, sınır 110'dur. İkisini açarsın, 80 m³/saat. Aynı suyu vermek daha uzun sürer; Q değişmez, süre değişir.</p></details>
+<h3 id="portatif">Portatif makine şartsa ne değişir?</h3>
+<p>Kapak açılır ve tanka hava girer. TSG(C) bu yüzden portatif makineyi <b>inert tankta kullandırmaz</b>; kullanılırsa tank non-inert sayılır. Sonra makinenin kendisi kıvılcım köprüsü olmasın diye dört şeye bakarsın:</p>
+<ul><li><b>Hortumu önce bağla, sonra indir.</b> Bağlantıyı makine tanktan çıkmadan sökme.</li>
+<li><b>Hortumun sürekliliğini ölç.</b> Kuru hortumda direnç metre başına en çok <b>6 ohm</b> olur. Tarihi ve sonucu kaydet.</li>
+<li><b>Makineyi doğal lifli halat taşısın.</b> Sentetik halat da su hortumunun kendisi de taşımaz.</li>
+<li><b>İskandili gelişigüzel sarkıtma.</b> Tam boy iskandil borusu (sounding pipe) varsa onu kullan. Yoksa metal parçaları gemiye topraklanmadan tanka hiçbir alet inmez. Bu kural jet durduktan sonra da <b>5 saat</b> sürer; tank sürekli mekanik havalandırılıyorsa 1 saate iner. Halata bağlı metal iskandil topraklı sayılmaz.</li></ul>
+<p>Prewash suyunu alım tesisine vermeden önce bir tankta topluyorsan iki şey daha var. Uyuşmayan yüklerin suyunu ve Annex I ile Annex II sularını karıştırma. Suyu yukarıdan serbest düşürme; giriş ağzı en az 1 m sıvı altında kalsın.</p>
 <p>Tehlikeleri bilince, işler plandan sapınca neyi önce durduracağını da bilirsin.</p>
 <h3 id="ters">Bir şey ters giderse?</h3>
-<dl><dt>Tankta su yükseliyor</dt><dd>Pompa yetişmiyor. Makineyi azalt veya durdur, suyu bas. Dengeyi kuramıyorsan prewash'ı üç kez tekrarlama usulüne geç (App. 6 par. 2) ve ikinci kaptana bildir.</dd>
+<dl><dt>Tankta su yükseliyor</dt><dd>Pompa yetişmiyor. Makineyi azalt veya durdur, suyu bas. Dengeyi kuramıyorsan prewash'ı üç kez tekrarlama usulüne geç ve ikinci kaptana bildir.</dd>
 <dt>Su basıncı düştü</dt><dd>Jet yüzeye ulaşmıyor olabilir. Manual'daki en düşük basınçla karşılaştır. O süreyi prewash süresine sayma.</dd>
+<dt>Buhar LFL'nin %35'ine çıktı</dt><dd>O tankta jetleri hemen durdur. Havalandırmayı sürdür, %10'un altına inip orada kalmadan başlama. Neden arttığını ara: dipte su mu birikti, sıcak su mu veriliyor?</dd>
 <dt>Su 60 °C'ye çıkmıyor</dt><dd>Sıcak su gereken yükte prewash'a başlama. Isıtıcıyı kontrol ettir, sörveyöre gecikmeyi bildir.</dd>
 <dt>Numune %0,1'in üstünde</dt><dd>Prewash sürer, prewash suyu alım tesisine gitmeye devam eder. Kaydı erken kapatma.</dd>
 <dt>Alım tesisi gelmedi veya doldu</dt><dd>Prewash'ı durdur. X tankıyla prewash veya resmî muafiyet olmadan ayrılamazsın. Kaptan, acente üzerinden liman yetkilisine başvurur.</dd>
-<dt>Güverteye prewash suyu döküldü</dt><dd>Pompayı ve makineyi durdur, alarm ver. NLS için kirlilik acil durum planını (Reg. 17) uygula. Prewash suyu da zararlı madde içerir.</dd></dl>
+<dt>Güverteye prewash suyu döküldü</dt><dd>Pompayı ve makineyi durdur, alarm ver. NLS için kirlilik acil durum planını uygula. Prewash suyu da zararlı madde içerir.</dd></dl>
 <p>Hiçbir şey ters gitmediyse geriye temiz bir kapanış kalır.</p>
 <h3>Bitirirken neyi unutma?</h3>
 <p>Pompayı ve hattı da prewash suyuyla yıkadığından emin ol; tank temiz, boru kirli kalabilir. Framo, tank yıkama bitmeden önce pompanın kargo valfi kapalıyken 1–2 dakika çalıştırılıp içinin temizlenmesini, deniz suyu kullanıldıysa tankın ve pompanın tatlı suyla durulanmasını önerir.</p>
+<h3 id="kaptan2">2. kaptan olarak sana ne kalır?</h3>
+<p>TSG(C) 8.3.2, tank temizliği için <b>yazılı plan</b> ister ve plandan önemli sapmanın yazılı onaylanmasını bekler. Prewash günü bu planı sen hazırlarsın. Şu altı soruya cevap versin:</p>
+<ul><li>Hangi tank, hangi yük, SDS'teki tehlikeler ne?</li><li>Tank inert mi, non-inert mi çalışılacak; oksijeni ve LFL'yi kim, ne sıklıkla ölçecek?</li><li>Hangi makineler, saatte ne kadar su, en az Q ne kadar?</li><li>Su soğuk mu sıcak mı, hangi sırayla?</li><li>Prewash suyu nereye gidiyor, hangi yükle karışmamalı?</li><li>Kim nerede duracak, neyi giyecek, dur işareti ne?</li></ul>
+<p><b>Denetçi sorarsa ne gösteririm?</b> Yazılı planı, gaz ölçüm kayıtlarını, hortumların direnç kaydını, Cargo Record Book (D) kısmını ve alım tesisi makbuzunu.</p>
+<h3 id="goster">Gemide yap ve göster</h3>
+<p>Portatif bir tank yıkama hortumunun kayıt numarasını ve son süreklilik testini bul. Sonra kendi geminin en büyük kargo tankı için makinelerin toplam debisini Manual'dan topla ve 110 m³/saat ile karşılaştır. Sonucu 2. kaptana göster.</p>
 <h3>Kendi pratik notun</h3>
 <label for="note">Kendi gemindeki uygulamayı buraya yazabilirsin: makine debileri, ısıtıcının süresi, prewash'ta kimin nerede durduğu.</label><textarea id="note"></textarea>
 <p class="next">Prewash'ı baştan sona gördün: neden var, kime gerekir, ne kadar su ister, nasıl yapılır, nasıl kanıtlanır. <a href="#sorular">Bakalım kendin anlatabiliyor musun?</a></p>
@@ -312,18 +392,22 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <h2>Hızlı tekrar</h2>
 <p>Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
 <div class="cards">
-<details><summary>Prewash'ı hangi dört durum zorunlu kılar?</summary><p><b class="k">X; Manual'a uyulmaması; high-viscosity veya solidifying Y; belirli alanlarda persistent floater.</b> <span class="src">(Reg. 13.6.1, 13.7.1.2–13.7.1.4)</span></p></details>
-<details><summary>Prewash'tan önce tankta ne yapılmış olmalı?</summary><p><b class="k">Azami ölçüde boşaltma.</b> Manual'daki usulle. <span class="src">(Reg. 13.1.2)</span></p></details>
-<details><summary>Muafiyeti kim ister, kim verir?</summary><p><b class="k">Kaptan ister, yükü alan ülkenin hükûmeti verir.</b> <span class="src">(Reg. 13.4)</span></p></details>
-<details><summary>Formülde r hangi birimdedir, büyük tankta tabanı kaçtır?</summary><p><b class="k">Metreküp; 0,100 m³.</b> 500 m³ ve üstü tanklar için. <span class="src">(App. 6 par. 20)</span></p></details>
-<details><summary>k değerleri kaçtır?</summary><p><b class="k">Y: 0,5 ve 1,0. X: 1,2 ve 2,4.</b> High-viscosity veya solidifying yükte iki kat. <span class="src">(App. 6 par. 20)</span></p></details>
-<details><summary>Sıcak su en az kaç derecedir, hangi viskoziteye bakılır?</summary><p><b class="k">60 °C; 20 °C'deki viskozite.</b> 50 mPa·s veya üstünde ya da yük solidifying ise. <span class="src">(App. 6 par. 3, 10)</span></p></details>
-<details><summary>Prewash suyu dipte birikiyorsa ne yapılır?</summary><p><b class="k">Prewash'ı üç kez tekrarla.</b> Aralarda tankı iyice süzdür. <span class="src">(App. 6 par. 2)</span></p></details>
-<details><summary>X'te ölçerek bitirmenin sınırı nedir?</summary><p><b class="k">Ağırlıkça %0,1 veya altı.</b> Sonra tank boşalana kadar alım tesisine basılır. <span class="src">(Reg. 13.6.1.1)</span></p></details>
-<details><summary>Zorunlu prewash defterde hangi harfle yazılır?</summary><p><b class="k">(D).</b> Sörveyörün kısmı (J)'dir. <span class="src">(App. 2)</span></p></details>
+<details><summary>MARPOL 60 °C isterken kılavuz soğuk su öneriyorsa çelişki var mı?</summary><p><b class="k">Hayır.</b> Şart yalnızca zorunlu prewash'ta ve iki yük grubunda vardır; sıcak suyun etkiyi azalttığı yük aynı cümlede istisnadır. Gemindeki cevap Addendum B'dedir.</p></details>
+<details><summary>Hangi üç yükte sıcak su yanlış başlangıçtır?</summary><p><b class="k">Polimerleşen yük, kuruyan yağ, izosiyanat.</b> Bu bir kılavuz önerisidir. İlk ikisi ortam sıcaklığındaki suyla başlar, izosiyanata su değmez.</p></details>
+<details><summary>Prewash'ı hangi dört durum zorunlu kılar?</summary><p><b class="k">X; Manual'a uyulmaması; high-viscosity veya solidifying Y; belirli alanlarda persistent floater.</b></p></details>
+<details><summary>Prewash'tan önce tankta ne yapılmış olmalı?</summary><p><b class="k">Azami ölçüde boşaltma.</b> Manual'daki usulle.</p></details>
+<details><summary>Muafiyeti kim ister, kim verir?</summary><p><b class="k">Kaptan ister, yükü alan ülkenin hükûmeti verir.</b></p></details>
+<details><summary>Formülde r hangi birimdedir, büyük tankta tabanı kaçtır?</summary><p><b class="k">Metreküp; 0,100 m³.</b> 500 m³ ve üstü tanklar için.</p></details>
+<details><summary>k değerleri kaçtır?</summary><p><b class="k">Y: 0,5 ve 1,0. X: 1,2 ve 2,4.</b> High-viscosity veya solidifying yükte iki kat.</p></details>
+<details><summary>Sıcak su en az kaç derecedir, hangi viskoziteye bakılır?</summary><p><b class="k">60 °C; 20 °C'deki viskozite.</b> 50 mPa·s veya üstünde ya da yük solidifying ise.</p></details>
+<details><summary>Prewash suyu dipte birikiyorsa ne yapılır?</summary><p><b class="k">Prewash'ı üç kez tekrarla.</b> Aralarda tankı iyice süzdür.</p></details>
+<details><summary>X'te ölçerek bitirmenin sınırı nedir?</summary><p><b class="k">Ağırlıkça %0,1 veya altı.</b> Sonra tank boşalana kadar alım tesisine basılır.</p></details>
+<details><summary>Zorunlu prewash defterde hangi harfle yazılır?</summary><p><b class="k">(D).</b> Sörveyörün kısmı (J)'dir.</p></details>
 <details><summary>Açık tank yıkama kapağının yanında en büyük tehlike nedir?</summary><p><b class="k">Çukurda biriken yük buharı.</b> Oksijen normal ölçülse bile. Yığılan birine yalnızca BA ile gidilir.</p></details>
+<details><summary>Non-inert tankta jet hangi LFL yüzdesinde açılır, hangisinde durur?</summary><p><b class="k">%10'da açılır, %35'te durur.</b> Yeniden başlamak için yine %10 gerekir.</p></details>
+<details><summary>Kimyasal yükten sonra non-inert tanka saatte en çok ne kadar su verilir?</summary><p><b class="k">110 m³.</b> Tek makine 60, tek meme 17,5 m³/saatten az.</p></details>
 </div>
-<p class="next">Tahliyeyi ve su testini yeniden görmek istersen: <a href="index.html">Bölüm 2: Stripping ve su testi</a></p>
+<p class="next">Prewash suyu alım tesisine gitti. Geri kalan suyu denize verebilir misin? <a href="bolum4.html">Bölüm 4: Şimdi denize basabilir miyim?</a> Geri dönmek istersen: <a href="index.html">Bölüm 2: Stripping ve su testi</a></p>
 </section>
 
 <section id="terimler">
@@ -334,16 +418,19 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <dt>Reception facility<span>Alım tesisi</span></dt><dd>Prewash suyunu ve artığı gemiden alan yer. Barç veya tanker kamyon da olabilir.</dd>
 <dt>P&amp;A Manual<span>Procedures and Arrangements Manual</span></dt><dd>Geminin İdare onaylı usul kitabı. Prewash usulü Addendum B'sindedir.</dd>
 <dt>Administration<span>İdare</span></dt><dd>Geminin bayrak devletinin yetkili makamı.</dd>
-<dt>Surveyor<span>Sörveyör, Reg. 16.1</span></dt><dd>Liman devletinin Annex II denetimi için atadığı veya yetkilendirdiği kişi.</dd>
+<dt>Surveyor<span>Sörveyör</span></dt><dd>Liman devletinin Annex II denetimi için atadığı veya yetkilendirdiği kişi.</dd>
 <dt>Effluent<span>Atık su</span></dt><dd>Kuralın dilinde, tanktan alım tesisine giden prewash suyu. X'te oran bunda ölçülür.</dd>
 <dt>Prewash suyu<span>Slop</span></dt><dd>Prewash'ta kullanılan ve yük artığıyla kirlenen su. Slop, normal tank yıkamadan çıkan kirli su için de kullanılır.</dd>
-<dt>High-viscosity substance<span>Reg. 1.17.1</span></dt><dd>Tahliye sıcaklığında 50 mPa·s veya üstünde olan X ya da Y maddesi.</dd>
-<dt>Solidifying substance<span>Reg. 1.15.1</span></dt><dd>Erime noktasının 5 °C'den az (erime noktası 15 °C'nin altındaysa) veya 10 °C'den az (15 °C ve üstündeyse) üstünde boşaltılan madde.</dd>
-<dt>Persistent floater<span>Reg. 1.23</span></dt><dd>Su üstünde tabaka yapan madde. 20 °C'de yoğunluğu en fazla 1025 kg/m³, kinematik viskozitesi 10 cSt'den yüksek; buhar basıncı en fazla 0,3 kPa; çözünürlüğü sıvıda en fazla %0,1, katıda en fazla %10.</dd>
+<dt>High-viscosity substance</dt><dd>Tahliye sıcaklığında 50 mPa·s veya üstünde olan X ya da Y maddesi.</dd>
+<dt>Solidifying substance</dt><dd>Erime noktasının 5 °C'den az (erime noktası 15 °C'nin altındaysa) veya 10 °C'den az (15 °C ve üstündeyse) üstünde boşaltılan madde.</dd>
+<dt>Persistent floater</dt><dd>Su üstünde tabaka yapan madde. 20 °C'de yoğunluğu en fazla 1025 kg/m³, kinematik viskozitesi 10 cSt'den yüksek; buhar basıncı en fazla 0,3 kPa; çözünürlüğü sıvıda en fazla %0,1, katıda en fazla %10.</dd>
 <dt>Rotary water jet<span>Döner su jeti</span></dt><dd>Tank yıkama makinesinin dönerek püskürttüğü basınçlı su.</dd>
-<dt>Cycle<span>Çevrim</span></dt><dd>Makinenin aynı yöne iki kez üst üste bakması arasında geçen tam tur (App. 6 kısım A).</dd>
+<dt>Cycle<span>Çevrim</span></dt><dd>Makinenin aynı yöne iki kez üst üste bakması arasında geçen tam tur.</dd>
 <dt>Recycling<span>Dolaştırma</span></dt><dd>Aynı prewash suyunun yeniden kullanılması.</dd>
 <dt>BA<span>Breathing apparatus</span></dt><dd>Kendi havasını taşıyan solunum cihazı. Filtreli maske değildir.</dd>
+<dt>LFL<span>Lower flammable limit</span></dt><dd>Havadaki yanıcı buharın tutuşabileceği en düşük oran. Yanıcı gaz ölçeri sonucu bunun yüzdesi (% LFL) olarak gösterir.</dd>
+<dt>Inert / non-inert tank</dt><dd>Oksijeni hacimce %8'i geçmeyen tank inerttir. Bu ölçümle kanıtlanmadıysa tank non-inert sayılır.</dd>
+<dt>Steam<span>Su buharı</span></dt><dd>Tanka temizlik için verilen buhar. Yük buharıyla karıştırma.</dd>
 </dl></section>
 
 <section id="kayit">
@@ -356,9 +443,37 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p id="bk" aria-live="polite"></p>
 </div><div>
 <h3 style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg., App. ve IBC Code</b> kuraldır. <b>ISGOTT, TSG(C), Verwey, Framo ve MAIB</b> kılavuz veya rapordur, kural değildir. <b>Mantığı</b>, benzetme, uydurma örnek kaynakta yazmaz; sınavda kural diye yazma. Kılavuz ile kural çelişirse kural geçerlidir.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Araçlar</b></p>
+<ul><li>En az su miktarı: <span class="src">App. 6 kısım B par. 20 ve 21</span></li><li>Category X mi? <span class="src">Reg. 13.6.1.1</span></li><li>Manual'a uygun boşaltılamadı mı? <span class="src">Reg. 13.7.1.2</span></li><li>High-viscosity veya solidifying Y mi? <span class="src">Reg. 13.7.1.3</span></li><li>Kurallı alanda persistent floater mı? <span class="src">Reg. 13.7.1.4</span></li></ul>
+<p><b>Tank zaten boş, neden bir de limanda prewash yapıyoruz?</b></p>
+<ul><li><span class="src">Reg. 6.1.1</span></li></ul>
+<p><b>Prewash hangi tankta zorunlu?</b></p>
+<ul><li>3. Yük Category Y ve high-viscosity veya solidifying mi? <span class="src">Reg. 1.17.1; Reg. 1.15.1</span></li><li>4. Yük, belirli alanlarda boşaltılan bir persistent floater mı? <span class="src">Reg. 1.23</span></li><li>Category X: <span class="src">Reg. 13.6.1.1</span></li><li>Manual'a uyulmadı: <span class="src">Reg. 13.7.1.2</span></li><li>High-viscosity veya solidifying Y: <span class="src">Reg. 13.7.1.3</span></li><li>Persistent floater: <span class="src">Reg. 13.7.1.4</span></li></ul>
+<p><b>Prewash'tan ne zaman muaf olunur?</b></p>
+<ul><li>Aynı veya uyumlu yük: <span class="src">Reg. 13.4.1</span></li><li>Başka limanda prewash: <span class="src">Reg. 13.4.2</span></li><li>Havalandırmayla temizlik: <span class="src">Reg. 13.4.3; Reg. 16.7</span></li></ul>
+<p><b>Prewash için en az ne kadar su gerekir?</b></p>
+<ul><li>Önce birlikte çözelim: <span class="src">MAIB raporu, s. 23</span></li></ul>
+<p><b>Prewash nasıl yapılır, her adım neden gerekli?</b></p>
+<ul><li>Bütün yüzeyler yıkanır: <span class="src">App. 6 par. 1 ve 8</span></li><li>Tek konum yeter: <span class="src">App. 6 par. 1</span></li><li>Sıcak su, en az 60 °C: <span class="src">App. 6 par. 3 ve 10</span></li><li>Erime noktasının 20–25 °C üstü: <span class="src">Verwey s. 12</span></li><li>Önce soğuk, sonra sıcak: <span class="src">TSG(C) 8.4.4</span></li><li>Sıcak su ne zaman zorunlu, ne zaman yanlış? <span class="src">Appendix 6; App. 6 par. 3; App. 6 par. 10; Appendix 4, Addendum B, .3; Reg. 13.7.1.1; Verwey s. 14, 504; Verwey s. 14, 510; Reg. 13.5.1; Verwey s. 14; TSG(C) 1.6.4; IBC Code 21.6.2, 21.6.3</span></li><li>Aynı prewash suyunu yeniden kullanabilir miyim? <span class="src">App. 6 par. 13–19; TSG(C) 8.4.6; ISGOTT 12.3.5.2</span></li><li>Deterjan ekleyebilir miyim? <span class="src">App. 6 kısım C; Reg. 13.5.1</span></li></ul>
+<p><b>Prewash'ın bittiğini nereden biliyoruz?</b></p>
+<ul><li>X, birinci yol: ölç: <span class="src">Reg. 13.6.1.1</span></li><li>X, ikinci yol: usulü uygula: <span class="src">Reg. 13.6.1.3; Reg. 16.5; Reg. 13.7.1.3 ve 13.7.1.4</span></li></ul>
+<p><b>Cargo Record Book'a ne yazarım?</b></p>
+<ul><li>Kim imzalar? <span class="src">Reg. 15.4; Reg. 15.1 ve 15.4, MEPC.314(74); Reg. 13.6.1.1, 16.4, 16.7; Reg. 16.3</span></li><li>Hangi kâğıdı saklarım? <span class="src">Reg. 15.5</span></li></ul>
+<p><b>Gemide prewash gününü nasıl yönetirim?</b></p>
+<ul><li>Limana varmadan neyi hazırlarım? <span class="src">IBC Code 21.6.2; IBC Code 21.6.3; ILT, Hollanda; TSG(C) 8.3.4; MAIB 2.4.2</span></li><li>Sıcak su ve basınç: <span class="src">App. 6 par. 3 ve 10</span></li><li>Statik elektrik: <span class="src">TSG(C) 1.4.5</span></li><li>Suyla tepkiyen yük: <span class="src">Paris MoU kılavuzu, 2026</span></li><li>Oksijeni çıkar: <span class="src">TSG(C) 8.4.5</span></li><li>Buharı azalt: <span class="src">ISGOTT 12.3.5.2</span></li><li>Jeti açabilir miyim? <span class="src">TSG(C) 8.4.4; TSG(C) 8.4.6, ISGOTT 12.3.6.8</span></li><li>Portatif makine şartsa ne değişir? <span class="src">TSG(C) 5.11.2, 8.4.5; TSG(C) 5.11.2; ISGOTT 12.3.6.3; ISGOTT 12.3.6.1; ISGOTT 12.3.5.2; TSG(C) 8.7.2; ISGOTT 12.3.6.5</span></li><li>Tankta su yükseliyor: <span class="src">App. 6 par. 2</span></li><li>Güverteye prewash suyu döküldü: <span class="src">Reg. 17</span></li></ul>
+<p><b>Hızlı tekrar</b></p>
+<ul><li>MARPOL 60 °C isterken kılavuz soğuk su öneriyorsa çelişki var mı? <span class="src">App. 6 par. 3 ve 10; App. 4</span></li><li>Hangi üç yükte sıcak su yanlış başlangıçtır? <span class="src">Verwey s. 14</span></li><li>Prewash'ı hangi dört durum zorunlu kılar? <span class="src">Reg. 13.6.1, 13.7.1.2–13.7.1.4</span></li><li>Prewash'tan önce tankta ne yapılmış olmalı? <span class="src">Reg. 13.1.2</span></li><li>Muafiyeti kim ister, kim verir? <span class="src">Reg. 13.4</span></li><li>Formülde r hangi birimdedir, büyük tankta tabanı kaçtır? <span class="src">App. 6 par. 20</span></li><li>k değerleri kaçtır? <span class="src">App. 6 par. 20</span></li><li>Sıcak su en az kaç derecedir, hangi viskoziteye bakılır? <span class="src">App. 6 par. 3, 10</span></li><li>Prewash suyu dipte birikiyorsa ne yapılır? <span class="src">App. 6 par. 2</span></li><li>X'te ölçerek bitirmenin sınırı nedir? <span class="src">Reg. 13.6.1.1</span></li><li>Zorunlu prewash defterde hangi harfle yazılır? <span class="src">App. 2</span></li><li>Non-inert tankta jet hangi LFL yüzdesinde açılır, hangisinde durur? <span class="src">ISGOTT 12.3.5.2</span></li><li>Kimyasal yükten sonra non-inert tanka saatte en çok ne kadar su verilir? <span class="src">TSG(C) 8.4.6</span></li></ul>
+<p><b>Sözlük: bir terimi unutursan</b></p>
+<ul><li>Surveyor: <span class="src">Reg. 16.1</span></li><li>High-viscosity substance: <span class="src">Reg. 1.17.1</span></li><li>Solidifying substance: <span class="src">Reg. 1.15.1</span></li><li>Persistent floater: <span class="src">Reg. 1.23</span></li><li>Cycle: <span class="src">App. 6 kısım A</span></li></ul>
+<p><b>Prewash sırası: altı adım</b></p>
+<ul><li>Tankı boşalt ve süzdür: <span class="src">Reg. 13.1.2</span></li><li>Suyu, makineyi ve alım tesisini hazırla: <span class="src">App. 4, Addendum B</span></li><li>Prewash sürerken durmadan bas: <span class="src">App. 6 par. 1–2, 8–9</span></li><li>En az suyu geçirdiğini say: <span class="src">App. 6 par. 4, 11, 20</span></li><li>Tankı ve hattı süzdür: <span class="src">App. 6 par. 5, 12</span></li><li>Deftere yaz, imzalat, makbuzu al: <span class="src">Reg. 15.2, 16; App. 2</span></li></ul>
+</details>
 <p>Kurallar <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> metninden (Reg. 1, 6, 13, 15, 16, Appendix 2, 4, 6, 7) ve persistent floater kuralını getiren <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.315(74).pdf">MEPC.315(74)</a>'ten alındı. IBC Code sütun o işaretleri <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.318(74).pdf">MEPC.318(74)</a>'tendir (16.2.7; 21.6.2, 21.6.3).</p>
-<p>Reg. 13 ve Appendix 6, <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasıyla</a> karşılaştırıldı; kullanılan kısımlar aynıdır. Paris MoU'nun <a href="https://parismou.org/download/pscc59-2026-07-marpol-annex-ii-unloading-stripping/">2026 tarihli prewash denetim kılavuzu</a> da aynı dört durumu sayar. IMO'nun <a href="https://www.imo.org/en/mediacentre/meetingsummaries/pages/mepc-85-meeting-summary.aspx">MEPC 85 özetinde</a> (30 Kasım–4 Aralık 2026) Annex II değişikliği yer almıyor. IMO, erime noktası yüksek veya koyu yüklerde stripping ve prewash kurallarını güçlendirmeyi çalışıyor (PPR 13, 2026); kabul edilmiş yeni bir metne rastlanmadı. 2015 sonrası değişikliklerin tam listesi ise doğrulanmadı.</p>
-<p><b>Uygulama kısmı</b> (kural değildir): <a href="https://assets.publishing.service.gov.uk/media/547c6fd4ed915d4c0d00005b/JoEikReport.pdf">MAIB kaza raporu</a>; <a href="https://www.framo.com/media/t1jborvm/no10_1993__operation_of_framo_cargo_pumps.pdf">Framo bülteni No. 10</a>, bölüm 6; Hollanda denetim kurumunun <a href="https://english.ilent.nl/topics/shipping/seagoing-vessels/cargo-on-seagoing-vessels/mandatory-pre-wash-marpol-annex-ii">prewash sayfası</a>. "Genel bilgi" yazan satırların ve arıza tablosundaki Reg. numarasız önerilerin ayrı bir kaynağı yoktur.</p>
+<p>Reg. 13 ve Appendix 6, <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasıyla</a> karşılaştırıldı; kullanılan kısımlar aynıdır. Paris MoU'nun <a href="https://parismou.org/download/pscc59-2026-07-marpol-annex-ii-unloading-stripping/">2026 tarihli prewash denetim kılavuzu</a> da aynı dört durumu sayar. IMO'nun <a href="https://www.imo.org/en/mediacentre/meetingsummaries/pages/mepc-85-meeting-summary.aspx">MEPC 85 özetinde</a> (30 Kasım–4 Aralık 2026) Annex II değişikliği yer almıyor. IMO, erime noktası yüksek veya koyu yüklerde stripping ve prewash kurallarını güçlendirmeyi çalışıyor (PPR 13, 2026); kabul edilmiş yeni bir metne rastlanmadı. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3).</p>
+<p><b>Uygulama kısmı</b> (kural değildir): <a href="https://assets.publishing.service.gov.uk/media/547c6fd4ed915d4c0d00005b/JoEikReport.pdf">MAIB kaza raporu</a>; <a href="https://www.framo.com/media/t1jborvm/no10_1993__operation_of_framo_cargo_pumps.pdf">Framo bülteni No. 10</a>, bölüm 6; Hollanda denetim kurumunun <a href="https://english.ilent.nl/topics/shipping/seagoing-vessels/cargo-on-seagoing-vessels/mandatory-pre-wash-marpol-annex-ii">prewash sayfası</a>. Hepsi 22 Aralık 2026'da yeniden açılıp metinle karşılaştırıldı. Arıza tablosundaki Reg. numarasız öneriler bizim çıkarımımızdır, ayrı bir kaynağı yoktur.</p>
+<p><b>Emniyet kılavuzları:</b> ISGOTT 6. baskı (International Safety Guide for Oil Tankers and Terminals) ve Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C). Madde numaraları yukarıdaki listededir. Kitaplardan alıntı yapılmadı, bilgi kendi cümlelerimizle anlatıldı. <b>Tank temizliği:</b> Dr. Verwey's Tank Cleaning Guide 12. baskı (2024), metinde "Verwey". Üçü de kural değil, sektör kılavuzudur; geminde şirket usulü ve P&amp;A Manual geçerlidir.</p>
 <p>"Mantığı" diye başlayan satırlar ile lavabo benzetmesi kaynakta yazmaz; kuralı anlaşılır kılmak için eklendi. Sınavda kural olarak yazma. Soruların ve tekrar planının neden böyle kurulduğu Bölüm 2'nin sonunda açıklanır.</p>
 </div></div>
 </section>
@@ -367,17 +482,18 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 const $=i=>document.getElementById(i),KEY='zabit.h5b3';
 const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
 const f3=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:3,maximumFractionDigits:3});
-const DEF={v:1,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+const DEF={v:2,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
 let S=structuredClone(DEF);
 const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
 function merge(d){const r=structuredClone(DEF);if(!valid(d))return r;if(valid(d.q))r.q=d.q;if(valid(d.o))r.o=d.o;if(typeof d.note==='string')r.note=d.note;
- const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};return r}
+ const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};
+ /* v2: 3 yeni soru; kaydedilmiş tur yeni sorularla tamamlanır */ if(!(d.v>=2)&&r.r.done){r.r.done=false;r.r.lv=Math.max(0,r.r.lv-1)}return r}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 
 /* dört soru */
 function gates(){const c=$('dc').value,ok=$('dm').checked,h=$('dh').checked,p=$('dp').checked,a=$('da').checked;
  const g=[['Category X mi?',c==='X','Reg. 13.6.1.1'],['Manual\'a uygun boşaltılamadı mı?',!ok,'Reg. 13.7.1.2'],['High-viscosity veya solidifying Y mi?',c==='Y'&&h,'Reg. 13.7.1.3'],['Kurallı alanda persistent floater mı?',c==='Y'&&p&&a,'Reg. 13.7.1.4']],i=g.findIndex(x=>x[1]);
- $('gates').innerHTML=g.map((x,k)=>`<li class="${k===i?'on':i>=0&&k>i?'off':''}"><b>${x[0]}</b><span>${i>=0&&k>i?'sormaya gerek yok':x[1]?'Evet':'Hayır'}</span><small>${x[2]}</small></li>`).join('');
+ $('gates').innerHTML=g.map((x,k)=>`<li class="${k===i?'on':i>=0&&k>i?'off':''}"><b>${x[0]}</b><span>${i>=0&&k>i?'sormaya gerek yok':x[1]?'Evet':'Hayır'}</span></li>`).join('');
  $('dv').textContent=i<0?'Prewash gerekmez.':'Prewash gerekir.';
  $('dw').textContent=i===0?'Gemi, prewash yapılmadan tahliye limanından ayrılamaz.'+(ok?'':' Manual\'a uyulmaması bunu değiştirmez; yine de önce tankı azami ölçüde boşalt.'):i===1?'Limandan ayrılmadan yapılır. Sörveyör başka bir önlemi yeterli bulursa gerekmez.':i===2?'Prewash suyu, tank boşalana kadar alım tesisine verilir.':i===3?'Prewash suyu, tank boşalana kadar tahliye limanındaki alım tesisine verilir.':c==='Y'&&p?'Yük persistent floater, ama kural yalnızca dört Avrupa alanında uygulanır.':c==='Z'&&(h||p)?'Üçüncü ve dördüncü sorular yalnızca Category Y içindir.':'Tanka konan su, Reg. 13.2 şartlarıyla denize verilebilir (Bölüm 4).'}
 
@@ -392,19 +508,32 @@ function water(){const k=+$('wc').value,V=+$('wv').value,L=+$('wr').value,t=L/10
 
 /* seviye */
 function level(){const a=+$('li').value,b=+$('lo').value,h=Math.max(0,(a-b)/6),y=Math.min(120,h*9);$('lio').textContent=a+' m³/saat';$('loo').textContent=b+' m³/saat';
- $('lv').innerHTML=`<path d="M40 20V180H400V20" fill="var(--inside)" stroke="var(--steel)" stroke-width="4"/><rect x="42" y="${178-Math.max(4,y)}" width="356" height="${Math.max(4,y)}" fill="var(--water)"/><path d="M42 176H398" stroke="var(--res)" stroke-width="5"/><path d="M130 0V44" stroke="var(--steel)" stroke-width="10"/><circle cx="130" cy="52" r="12" fill="var(--key)"/><path class="fl" d="M130 60L${130-(y>8?46:70)} ${174-y}M130 60V${174-y}M130 60L${130+(y>8?46:70)} ${174-y}" fill="none" style="stroke:var(--water);stroke-width:5"/><path d="M350 172V0" stroke="var(--steel)" stroke-width="14"/><path d="M350 172V0" stroke="${b?'var(--water)':'var(--inside)'}" stroke-width="7"/><text x="150" y="40">Makine</text><text x="336" y="40" text-anchor="end">Pompa</text><text x="220" y="${y>40?150:120}" text-anchor="middle" style="font-size:20px">${h>0?'Su: '+fmt(h)+' cm':'Taban açık'}</text>`;
+ $('lv').innerHTML=`<path d="M40 20V180H400V20" fill="var(--inside)" stroke="var(--steel)" stroke-width="4"/><rect x="42" y="${178-Math.max(4,y)}" width="356" height="${Math.max(4,y)}" fill="var(--water)"/><path d="M42 176H398" stroke="var(--res)" stroke-width="5"/><path d="M130 0V44" stroke="var(--steel)" stroke-width="10"/><circle cx="130" cy="52" r="12" fill="var(--key)"/><path class="fl" d="M130 60L${130-(y>8?46:70)} ${174-y}M130 60V${174-y}M130 60L${130+(y>8?46:70)} ${174-y}" fill="none" style="stroke:var(--water);stroke-width:5"/><path d="M350 172V0" stroke="var(--steel)" stroke-width="14"/><path d="M350 172V0" stroke="${b?'var(--water)':'var(--inside)'}" stroke-width="7"/>${nb(162,52,1)}${ld(350,60,322,60)}${nb(310,60,2)}${ld(70,178,70,192)}${nb(70,190,3)}${h>0?ld(376,174-y/2,416,174-y/2)+nb(424,174-y/2,4):""}<text x="236" y="108" text-anchor="middle" style="font-size:20px">${h>0?'Su: '+fmt(h)+' cm':'Taban açık'}</text>`;
  $('lvv').textContent=a>b?'Su birikiyor. Jet, tabandaki artığa ulaşamıyor.':a<b?'Taban açık, ama pompa verilenden fazlasını istiyor; kuru çalışabilir. Hızını düşür.':'Denge kuruldu. Kir oluştuğu gibi gidiyor.'}
+
+/* tank havası: TSG(C) 8.4, ISGOTT 12.3.5.2 */
+function air(){const y=$('ay').checked,p=$('ap').checked,s=$('as').checked,o=+$('ao').value,l=+$('al').value,n=o<=8;$('aoo').textContent='%'+fmt(o);$('alo').textContent='%'+l;
+ const X=v=>20+v/60*400;$('av').innerHTML=`<rect x="20" y="10" width="${X(10)-20}" height="22" fill="var(--water)"/><rect x="${X(10)}" y="10" width="${X(35)-X(10)}" height="22" fill="var(--line)"/><rect x="${X(35)}" y="10" width="${420-X(35)}" height="22" fill="var(--res)"/><circle cx="${X(l)}" cy="21" r="11" fill="var(--key)" stroke="var(--ink)" stroke-width="3"/><text x="${X(10)}" y="62" text-anchor="middle">%10</text><text x="${X(35)}" y="62" text-anchor="middle">%35</text><text x="420" y="62" text-anchor="end">%60</text>`;
+ const r=!y?['Yanma engeli yok.','Yükü ve buharı yanıcı olmayan birçok tank inert gaz kullanılmadan temizlenir. Zehirli buhar ve sıcak su tehlikesi yine sürer.']:
+ n&&!p?[s?'Devam et.':'Açabilirsin: tank inert.','Oksijen %8\'i geçmiyor, yanma olamaz. Pozitif basıncı ve kapalı açıklıkları koru.']:
+ n&&p?['Böyle açma.','Portatif makine için kapak açılır ve hava girer. Bu tankı inert sayamazsın. Sabit makineyle çalış ya da tankı non-inert usulüyle hazırla.']:
+ s?(l>=35?['Hemen durdur.','Sınıra geldin. Havalandır, %10 veya altına inip orada kalınca yeniden başla.']:['Devam et, ölçmeyi sürdür.','%35\'in altındasın. Tankın farklı seviyelerinde sık ölç; tek nokta seni yanıltabilir.']):
+ l<=10?['Açabilirsin.','Buhar %10 veya altında. Suyu saatte 110 m³\'ün altında tut ve dipte biriktirme.']:['Daha açma.','Dibi ve hattı suyla geçir, süzdür, havalandır. %10 veya altını bekle.'];
+ $('ar').textContent=r[0];$('aw').textContent=r[1]}
+for(const i of['ay','ap','as','ao','al'])$(i).addEventListener('input',air);air();
 
 /* altı adım */
 let U=0;const us=[
 ['Tankı boşalt ve süzdür','Prewash, tahliye bittikten sonra başlar. Tankı ve bağlı hattı Manual\'daki usulle azami ölçüde boşalt. Bu sıvı hâlâ yüktür ve terminale gider.','Kalan her litre prewash suyuna karışır. Az artıkla başlarsan prewash suyu daha temiz çıkar.','Reg. 13.1.2',{l:0,w:1,p:'dönüyor',m:1,to:'Terminal',k:'BOŞALT',e:'az artıkla başla',r:[318,318],f:1,c:'var(--res)'}],
 ['Suyu, makineyi ve alım tesisini hazırla','Tahliye hattını terminalden ayırıp alım tesisine bağla. Addendum B\'den makine yerlerini, en düşük basıncı, süreyi veya çevrimi oku. Gerekiyorsa suyu en az 60 °C\'ye ısıt.','Prewash başlayınca su durmadan gelir. Gidecek yer hazır değilse tankta birikir.','App. 4, Addendum B',{l:0,w:1,p:'durdu',to:'Alım tesisi',h:1,k:'HAZIRLA',e:'suyun gideceği yer hazır olsun',r:[450,112]}],
-['Prewash sürerken durmadan bas','Döner jetleri yeterli basınçla çalıştır, pompayı da aynı anda çalıştır. Sıvıyı en azda tut ve emme noktasına akıt. Bunu yapamıyorsan prewash\'ı üç kez tekrarla.','Gider açık kalırsa kir suyla gider. Kapalı kalırsa kir suyun içinde bekler.','App. 6 par. 1–2, 8–9',{l:.07,w:.5,j:1,h:1,p:'dönüyor',m:1,to:'Alım tesisi',b:.35,q:.45,k:'YIKA VE BAS',e:'gider hep açık',r:[318,318],f:1}],
+['Prewash sürerken durmadan bas','Döner jetleri yeterli basınçla çalıştır, pompayı da aynı anda çalıştır. Sıvıyı en azda tut ve emme noktasına akıt. Bunu yapamıyorsan prewash\'ı üç kez tekrarla.','Gider açık kalırsa kir suyla gider. Kapalı kalırsa kir suyun içinde bekler.','App. 6 par. 1–2, 8–9',{l:.07,w:.5,j:1,h:1,p:'dönüyor',m:1,to:'Alım tesisi',b:.35,q:.45,k:'PREWASH VE BAS',e:'gider hep açık',r:[318,318],f:1}],
 ['En az suyu geçirdiğini say','Geçen prewash suyu, formülle bulduğun Q\'dan az olamaz. X\'te veya solidifying yükte makinenin bütün yüzeyleri yıkadığını da doğrula. X\'te ölçüm yapılıyorsa sörveyör giden sudan numune alır.','Tank erken temiz görünebilir. Sayı ve numune, göze güvenmek zorunda bırakmaz.','App. 6 par. 4, 11, 20',{l:.07,w:0,j:1,h:1,p:'dönüyor',m:1,to:'Alım tesisi',b:.75,q:1,k:'SAY',e:'Q\'dan az olmasın',r:[436,190],f:1}],
 ['Tankı ve hattı süzdür','Makineleri durdur. Tankta, pompada ve hatta kalan son prewash suyunu da alım tesisine bas. Tank boşalmadan iş bitmez.','Son su da kirlidir. Boruda kalırsa bir sonraki işlemle denize çıkabilir.','App. 6 par. 5, 12',{l:0,w:0,p:'dönüyor',m:1,to:'Alım tesisi',b:1,q:1,k:'SÜZDÜR',e:'boruda da su kalmasın',r:[318,110],f:1}],
 ['Deftere yaz, imzalat, makbuzu al','Cargo Record Book (D) kısmını doldur. Sörveyörün (J) kısmını tamamladığını gör. Alım tesisinden miktarı, saati ve tarihi gösteren makbuzu al. Bunlar bitmeden sörveyörü gemiden uğurlama.','Tankın temizliği gözle kalır, kayıt ise yıllar sonra da kanıttır.','Reg. 15.2, 16; App. 2',{l:0,w:0,p:'durdu',to:'Alım tesisi',b:1,q:1,k:'İMZALAT',e:'kayıt yoksa kanıt yok',d:1}]];
 const START={l:.12,w:1,p:'durdu',to:'Terminal',k:'BAŞLA',e:'ilk ne yaparsın?'};let PR=null;const N=us.length;
 const PD='M318 318V70H456V92';
+const nb=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:17px">${n}</text>`;
+const ld=(a,c,e,f)=>`<path d="M${a} ${c}L${e} ${f}" stroke="var(--ink)" stroke-width="2"/>`;
 function washBuild(){const st='var(--steel)';
  $('wash').innerHTML=`<path d="M396 270H430V386H8V270Z" fill="var(--water)" opacity=".45"/><path d="M14 150H396V330Q396 372 352 372H58Q14 372 14 330Z" fill="var(--bg)" stroke="${st}" stroke-width="4"/><path d="M428 134H480V386H428Z" fill="${st}"/>
  <path d="M30 150V328H286V346H350V328H380V150Z" fill="var(--inside)" stroke="${st}" stroke-width="4"/>
@@ -416,19 +545,20 @@ function washBuild(){const st='var(--steel)';
  <circle cx="318" cy="318" r="20" fill="var(--bg)" stroke="${st}" stroke-width="4"/><path d="M318 304V332M304 318H332" id="zpi" stroke-width="5"/>
  <path id="zvm" d="M375 57L405 83V57L375 83Z" stroke-width="3"/>
  <rect x="434" y="90" width="42" height="44" fill="var(--bg)" stroke="${st}" stroke-width="4"/><rect id="zbx" class="lq" x="436" y="92" width="38" height="40" style="transform-origin:0 132px"/>
- <rect x="436" y="170" width="18" height="150" fill="var(--bg)"/><rect id="zq" class="lq" x="436" y="170" width="18" height="150" fill="var(--water)" style="transform-origin:0 320px"/><path d="M430 190H462" stroke="var(--hi)" stroke-width="4"/><text x="472" y="196" text-anchor="middle" style="fill:var(--bg)">Q</text><text x="454" y="344" text-anchor="middle" style="fill:var(--bg)">Su</text>
- <text id="zxh" x="14" y="48"></text><text x="172" y="232">Makine</text><text x="284" y="290" text-anchor="end">Pompa</text><text id="zxp" x="284" y="311" text-anchor="end"></text><text id="zxm" x="390" y="46" text-anchor="middle"></text><text id="zxt" x="478" y="20" text-anchor="end"></text>
- <g id="zdc" transform="translate(-124 0)"><path d="M172 190H232L246 204V282H172Z" fill="var(--bg)" stroke="var(--key)" stroke-width="4"/><path d="M184 214H232M184 230H232M184 246H216" stroke="var(--ink)" stroke-width="3"/><path d="M184 268Q192 254 198 266T212 262T234 264" fill="none" stroke="var(--res)" stroke-width="4"/></g>
+ <rect x="436" y="170" width="18" height="150" fill="var(--bg)"/><rect id="zq" class="lq" x="436" y="170" width="18" height="150" fill="var(--water)" style="transform-origin:0 320px"/><path d="M430 190H462" stroke="var(--hi)" stroke-width="4"/>
+ <text x="14" y="18" style="font-size:16px">Gemi, enine kesit</text><text x="478" y="18" text-anchor="end" style="font-size:16px">Sahil</text>${nb(180,226,1)}${nb(80,42,2)}${ld(298,318,276,306)}${nb(266,300,3)}${ld(330,220,346,220)}${nb(358,220,4)}${nb(390,40,5)}${nb(456,66,6)}${ld(445,320,445,336)}${nb(445,348,7)}${ld(60,322,60,342)}${nb(60,352,8)}
+ ${[1,2,3,4,5,6,7,8].map((n,i)=>nb(i<4?22:262,482+i%4*32,n)+`<text id="zs${n}" x="${i<4?44:284}" y="${488+i%4*32}"></text>`).join('')}
+ <g id="zdc" transform="translate(-124 0)"><path d="M172 190H232L246 204V282H172Z" fill="var(--bg)" stroke="var(--key)" stroke-width="4"/><path d="M184 214H232M184 230H232M184 246H216" stroke="var(--ink)" stroke-width="3"/><path d="M184 268Q192 254 198 266T212 262T234 264" fill="none" stroke="var(--res)" stroke-width="4"/><text x="209" y="304" text-anchor="middle">Kayıt</text></g>
  <circle cx="28" cy="420" r="19" fill="var(--key)"/><text id="zxn" x="28" y="427" text-anchor="middle" style="fill:var(--keyink);font-size:20px"></text><text id="zxk" class="w" x="58" y="418"></text><text id="zxe" x="58" y="442" style="font-size:17px"></text><circle id="zrg" class="rg" r="27"/>`}
 function pumpDraw(){if(!$('zpd'))washBuild();const n=PR?PR.n-1:U,z=n<0?START:us[n][4],show=(i,f)=>$(i).style.display=f?'':'none';
  $('zpl').style.transform=`scaleY(${z.l})`;$('zpl').setAttribute('fill',n<1?'var(--res)':'var(--water)');$('zpw').style.opacity=z.l||n<0?1:0;$('zpw').setAttribute('fill',n<1?'var(--res)':'var(--water)');$('zwl').style.opacity=z.w;
  $('zwi').setAttribute('stroke',z.h?'var(--water)':'var(--inside)');show('zwf',z.j);show('zjt',z.j);$('zmc').setAttribute('fill',z.j?'var(--key)':'var(--steel)');
  $('zpd').setAttribute('stroke',z.f?z.c||'var(--water)':'var(--inside)');show('zpf',z.f);$('zpi').setAttribute('stroke',z.p==='durdu'?'var(--steel)':'var(--key)');
- $('zvm').setAttribute('fill',z.m?'var(--key)':'var(--bg)');$('zvm').setAttribute('stroke',z.m?'var(--key)':'var(--ink)');$('zxm').textContent='Manifold: '+(z.m?'açık':'kapalı');$('zxt').textContent=z.to;$('zxp').textContent=z.p;$('zxh').textContent='Prewash suyu: '+(z.j?'akıyor':z.h?'hazır':'yok');
+ $('zvm').setAttribute('fill',z.m?'var(--key)':'var(--bg)');$('zvm').setAttribute('stroke',z.m?'var(--key)':'var(--ink)');$('zs1').textContent='Makine: '+(z.j?'dönüyor':'duruyor');$('zs2').textContent='Su girişi: '+(z.j?'akıyor':z.h?'hazır':'bağlı değil');$('zs3').textContent='Pompa: '+z.p;$('zs4').textContent='Tahliye hattı: '+(z.f?(n<1?'yük':'su'):'akış yok');$('zs5').textContent='Manifold valfi: '+(z.m?'açık':'kapalı');$('zs6').textContent=z.to+' tankı';$('zs7').textContent='Geçen su: '+(z.q>=1?'Q tamam':z.q?'Q\'dan az':'0');$('zs8').textContent='Yük artığı: '+(z.w>=1?'var':z.w?'azalıyor':'temizlendi');
  $('zbx').style.transform=`scaleY(${n<1?.85:z.b||0})`;$('zbx').setAttribute('fill',n<1?'var(--res)':'var(--water)');$('zq').style.transform=`scaleY(${(z.q||0)*.9})`;show('zdc',z.d);
  $('zxn').textContent=n<0?'?':n+1;$('zxk').textContent=z.k;$('zxe').textContent=z.e;show('zrg',z.r);if(z.r){$('zrg').setAttribute('cx',z.r[0]);$('zrg').setAttribute('cy',z.r[1])}
  const done=PR&&PR.n===N,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
- if(see){const [t,x,w,r]=us[n];$('un').textContent=`Adım ${n+1}/6. ${r}`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${w}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='X yükünün tahliyesi bitmek üzere. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
+ if(see){const [t,x,w,r]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${w}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='X yükünün tahliyesi bitmek üzere. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
  $('ub').disabled=!U;$('uf').textContent=U===N-1?'Baştan başla':'Sonraki adım';
  if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${us[i][4].k.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))}</button>`).join('');
  if(!PR)$('um').textContent=''}
@@ -438,24 +568,28 @@ function practice(){if(PR&&PR.n<N)PR=null;else{const o=us.map((_,i)=>i);do{for(l
 
 /* sorular */
 const Q=[
-['Category X maddesi boşaltılan tank Manual\'a tam uygun süzdürüldü. Prewash gerekir mi?',['Hayır, artık 75 L\'nin altındaysa gerekmez','Evet, tahliye limanından ayrılmadan','Evet, ama bir sonraki limanda yapılabilir','Yalnızca Avrupa limanlarında gerekir'],1,'Reg. 13.6.1.1: X tankı, iyi süzdürülmüş olsa da gemi tahliye limanından ayrılmadan prewash\'tan geçer. Başka limana bırakmak ancak Reg. 13.4\'e göre verilmiş muafiyetle olur.','gerek'],
-['Category Z tankı Manual\'a uygun boşaltıldı. Prewash gerekir mi?',['Evet, her NLS yükünde gerekir','Evet, yük high-viscosity ise','Evet, tank 500 m³\'ten büyükse','Hayır'],3,'Z için prewash\'ı yalnızca Manual\'a uymayan tahliye doğurur (Reg. 13.7.1.2). High-viscosity ve persistent floater kuralları Y içindir.','gerek'],
-['Y yükünün viskozitesi 20 °C\'de 90 mPa·s, tahliye sıcaklığında 35 mPa·s. Hangisi doğru?',['High-viscosity değildir, ama prewash yapılırsa sıcak su gerekir','High-viscosity\'dir ve sıcak su gerekir','High-viscosity değildir, soğuk su yeterlidir','High-viscosity\'dir, ama soğuk su yeterlidir'],0,'Sınıf tahliye sıcaklığındaki değere bakar (Reg. 1.17.1), sıcak su şartı ise 20 °C\'deki değere (App. 6 par. 3).','yuzey'],
+['Category X maddesi boşaltılan tank Manual\'a tam uygun süzdürüldü. Prewash gerekir mi?',['Hayır, artık 75 L\'nin altındaysa gerekmez','Evet, tahliye limanından ayrılmadan','Evet, ama bir sonraki limanda yapılabilir','Yalnızca Avrupa limanlarında gerekir'],1,'X tankı, iyi süzdürülmüş olsa da gemi tahliye limanından ayrılmadan prewash\'tan geçer. Başka limana bırakmak ancak Reg. 13.4\'e göre verilmiş muafiyetle olur.','gerek'],
+['Category Z tankı Manual\'a uygun boşaltıldı. Prewash gerekir mi?',['Evet, her NLS yükünde gerekir','Evet, yük high-viscosity ise','Evet, tank 500 m³\'ten büyükse','Hayır'],3,'Z için prewash\'ı yalnızca Manual\'a uymayan tahliye doğurur. High-viscosity ve persistent floater kuralları Y içindir.','gerek'],
+['Y yükünün viskozitesi 20 °C\'de 90 mPa·s, tahliye sıcaklığında 35 mPa·s. Hangisi doğru?',['High-viscosity değildir, ama prewash yapılırsa sıcak su gerekir','High-viscosity\'dir ve sıcak su gerekir','High-viscosity değildir, soğuk su yeterlidir','High-viscosity\'dir, ama soğuk su yeterlidir'],0,'Sınıf tahliye sıcaklığındaki değere bakar, sıcak su şartı ise 20 °C\'deki değere.','yuzey'],
 ['IBC Code sütun o\'da 16.2.7 yazan, akışkan hâlde ve Manual\'a uygun boşaltılmış bir Y yükü için prewash nerede gerekir?',['Dünyanın her yerinde','Yalnızca Antarktika\'da','Reg. 13.9\'daki dört Avrupa deniz alanında','Yalnızca Akdeniz\'de'],2,'Reg. 13.7.1.4, Kuzeybatı Avrupa suları, Baltık Denizi, Batı Avrupa suları ve Norveç Denizi\'nde uygulanır.','gerek'],
-['Prewash muafiyetini kim verir?',['Kaptan','Geminin klas kuruluşu','Yük sahibi','Yükü alan ülkenin hükûmeti, kaptanın isteği üzerine'],3,'Reg. 13.4 ve 16.6. Kaptan yalnızca ister. Verilirse sörveyör Cargo Record Book\'a işler.','muaf'],
-['Aynı yükü yeniden yükleyeceksin ve muafiyet istiyorsun. Tankta ne yapılmamalı?',['Isıtma','Yıkama ve balast alma','Havalandırma ve ölçüm','Süzdürme'],1,'Reg. 13.4.1: tank yüklemeden önce yıkanmayacak ve balastlanmayacak.','muaf'],
-['V = 800 m³ tankta su testi 45 L gösterdi. Y yükü için formüle hangi r girer?',['45','0,045 m³','0,100 m³','0,9 m³'],2,'500 m³ ve üstü tanklarda r için taban 0,100 m³\'tür (App. 6 par. 20). 0,9 m³ yalnızca X için seçenektir.','su'],
+['Prewash muafiyetini kim verir?',['Kaptan','Geminin klas kuruluşu','Yük sahibi','Yükü alan ülkenin hükûmeti, kaptanın isteği üzerine'],3,'Kaptan yalnızca ister. Verilirse sörveyör Cargo Record Book\'a işler.','muaf'],
+['Aynı yükü yeniden yükleyeceksin ve muafiyet istiyorsun. Tankta ne yapılmamalı?',['Isıtma','Yıkama ve balast alma','Havalandırma ve ölçüm','Süzdürme'],1,'Tank yüklemeden önce yıkanmayacak ve balastlanmayacak.','muaf'],
+['V = 800 m³ tankta su testi 45 L gösterdi. Y yükü için formüle hangi r girer?',['45','0,045 m³','0,100 m³','0,9 m³'],2,'500 m³ ve üstü tanklarda r için taban 0,100 m³\'tür. 0,9 m³ yalnızca X için seçenektir.','su'],
 ['Aynı tankta Y yükü akışkan yerine high-viscosity olursa en az su nasıl değişir?',['İki katına çıkar','Aynı kalır','Yarıya iner','Dört katına çıkar'],0,'k, 0,5\'ten 1,0\'a çıkar. Q, k ile doğru orantılıdır.','su'],
-['Prewash sırasında pompa, tank yıkama makinelerinin verdiği suya yetişemiyor ve dipte su birikiyor. Appendix 6 ne ister?',['Prewash\'ı bitirip sonra basmayı','Suyu soğutmayı','Prewash\'ı üç kez, arada iyice süzdürerek tekrarlamayı','Tek seferde iki kat su kullanmayı'],2,'App. 6 par. 2 ve 9. Sıvı en azda tutulamıyorsa prewash üç kez tekrarlanır, aralarda tank iyice süzdürülür.','seviye'],
-['Solidifying olmayan, akışkan bir Y yükü prewash\'tan geçecek. Tank yıkama makinesi nerede çalıştırılır?',['Tek konum yeterlidir','Bütün yüzeyleri görecek kadar çok konumda','Yalnızca menhol ağzında','Yalnızca emme kuyusunda'],0,'App. 6 par. 1. Bütün yüzeyler şartı X ve solidifying yükler içindir.','yuzey'],
-['X prewash\'ında sörveyörün numunesi %0,08 çıktı. Sırada ne var?',['Tank tamamdır, kalan prewash suyu denize verilir','Prewash bir kez daha tekrarlanır','Kalan prewash suyu slop tankına alınıp saklanır','Kalan prewash suyu, tank boşalana kadar alım tesisine verilir'],3,'Reg. 13.6.1.1: %0,1 veya altına inince de kalan prewash suyu, tank boşalana kadar alım tesisine verilir.','bitti'],
+['Prewash sırasında pompa, tank yıkama makinelerinin verdiği suya yetişemiyor ve dipte su birikiyor. Appendix 6 ne ister?',['Prewash\'ı bitirip sonra basmayı','Suyu soğutmayı','Prewash\'ı üç kez, arada iyice süzdürerek tekrarlamayı','Tek seferde iki kat su kullanmayı'],2,'Sıvı en azda tutulamıyorsa prewash üç kez tekrarlanır, aralarda tank iyice süzdürülür.','seviye'],
+['Solidifying olmayan, akışkan bir Y yükü prewash\'tan geçecek. Tank yıkama makinesi nerede çalıştırılır?',['Tek konum yeterlidir','Bütün yüzeyleri görecek kadar çok konumda','Yalnızca menhol ağzında','Yalnızca emme kuyusunda'],0,'Bütün yüzeyler şartı X ve solidifying yükler içindir.','yuzey'],
+['X prewash\'ında sörveyörün numunesi %0,08 çıktı. Sırada ne var?',['Tank tamamdır, kalan prewash suyu denize verilir','Prewash bir kez daha tekrarlanır','Kalan prewash suyu slop tankına alınıp saklanır','Kalan prewash suyu, tank boşalana kadar alım tesisine verilir'],3,'%0,1 veya altına inince de kalan prewash suyu, tank boşalana kadar alım tesisine verilir.','bitti'],
 ['Zorunlu prewash, Cargo Record Book\'ta hangi kısma yazılır?',['(C)','(D)','(E)','(F)'],1,'(C) yükün tahliyesi, (D) zorunlu prewash, (E) normal tank yıkama, (F) tank yıkama suyunun denize verilmesidir.','defter'],
 ['Prewash sırasında açık bir kapağın yanındaki çukurda oksijen %20,9 ölçüldü. Ne sonuç çıkarırsın?',['Hava güvenlidir, inilebilir','Kısa süre inilebilir','Zehirli buhar olabilir, ayrıca ölçülmelidir','Filtreli maskeyle inilebilir'],2,'Oksijen ölçümü zehirli buharı göstermez. MAIB\'in incelediği kazada oksijen normaldi, ama iki kişi zehirlendi.','kaza'],
-['Alım tesisinden alınan makbuzda ne yazmalıdır?',['Teslim edilen prewash suyunun miktarı, saati ve tarihi','Yükün satış bedeli','Geminin sonraki limanı','Tankın yeni yüke uygunluğu'],0,'App. 2 dipnotu. Makbuz Cargo Record Book ile birlikte saklanır.','defter']];
+['Alım tesisinden alınan makbuzda ne yazmalıdır?',['Teslim edilen prewash suyunun miktarı, saati ve tarihi','Yükün satış bedeli','Geminin sonraki limanı','Tankın yeni yüke uygunluğu'],0,'App. 2 dipnotu. Makbuz Cargo Record Book ile birlikte saklanır.','defter'],
+['Non-inert tankta prewash LFL\'nin %8\'inde başladı. Şimdi ölçer %35 gösteriyor. Ne yaparsın?',['Devam ederim, %100\'e daha çok var','Jetleri durdurur, %10 veya altına inene kadar havalandırırım','Suyu ısıtıp işi hızlandırırım','Jeti yarıya indirip %35\'in altında kalmaya çalışırım'],1,'%35\'te hemen durulur ve havalandırma buharı %10 veya altına indirip orada tutmadan yeniden başlanmaz.','atmosfer'],
+['Tank inert, oksijen %5. Sabit makine bozuldu, portatif makine indirilecek. Tankın durumu ne olur?',['Oksijen %5 olduğu için inert kalır','Azot basıncı artırılırsa inert kalır','Yalnızca sıcak su kullanılırsa değişir','Kapak açılacağı için non-inert sayılır'],3,'Portatif makineyle pozitif basınç korunamaz, tanka hava girebilir. Non-inert tankın bütün önlemleri gerekir.','portatif'],
+['Yanıcı bir yükten sonra, inert olmayan tankta su tasarrufu için prewash suyunu dolaştırmak istiyorlar. Cevabın?',['Olur, MARPOL recycling\'e izin verir','Olur, yük oranı %5\'i geçmezse','Olmaz, yük izi taşıyan su daha çok statik elektrik üretir','Olmaz, recycling her tankta yasaktır'],2,'MARPOL App. 6 par. 13–19 recycling\'e izin verir, ama TSG(C) 8.4.6 non-inert tankta dolaştırılan suyu istemez. İki şartı birlikte sağlamalısın.','yuzey'],
+['Polimerleşmeye yatkın bir yükten sonra tankı yıkayacaksın. Kılavuza göre ilk su nasıl olmalı?',['En az 60 °C, çünkü sıcak su her artığı daha iyi söker','Kaynama noktasına yakın, çünkü artık buharlaşır','Ortam sıcaklığında, çünkü ısı artığı katılaştırabilir','Yalnızca buhar, çünkü su yükle tepkimeye girer'],2,'Sıcak su bu yüklerde tankta ve hatta çok zor çıkan katı artık bırakabilir. Su değmemesi gereken yük izosiyanattır.','sicaksu']];
 const O=[
-['Sörveyör gemiye geldi ve soruyor: "Bu X tankının prewash\'ı bitti mi, bunu nasıl gösteriyorsun?" Cevabını kendi cümlelerinle yaz.',['%0,1 numunesini veya Appendix 6 usulünü söyledim','Prewash suyunun alım tesisine verildiğini, tankın ve hattın boş olduğunu söyledim','Cargo Record Book (D) kaydını ve alım tesisi makbuzunu gösterdim'],'Örnek cevap: Ölçüm yapıldıysa, alım tesisine giden prewash suyunun numunesi ağırlıkça %0,1 veya altındadır ve sonra kalan prewash suyu da tank boşalana kadar alım tesisine basılmıştır. Ölçüm yapılmadıysa tank, pompa ve hat boşaltılmış, prewash Appendix 6\'ya göre yapılmış, prewash suyu alım tesisine verilmiştir ve tank boştur. Kanıtım Cargo Record Book (D) 12–14 kaydı ve alım tesisinin miktar, saat, tarih yazan makbuzudur. Sörveyörün (J) kısmını doldurup imzalamasını rica ederim. (Reg. 13.6.1, 16.5, App. 2)'],
-['Hesap: V = 1000 m³, su testinde 70 L, yük X ve akışkan. Test değeri kullanılacak. Q\'yu adım adım bul. (0,1^0,8 = 0,158; 0,1^0,7 = 0,200)',['70 L\'yi 0,070 m³ yapıp tabanla 0,100\'e çıkardım','k = 1,2 aldım','Yaklaşık 4,1 m³ buldum'],'Örnek cevap: 70 L = 0,070 m³. Tank 500 m³\'ten büyük olduğu için r = 0,100 m³ alınır. X ve akışkan için k = 1,2. Q = 1,2 × (15 × 0,158 + 5 × 0,200 × 1) = 1,2 × 3,37 = 4,04. Alt sınır olduğu için yukarı yuvarlanır: 4,1 m³. (App. 6 par. 20)'],
-['Senaryo: Prewash sürüyor, sabit makine bozuldu, portatif makineye geçilecek. Vardiya zabitisin. Kapağı açtırmadan önce ne yaparsın?',['Yükün SDS\'ine göre koruyucu donanımı ve ölçeri belirledim','Buharın birikebileceği çukurları ve rüzgârı düşündüm, kapağı kapalı tutmayı planladım','İkinci kaptana bildirdim ve makine yerini, süreyi Manual\'dan yeniden okudum'],'Örnek cevap: Su jetini durdurur ve ikinci kaptana haber veririm. Yükün SDS\'inden buharın zehirliliğini, gereken koruyucu donanımı ve uygun ölçeri bulurum. Kapağın çevresinde buharın birikebileceği alçak yer var mı, rüzgâr nereden esiyor, bakarım. Hortum geçtikten sonra ağzı kapattırırım. Portatif makinenin yerini, basıncını ve süresini Manual\'dan yeniden okurum, çünkü değerler sabit makineninkinden farklı olabilir. Kimsenin çukura BA\'sız inmeyeceğini ekibe söylerim.']];
+['Sörveyör gemiye geldi ve soruyor: "Bu X tankının prewash\'ı bitti mi, bunu nasıl gösteriyorsun?" Cevabını kendi cümlelerinle yaz.',['%0,1 numunesini veya Appendix 6 usulünü söyledim','Prewash suyunun alım tesisine verildiğini, tankın ve hattın boş olduğunu söyledim','Cargo Record Book (D) kaydını ve alım tesisi makbuzunu gösterdim'],'Örnek cevap: Ölçüm yapıldıysa, alım tesisine giden prewash suyunun numunesi ağırlıkça %0,1 veya altındadır ve sonra kalan prewash suyu da tank boşalana kadar alım tesisine basılmıştır. Ölçüm yapılmadıysa tank, pompa ve hat boşaltılmış, prewash Appendix 6\'ya göre yapılmış, prewash suyu alım tesisine verilmiştir ve tank boştur. Kanıtım Cargo Record Book (D) 12–14 kaydı ve alım tesisinin miktar, saat, tarih yazan makbuzudur. Sörveyörün (J) kısmını doldurup imzalamasını rica ederim.'],
+['Hesap: V = 1000 m³, su testinde 70 L, yük X ve akışkan. Test değeri kullanılacak. Q\'yu adım adım bul. (0,1^0,8 = 0,158; 0,1^0,7 = 0,200)',['70 L\'yi 0,070 m³ yapıp tabanla 0,100\'e çıkardım','k = 1,2 aldım','Yaklaşık 4,1 m³ buldum'],'Örnek cevap: 70 L = 0,070 m³. Tank 500 m³\'ten büyük olduğu için r = 0,100 m³ alınır. X ve akışkan için k = 1,2. Q = 1,2 × (15 × 0,158 + 5 × 0,200 × 1) = 1,2 × 3,37 = 4,04. Alt sınır olduğu için yukarı yuvarlanır: 4,1 m³.'],
+['Senaryo: Prewash sürüyor, sabit makine bozuldu, portatif makineye geçilecek. Vardiya zabitisin. Kapağı açtırmadan önce ne yaparsın?',['Yükün SDS\'ine göre koruyucu donanımı ve ölçeri belirledim','Buharın birikebileceği çukurları ve rüzgârı düşündüm, kapağı kapalı tutmayı planladım','İkinci kaptana bildirdim ve makine yerini, süreyi Manual\'dan yeniden okudum'],'Örnek cevap: Su jetini durdurur ve ikinci kaptana haber veririm. Yükün SDS\'inden buharın zehirliliğini, gereken koruyucu donanımı ve uygun ölçeri bulurum. Kapağın çevresinde buharın birikebileceği alçak yer var mı, rüzgâr nereden esiyor, bakarım. Hortum geçtikten sonra ağzı kapattırırım. Yük yanıcıysa kapak açılınca tankı artık non-inert sayarım: LFL\'yi ölçtürür, hortumun sürekliliğini ve halatını kontrol ederim. Portatif makinenin yerini, basıncını ve süresini Manual\'dan yeniden okurum, çünkü değerler sabit makineninkinden farklı olabilir. Kimsenin çukura BA\'sız inmeyeceğini ekibe söylerim.']];
 const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
 const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
 const oq=i=>valid(S.o[i])?S.o[i]:{};
@@ -500,7 +634,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
  else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
  else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
- else if(d.u)pick(+d.u);else if(b.id==='up')practice();
+ else if(d.u)pick(+d.u);else if(b.id==='up')practice();else if(b.id==='lgo'||b.id==='lgx'){$('li').value=40;$('lo').value=b.id==='lgo'?40:10;level();return}
  else if(b.id==='uf'){U=(U+1)%N;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
  else if(b.id==='exc')exCheck();else if(b.id==='exn')exNew();
  else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
@@ -514,5 +648,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
 if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }</script></body></html>

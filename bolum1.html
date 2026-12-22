@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kategoriler ve kurallar</title>
+<meta name="claude:search" content="Turkish interactive study chapter on MARPOL Annex II pollution categories X, Y, Z and OS for chemical tanker officers. The reader picks a category, reads IBC Code chapter 17 rows, moves a survey window timeline, steps through an animated new-cargo check and answers scored questions. Also: exam prep app, ship certificate survey calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b45">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}b{font-weight:600}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+section:nth-of-type(even){background:var(--panel)}
+section:nth-of-type(even) .tool{background:var(--bg)}
+header{background:var(--band);color:#fff;color-scheme:dark}
+header p{color:#dcebed}
+.where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
+svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
+.tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
+label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:0 0 6px;accent-color:var(--key)}
+select,textarea,input[type=text]{font:16px Barlow,"Segoe UI",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:4px 0 12px}
+textarea{min-height:96px}
+button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border:1px solid var(--key);background:transparent;color:var(--key);border-radius:4px;cursor:pointer}
+button.main{background:var(--key);color:var(--keyink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--res);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:var(--key)}
+.num{font-size:clamp(46px,7vw,72px);line-height:1}
+.bar{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);margin:30px 0 10px}
+header .bar{background:#062229}
+.bar i{display:block;height:100%;background:var(--res);max-width:100%}.bar em{position:absolute;top:-24px;bottom:-5px;border-left:3px solid currentColor;padding-left:5px;font:600 14px/18px Barlow,sans-serif;white-space:nowrap}
+.bar em.l{border-left:0;border-right:3px solid;padding:0 5px 0 0;transform:translateX(-100%)}
+.verdict{font-weight:600}
+.src{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:600;padding-right:18px}dt span{display:block;font-weight:400;color:var(--soft);font-size:15px}dd{max-width:none}
+ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px}.when div{border-top:8px solid var(--line);padding:12px 12px 0 0}.when .on{border-color:var(--res)}.when b{display:block;font-size:20px}
+.cond{list-style:none;padding:0}.cond li{padding-left:92px;position:relative}.cond li::before{content:attr(data-s);position:absolute;left:0;font-weight:600}
+.cond li.no,.no{color:var(--res)}
+.q{border-top:1px solid var(--line);padding:22px 0;max-width:860px!important;margin:0!important}
+.q p{font-weight:600}.q .ans{display:grid;gap:8px}.q .ans button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);background:var(--bg)}
+.q .ans button.ok{border:3px solid var(--key);font-weight:600}.q .ans button.bad{text-decoration:line-through;color:var(--soft)}
+.q .fb{margin-top:12px}.q .fb p{font-weight:400}
+.next{border-top:3px solid var(--key);padding-top:14px;margin-top:32px!important;font-size:19px;max-width:none}.next a{font-weight:600}
+details{border:1px solid var(--line);border-radius:4px;margin:20px 0}summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:44px}details p{padding:0 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cards details{margin:0}.k{color:var(--res)}
+.logic{padding-left:18px;font-style:normal;color:var(--soft)}.logic b{color:var(--ink)}
+.chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:20px 0}.chain li{position:relative;background:var(--panel);padding:16px;margin:0;border-top:8px solid var(--res)}.chain li:nth-child(2){border-top-color:var(--water)}.chain li:nth-child(3){border-top-color:var(--key)}.chain b{display:block;font-size:19px}.chain li+li::before{content:"→";position:absolute;left:-22px;top:18px;font-weight:600}
+.pts{float:right;margin-left:12px;font-weight:600;color:var(--key)}
+a{color:var(--key)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.chain li+li::before{content:"↓";left:16px;top:-34px}.cond li{padding-left:0}.cond li::before{position:static;display:block}}
+#wash text{font-size:18px}#wash .w{font:600 32px BarlowC,"Arial Narrow",sans-serif}#wash .fl{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 15;stroke-linecap:round}#wash .rg{fill:none;stroke:var(--hi);stroke-width:5}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#wash .lq{transition:stroke-dashoffset 1.4s ease-in-out,transform 1.2s ease-in-out}#wash .fl{animation:fl .7s linear infinite}#wash .rg{animation:rg 1.2s ease-in-out infinite alternate}}
+@keyframes fl{to{stroke-dashoffset:-18}}@keyframes rg{to{stroke-width:2}}
+.row{grid-template-columns:9em minmax(0,1fr)}.row dt,.row dd{padding:8px 0!important;border-bottom:1px solid var(--line)!important}.gates{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 18px!important}
+.gates li{margin:0;border-top:8px solid var(--line);padding:12px 8px 0 0;max-width:none}.gates b{display:block}.gates span{display:block;font:600 24px/1.2 BarlowC,"Arial Narrow",sans-serif;margin:6px 0}.gates small{color:var(--soft);font-size:15px}
+.gates .on{border-color:var(--res)}.gates .on span{color:var(--res)}.gates .off{opacity:.55}.gates .off span{font-size:18px}
+.kb{margin:6px 0 18px}.kb div{display:grid;grid-template-columns:5em 1fr 3em;gap:10px;align-items:center;min-height:30px}.kb i{display:block;height:16px;background:var(--line)}.kb em{font-style:normal;text-align:right}.kb .on{font-weight:600}.kb .on i{background:var(--water)}
+sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top:18px}
+@media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
+@keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+</style></head><body>
+
+<header>
+<p class="where">Hafta 5: Annex II artıkları &nbsp;/&nbsp; Kategoriler ve kurallar &nbsp;/&nbsp; Bölüm 1/6</p>
+<div class="two">
+<div><h1>Bir harf, yükün artığına ne yapacağını belirler</h1>
+<p>Dökme taşınan her kimyasalın bir <b>kirlilik kategorisi</b> (pollution category) vardır: X, Y, Z veya OS. Bu harf, yükün denize ne kadar zarar verdiğini söyler. Prewash gerekip gerekmediği ve artığın denize verilip verilemeyeceği bu harften başlar.</p>
+<p>Bir kategori seç ve dört sonucuna bak.</p>
+<p id="due" class="verdict" hidden></p></div>
+<div><label for="dc">Yükün kategorisi</label><select id="dc"><option value="X">Category X</option><option value="Y" selected>Category Y</option><option value="Z">Category Z</option><option value="OS">OS (Other Substances)</option><option value="N">Hiçbir listede yok</option></select></div>
+</div>
+<ol class="gates" id="gates"></ol>
+<p class="verdict" id="dv" aria-live="polite" style="font-size:22px"></p><p id="dw"></p>
+</header>
+
+<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden sınıf var?</a><a href="#kategori">X, Y, Z, OS</a><a href="#kim">Harfi kim verir?</a><a href="#liste">Nereden okurum?</a><a href="#listedeyok">Listede yoksa?</a><a href="#harita">Annex II haritası</a><a href="#sertifika">Sertifika ve sörvey</a><a href="#yapi">Gemi nasıl yapılmış?</a><a href="#belge">Gemideki belgeler</a><a href="#uygulama">Gemide ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+
+<section id="neden">
+<h2>Bütün kimyasallara neden aynı kural uygulanmıyor?</h2>
+<p>Bir tanktan bugün creosote, yarın pekmez (molasses) boşaltabilirsin. İkisinin de dibinde biraz artık kalır. Ama denize karışan birkaç litre creosote ile birkaç litre pekmez aynı zararı vermez.</p>
+<p>Hepsine en ağır kuralı uygulasaydık, her tanktan sonra alım tesisi beklerdik. Hepsine en hafifini uygulasaydık, en zararlı maddeler de denize giderdi. <b>MARPOL Annex II</b> bu yüzden maddeleri zararına göre sınıflara ayırır ve kuralı sınıfa bağlar.</p>
+<p>Annex II'nin konusu <b>Noxious Liquid Substances</b>'tır; kısaca <b>NLS</b>, yani zararlı sıvı maddeler. Bir madde Category X, Y veya Z ise NLS'dir. OS ise NLS sayılmaz.</p>
+<h3>Annex II hangi gemiye uygulanır?</h3>
+<p><b>Reg. 2.1</b>: Dökme NLS taşımaya sertifikalı bütün gemilere uygulanır. Yani ölçü geminin boyu değil, sertifikasıdır. Bu gemiler iki türdür:</p>
+<dl><dt>Chemical tanker<span>Kimyasal tanker</span></dt><dd>IBC Code bölüm 17'de yazan sıvıları dökme taşımak için yapılmış veya uyarlanmış gemi.</dd>
+<dt>NLS tanker</dt><dd>Dökme NLS taşımaya yapılmış veya uyarlanmış gemi. NLS taşımaya sertifikalı bir petrol tankeri de buna girer.</dd></dl>
+<p><b>IBC Code</b>, dökme tehlikeli kimyasal taşıyan gemilerin yapım ve donanım kodudur. Annex II artığı, IBC Code ise gemiyi ve yükü düzenler. İkisi aynı kategori harfini kullanır; bu yüzden bu bölümde ikisine de bakacağız.</p>
+<p class="next">Zararına göre sınıf fikri açık. Fakat "büyük zarar" ile "küçük zarar" arasındaki çizgiyi kural nasıl tarif ediyor? <a href="#kategori">Dört sınıfı kendi sözleriyle okuyalım.</a></p>
+</section>
+
+<section id="kategori">
+<h2>X, Y, Z ve OS birbirinden nasıl ayrılır?</h2>
+<p><b>Reg. 6.1</b> her sınıfı iki parçayla tanımlar: madde tank temizliğinden veya balast boşaltmadan denize karışırsa ne olur, bu yüzden ne yapılmalıdır. Aşağıdaki satırları bu iki parçaya göre oku.</p>
+<dl><dt>Category X<span>major hazard</span></dt><dd>Deniz canlılarına veya insan sağlığına <b>büyük tehlike</b>. Sonuç: denize verilmesinin <b>yasaklanması</b> haklı görülür.</dd>
+<dt>Category Y<span>hazard</span></dt><dd>Deniz canlılarına veya insan sağlığına <b>tehlike</b>, ya da denizin güzelliğine ve diğer meşru kullanımlarına zarar. Sonuç: denize verilenin <b>niteliği ve miktarı sınırlanır</b>.</dd>
+<dt>Category Z<span>minor hazard</span></dt><dd><b>Küçük tehlike</b>. Sonuç: nitelik ve miktar için <b>daha hafif</b> sınırlama.</dd>
+<dt>OS<span>Other Substances</span></dt><dd>Değerlendirilmiş ve X, Y, Z dışında kalmış madde. Tank temizliğinden denize karışınca <b>şu an için zararsız</b> sayılır. Yalnızca OS içeren sintine, balast ve artıklara Annex II <b>hiçbir şart</b> koymaz.</dd></dl>
+<h3>X denize verilmiyorsa X tankında normal tank yıkama nasıl yapılıyor?</h3>
+<p>Yasak olan, yükün kendisidir. X tankında önce limanda <b>prewash</b> yapılır ve prewash suyu alım tesisine verilir. Ancak bundan sonra tanka konan su, Reg. 13.2 şartlarıyla denize verilebilir. Prewash, Bölüm 3'ün konusudur; deniz şartları Bölüm 4'ün.</p>
+<h3>OS, "tehlikesiz yük" demek midir?</h3>
+<p>Hayır. OS yalnızca <b>denizin kirlenmesi</b> hakkında konuşur. IBC Code bölüm 18, bu yüklerde bile güvenlik önlemi gerekebileceğini açıkça söyler.</p>
+<p class="logic"><b>Mantığı:</b> Harf, maddenin denize ne yaptığını anlatır. Sana ne yaptığını SDS (güvenlik bilgi formu) anlatır. İkisini karıştırırsan bir Z yükünü "hafif" sanıp yangın tehlikesini kaçırabilirsin.</p>
+<details><summary>Önce sen düşün: Ethyl alcohol (etil alkol) Category Z'dir. O hâlde zararsız mıdır?</summary><p>Denize karışan artığı bakımından küçük tehlikedir. Ama yanıcıdır; tank atmosferi, statik elektrik ve yangın önlemleri kategori harfine göre hafiflemez.</p></details>
+<p class="next">Tanımlar "büyük", "küçük" gibi sözlerle yazılmış. İki kişi aynı yüke farklı harf verebilir gibi duruyor. <a href="#kim">Öyleyse harfe kim karar veriyor?</a></p>
+</section>
+
+<section id="kim">
+<h2>Kategori harfini kim, neye bakarak verir?</h2>
+<p>Gemi vermez, yükleyen de vermez. Harf, maddenin ölçülmüş özelliklerinden çıkar. Yol üç duraktır:</p>
+<ol class="chain"><li><b>Tehlike profili</b>GESAMP, maddenin deneylerle bulunan özelliklerini puanlar</li><li><b>Appendix 1</b>Puanlar kural tablosuna konur, tablo X, Y, Z veya OS verir</li><li><b>Liste</b>Sonuç IBC Code'a veya MEPC.2/Circ'e yazılır, sen oradan okursun</li></ol>
+<p><b>GESAMP</b>, deniz kirliliği üzerine çalışan ve IMO'nun da ortak olduğu uluslararası bilim insanları grubudur. Bir madde için çıkardığı puan tablosuna <b>GESAMP Hazard Profile</b> (tehlike profili) denir.</p>
+<h3>Hangi özellikler harfi belirler?</h3>
+<p>Annex II <b>Appendix 1</b> tablosu altı sütuna bakar. Rakamları ezberlemen gerekmez; hangi sorunun sorulduğunu bilmen yeter.</p>
+<dl><dt>A1 ve A2<span>Bioaccumulation, biodegradation</span></dt><dd>Madde canlıların vücudunda birikiyor mu? Denizde kendiliğinden parçalanıyor mu?</dd>
+<dt>B1 ve B2<span>Acute, chronic aquatic toxicity</span></dt><dd>Su canlılarını hemen mi zehirliyor, yoksa uzun sürede mi zarar veriyor?</dd>
+<dt>D3<span>Long-term health effects</span></dt><dd>İnsanda kanser yapma gibi uzun süreli bir etkisi var mı?</dd>
+<dt>E2<span>Effects on wildlife and habitats</span></dt><dd>Yüzüyor mu, dibe mi çöküyor? Deniz canlılarına ve deniz tabanındaki yaşam alanlarına etkisi ne?</dd></dl>
+<p class="logic"><b>Mantığı:</b> Çok zehirli olan, zehirli olup parçalanmayan veya canlıda biriken madde yukarı sınıfa çıkar. Az zehirli olan ve çabuk parçalanan aşağıda kalır.</p>
+<p class="src">Puanların açıklama tabloları Resolution MEPC.344(78) ile yenilendi; bu hâli 1 Kasım 2023'te yürürlüğe girdi.</p>
+<details><summary>Önce sen düşün: Yükleyen "bu yük bizde hep Z sayılıyor" diyor, listede ise Y yazıyor. Hangisine uyarsın?</summary><p>Listeye. Kategoriyi yükleyen belirlemez. Farkın bir nedeni ad olabilir: konuşulan madde ile listedeki madde aynı olmayabilir. Bu yüzden ilk iş ürün adını doğrulamaktır.</p></details>
+<p class="next">Harf hazır ve bir listede yazılı. <a href="#liste">Peki elindeki yükün satırını nasıl bulur, nasıl okursun?</a></p>
+</section>
+
+<section id="liste">
+<h2>Yükün kategorisini nereden okurum?</h2>
+<p>Üç yere bakarsın. Üçü de resmîdir, ama işleri farklıdır.</p>
+<dl><dt>IBC Code bölüm 17</dt><dd>Kodun uygulandığı yükler. Her yükün kategorisi, gemi tipi ve taşıma şartları tek satırdadır.</dd>
+<dt>IBC Code bölüm 18</dt><dd>Kodun uygulanmadığı yükler. Yalnızca <b>Z</b> ve <b>OS</b> bulunur. Z olanlara Annex II yine uygulanır.</dd>
+<dt>MEPC.2/Circ<span>Yılda bir yenilenir</span></dt><dd>IMO'nun geçici değerlendirme (provisional categorization) listesi. IBC Code'a henüz girmemiş maddeleri ve ticari adlı karışımları içerir. Bu bölüm hazırlanırken son sayı <b>MEPC.2/Circ.32</b>, 1 Aralık 2026.</dd></dl>
+<h3>Bölüm 17'de satırı nasıl okurum?</h3>
+<p>Satır uzundur. Annex II için beş sütun yeter; kalanı Hafta 3'te tek tek göreceğiz.</p>
+<div class="two"><div class="tool"><label for="rw">Bir yük seç</label><select id="rw"></select><dl id="rd" class="row"></dl></div>
+<div><ul><li><b>Sütun a, product name:</b> yükün resmî adı.</li><li><b>Sütun c, pollution category:</b> X, Y veya Z.</li><li><b>Sütun d, hazards:</b> yükün koda neden girdiği. S güvenlik (safety), P kirlilik (pollution), S/P ikisi birden.</li><li><b>Sütun e, ship type:</b> gereken gemi tipi, 1, 2 veya 3.</li><li><b>Sütun o, special requirements:</b> bölüm 15 ve 16'daki ek şartların numaraları.</li></ul>
+<p class="verdict">Ne anlama geliyor?</p><p id="rx" aria-live="polite"></p></div></div>
+<p style="margin-top:18px">Sütun o'daki üç numara Annex II işini doğrudan etkiler:</p>
+<dl><dt>16.2.6</dt><dd>20 °C'deki viskozite shipping document'ta (yük belgesi) yazılmalıdır. 50 mPa·s'yi aşıyorsa, viskozitenin 50 mPa·s olduğu sıcaklık da yazılır.</dd>
+<dt>16.2.7</dt><dd>Yük, Reg. 13.7.1.4'teki prewash kuralına bağlıdır (persistent floater, Bölüm 3). Bu numara 1 Ocak 2021'de yürürlüğe girdi.</dd>
+<dt>16.2.9</dt><dd>Erime noktası shipping document'ta yazılmalıdır.</dd></dl>
+<p class="logic"><b>Mantığı:</b> Yükün high-viscosity veya solidifying olup olmadığını bu iki değer olmadan bulamazsın. Belgede yoksa prewash kararını da veremezsin.</p>
+<h3>Ad neden birebir aynı olmalı?</h3>
+<p><b>IBC Code 16.2.2</b>, yükün belgelerde bölüm 17'de, bölüm 18'de veya son MEPC.2/Circ'te geçen <b>product name</b> ile yazılmasını ister. Ticari ad, parantez içinde eklenebilir. Bölüm 19'daki dizin (index), eş adlardan resmî ada götürür: Methanol ararsan seni <b>Methyl alcohol</b> satırına gönderir.</p>
+<p class="next">Adı bölüm 17'de, 18'de ve dizinde aradın. MEPC.2/Circ'e de baktın. Hiçbirinde yok. <a href="#listedeyok">Yükleyebilir misin?</a></p>
+</section>
+
+<section id="listedeyok">
+<h2>Yük hiçbir listede yoksa ne olur?</h2>
+<p>Yüklenmez. En azından şimdilik. <b>Reg. 6.3</b>'e göre taşımaya karışan devletlerin hükûmetleri, madde için geçici bir değerlendirme (provisional assessment) üzerinde anlaşır. <b>Tam anlaşma sağlanana kadar madde taşınamaz.</b></p>
+<p>Bu anlaşmaya sektörde <b>tripartite agreement</b> (üçlü anlaşma) denir. Üç taraf, yükün çıktığı ülke, yükü alan ülke ve geminin bayrak devletidir.</p>
+<ol class="chain"><li><b>Anlaş</b>İlgili hükûmetler geçici kategori ve şartlarda anlaşır</li><li><b>Bildir</b>Üreten veya yükleyen ülke, anlaşmadan sonra en geç 30 gün içinde IMO'ya bildirir</li><li><b>Yayımla</b>Madde MEPC.2/Circ'e bir bitiş tarihiyle girer</li></ol>
+<p class="logic"><b>Mantığı:</b> Bilinmeyen maddenin artığına ne yapılacağı da bilinmez. Önce harf verilir, sonra gemi yüklenir; tersi olursa tahliye limanında kimse ne isteyeceğini bilemez.</p>
+<details><summary>Önce sen düşün: Üçlü anlaşma sen denizdeyken bitti. Yük artık yasak mı?</summary><p>Hayır. MEPC.2/Circ.32 par. 3.5'e göre anlaşma sefer sırasında biterse veya şartlar değişirse <b>yükleme anındaki</b> şartlar geçerli kalır. Ama aynı yükü yeniden yüklemek için güncel listeye bakman gerekir.</p></details>
+<p class="next">Artık yükün harfini bulabiliyorsun. Bu harf Annex II'nin içinde kuraldan kurala dolaşacak. <a href="#harita">Hangi kural nerede duruyor?</a></p>
+</section>
+
+<section id="harita">
+<h2>Annex II'nin içinde yolumu nasıl bulurum?</h2>
+<p>Annex II bir tankın yaşam sırasını izler: önce yük sınıflanır, sonra gemi belgelenir, sonra yapısı istenir, en son artığın gideceği yer düzenlenir. Sırayı bu hikâyeyle aklında tut.</p>
+<dl><dt>Bölüm 1, Reg. 1–5<span>General</span></dt><dd>Tanımlar, uygulama, istisnalar, muafiyetler ve eşdeğerler.</dd>
+<dt>Bölüm 2, Reg. 6<span>Categorization</span></dt><dd>X, Y, Z, OS. Bu bölümde gördün.</dd>
+<dt>Bölüm 3, Reg. 7–10<span>Surveys and certification</span></dt><dd>Sörvey ve sertifika. Aşağıda göreceğiz.</dd>
+<dt>Bölüm 4, Reg. 11–12<span>Design and construction</span></dt><dd>Gemi yapısı, pompa, boru, 75 L sınırı. Aşağıda ve uygulamanın 2. bölümünde.</dd>
+<dt>Bölüm 5, Reg. 13–15<span>Operational discharges</span></dt><dd>Artık, prewash, denize deşarj, P&amp;A Manual ve Cargo Record Book. Uygulamanın 2, 3, 4 ve 5. bölümlerinde.</dd>
+<dt>Bölüm 6, Reg. 16<span>Port State control</span></dt><dd>Liman devletinin sörveyörü ve denetimi. Uygulamanın 3. bölümünde.</dd>
+<dt>Bölüm 7, Reg. 17<span>Incident</span></dt><dd>Kirlilik acil durum planı.</dd>
+<dt>Bölüm 8, Reg. 18<span>Reception facilities</span></dt><dd>Alım tesisleri ve yük terminallerinin yükümlülükleri.</dd>
+<dt>Bölüm 9, Reg. 19–20<span>Verification of compliance</span></dt><dd>IMO'nun taraf devletleri denetlemesi. 1 Ocak 2016'da yürürlüğe girdi.</dd>
+<dt>Bölüm 10, Reg. 21–22<span>Polar Code</span></dt><dd>Kutup sularında ek şartlar.</dd></dl>
+<p class="next">Haritada sınıftan hemen sonra belge geliyor. Yükün harfini bilmen yetmez; geminin o yükü taşımaya uygun olduğunu birinin onaylamış olması gerekir. <a href="#sertifika">Bu onayı hangi kâğıt gösterir?</a></p>
+</section>
+<section id="sertifika">
+<h2>Geminin bu yükü taşıyabileceğini ne kanıtlar?</h2>
+<p>Kimyasal tankerde cevap tek belgedir: <b>International Certificate of Fitness for the Carriage of Dangerous Chemicals in Bulk</b>, kısaca <b>CoF</b>. IBC Code'a göre verilir ve geminin taşıyabileceği ürünlerin listesini içerir.</p>
+<p>Annex II'nin de kendi sertifikası vardır: <b>International Pollution Prevention Certificate for the Carriage of Noxious Liquid Substances in Bulk</b>, kısaca <b>NLS Certificate</b>. Ama <b>Reg. 7</b>, IBC Code'a göre belgelenmiş kimyasal tankeri uygun kabul eder; CoF aynı güçte sayılır. Bu yüzden kimyasal tankerde ayrı bir NLS Certificate aramazsın.</p>
+<p>Bölüm 18'deki <b>Category Z</b> yükler de unutulmamalıdır. IBC Code kapsamında değildirler, fakat NLS'dirler. CoF'un ürün listesinde "chapter 18 Category Z" diye gösterilirler (CoF doldurma notu 4).</p>
+<h3>Sertifika neden bir kez verilip bırakılmıyor?</h3>
+<p>Çünkü sertifika geminin <b>o günkü</b> hâlini onaylar. Pompa aşınır, boru delinir. Annex II bu yüzden en fazla <b>5 yıllık</b> süre verir ve arada sörvey ister. <b>Sörvey</b> (survey), geminin kurala uygunluğunun yetkili kişi tarafından gemide incelenmesidir.</p>
+<dl><dt>Initial survey<span>İlk sörvey</span></dt><dd>Gemi hizmete girmeden veya sertifika ilk kez verilmeden önce. Her şeye bakılır.</dd>
+<dt>Annual survey<span>Yıllık sörvey</span></dt><dd>Her yıldönümünün <b>3 ay öncesi ile 3 ay sonrası</b> arasında. Genel inceleme.</dd>
+<dt>Intermediate survey<span>Ara sörvey</span></dt><dd>İkinci veya üçüncü yıldönümünün 3 ay öncesi ile 3 ay sonrası arasında. O yılın yıllık sörveyinin <b>yerine geçer</b>. Pompa ve boru sisteminin iyi çalıştığına bakılır.</dd>
+<dt>Renewal survey<span>Yenileme sörveyi</span></dt><dd>En geç 5 yılda bir. Sertifika yenilenir.</dd>
+<dt>Additional survey<span>Ek sörvey</span></dt><dd>Önemli bir onarım veya yenilemeden, ya da kusur veya kaza incelemesinin gerektirdiği onarımdan sonra. Takvimi yoktur, olay başlatır.</dd></dl>
+<p><b>Anniversary date</b> (yıldönümü), sertifikanın <b>bitiş tarihinin</b> gün ve ayıdır. Sayıma veriliş tarihinden değil, bitiş tarihinden başlarsın.</p>
+<h3 id="takvim">Bugün hangi sörvey yapılabilir?</h3>
+<div class="tool"><svg id="tl" style="max-width:760px" viewBox="0 8 480 118" role="img" aria-label="Beş yıllık sörvey takvimi"></svg>
+<label class="r" for="tm"><span>Sertifikanın kaçıncı ayındasın?</span><output id="tmo"></output></label><input id="tm" type="range" min="0" max="60" value="25">
+<label for="ti">Ara sörvey hangi yıldönümünde yapılacak?</label><select id="ti"><option value="2">İkinci yıldönümünde</option><option value="3">Üçüncü yıldönümünde</option></select>
+<p class="verdict" id="tv" aria-live="polite"></p><p id="tw"></p><p class="src">5 yıl için verilmiş sertifika varsayıldı.</p></div>
+<h3>Yenilemeyi erken yaparsam gün kaybeder miyim?</h3>
+<p>Ne kadar erken yaptığına bağlı. Yenileme sörveyi, bitişten önceki <b>son 3 ay içinde</b> tamamlanırsa yeni 5 yıl <b>eski bitiş tarihinden</b> sayılır; gün kaybetmezsin. Daha erken tamamlanırsa 5 yıl <b>sörveyin bittiği günden</b> sayılır ve kalan süre yanar.</p>
+<h3>Önce birlikte çözelim</h3>
+<p>CoF'un bitiş tarihi 10 Mayıs 2029.</p>
+<ol><li><b>Yıldönümünü bul.</b> Bitişin gün ve ayı: her yıl 10 Mayıs.</li>
+<li><b>2027 yıllık sörveyinin penceresini aç.</b> 10 Mayıs 2027'nin 3 ay öncesi 10 Şubat 2027, 3 ay sonrası 10 Ağustos 2027.</li>
+<li><b>Yenileme 1 Nisan 2029'da bitti.</b> Bitişe 3 aydan az var. Yeni sertifika en geç <b>10 Mayıs 2034</b>'e kadar geçerli olabilir.</li>
+<li><b>Yenileme 1 Ocak 2029'da bitseydi</b> bitişe 3 aydan fazla olurdu. Yeni sertifika en geç <b>1 Ocak 2034</b>'e kadar geçerli olurdu.</li></ol>
+<h3>Şimdi sen çöz</h3>
+<div class="tool"><p id="ex"></p><label for="exa">Tarih (gg.aa.yyyy)</label><input id="exa" type="text" autocomplete="off" placeholder="örnek: 10.08.2027" style="max-width:12em"><div class="btns"><button id="exc" class="main">Kontrol et</button><button id="exn">Yeni soru</button></div><p id="exr" aria-live="polite"></p></div>
+<h3>Sertifika ne zaman geçersiz olur?</h3>
+<p><b>Reg. 10.9</b> üç durum sayar: sörvey süresinde yapılmamışsa, yıllık veya ara sörvey sertifikaya <b>işlenmemişse</b> (endorsement), gemi başka bir devletin bayrağına geçmişse. İkincisine dikkat et: sörvey yapılmış olsa bile sertifikaya işlenmemişse sertifika geçersiz olur.</p>
+<details><summary>Önce sen düşün: Sertifika bitiyor, gemi ise sörvey limanına varamamış. Sefer yarıda mı kalır?</summary><p>Kalmak zorunda değildir. İdare, geminin sörvey limanına ulaşması için süreyi <b>en fazla 3 ay</b> uzatabilir. Bu kendiliğinden olmaz; bayrak devletinden alınır. Gemi o limana vardıktan sonra yeni sertifika olmadan ayrılamaz.</p></details>
+<p class="next">Sörveyör gemiye geldiğinde kâğıda değil, çeliğe bakar. <a href="#yapi">Annex II geminin yapısından ne ister?</a></p>
+</section>
+
+<section id="yapi">
+<h2>Kural geminin yapısına neden karışır?</h2>
+<p>Çünkü en dikkatli zabit bile kötü tasarlanmış tankı boşaltamaz. Tankın dibi ve borusu artık tutuyorsa sorun gemi daha yapılırken başlamıştır.</p>
+<p><b>Reg. 11.1.1</b>: 1 Temmuz 1986 ve sonrasında yapılan kimyasal tanker, tasarımı, yapımı, donanımı ve işletmesiyle <b>IBC Code</b>'a uyar. Buna ek olarak Annex II iki şey ister:</p>
+<dl><dt>Boşalabilen tank</dt><dd>1 Ocak 2007 ve sonrasında yapılan gemide X, Y veya Z taşımaya sertifikalı her tankta, bağlı borusuyla birlikte en fazla <b>75 litre</b> artık kalabilir. Bu, su testiyle kanıtlanır. Ayrıntısı Bölüm 2'de.</dd>
+<dt>Su altı deşarj çıkışı</dt><dd>Artıklı su, su hattının altından verilir. Nedenini Bölüm 4'te göreceğiz.</dd></dl>
+<h3>Gemi tipi 1, 2 ve 3 ne demek?</h3>
+<p>Kategori artığı düşünür. <b>Gemi tipi</b> (ship type) ise gemi yaralanırsa yükün denize akmamasını düşünür. IBC Code 2.1.2 üç tip tanımlar:</p>
+<dl><dt>Type 1</dt><dd>Çevre ve güvenlik tehlikesi <b>çok ağır</b> yükler için. Geminin, Kod'un öngördüğü en ağır hasar standardına dayanması ve tankların dış saçtan en büyük uzaklıkta olması istenir. Bu yükten bir tanka en fazla 1250 m³ konur.</dd>
+<dt>Type 2</dt><dd>Tehlikesi <b>belirgin ağır</b> yükler için. Bir tanka en fazla 3000 m³.</dd>
+<dt>Type 3</dt><dd>Tehlikesi <b>yeterince ağır</b> yükler için. Orta düzeyde koruma yeter.</dd></dl>
+<p>Sayı küçüldükçe koruma artar. Kategori ile gemi tipi aynı şey değildir: toluene Category Y ve type 3'tür, sulphuric acid de Category Y'dir ama type 2 ister. Adiponitrile ise Category Z olduğu hâlde type 2 ister.</p>
+<p class="next">Yükün harfi, geminin sertifikası ve yapısı tamam. Bir de her gün eline alacağın kitaplar var. <a href="#belge">Annex II gemide hangilerini arar?</a></p>
+</section>
+
+<section id="belge">
+<h2>Gemide hangi dört belgeyi bulmalıyım?</h2>
+<p>Dört belge dört soruya cevap verir.</p>
+<dl><dt>Taşıyabilir miyim?<span>CoF</span></dt><dd>Ürün listesi, geçerlilik tarihi, sörvey işlemeleri. Her an incelemeye hazır durur.</dd>
+<dt>Nasıl yapacağım?<span>P&amp;A Manual</span></dt><dd><b>Procedures and Arrangements Manual</b>. İdare onaylıdır. Geminin düzenini ve yük elleçleme, tank temizliği, slop ve balast usullerini gemi zabitlerine gösterir.</dd>
+<dt>Ne yaptım?<span>Cargo Record Book</span></dt><dd>Her işlem bitince hemen yazılır. İşten sorumlu zabit her kaydı, kaptan her sayfayı imzalar. Defter, İdare onaylıysa elektronik de olabilir (1 Ekim 2020'den beri). Son kayıttan sonra <b>3 yıl</b> saklanır. Bölüm 5'te satır satır dolduracağız.</dd>
+<dt>Kaza olursa?<span>SMPEP</span></dt><dd><b>Shipboard marine pollution emergency plan for Noxious Liquid Substances</b>, kısaca SMPEP. NLS taşımaya sertifikalı, <b>150 GT ve üstü</b> gemide bulunur. Kime bildirileceğini ve ilk yapılacakları yazar. Petrol için istenen SOPEP ile birleştirilebilir; birleşik planın adı Shipboard marine pollution emergency plan olur.</dd></dl>
+<p class="src">GT (gross tonnage), geminin iç hacminden hesaplanan birimsiz büyüklük ölçüsüdür. İdare (Administration), geminin bayrak devletinin yetkili makamıdır.</p>
+<p>Bunlara bir de <b>IBC Code</b>'un kendisi eklenir: bir kopyası veya onu içeren ulusal mevzuat gemide bulunur.</p>
+<details><summary>Önce sen düşün: P&amp;A Manual ile şirketin tank temizleme rehberi çelişiyor. Hangisi?</summary><p>P&amp;A Manual. İdare onaylıdır ve Annex II'ye uymak için izlenmesi zorunlu usulü verir. Çelişkiyi kaptana ve şirkete bildir ki rehber düzeltilsin.</p></details>
+<p class="next">Parçaların hepsi elinde: ad, harf, sertifika, Manual. <a href="#uygulama">Şimdi telefon çaldı ve gemiye daha önce hiç taşımadığı bir yük önerildi. Nereden başlarsın?</a></p>
+</section>
+
+<section id="uygulama">
+<h2>Gemiye yeni bir yük önerilince ne yaparım?</h2>
+<p>Buradan sonrası uygulamadır. Hangisinin kural, hangisinin öneri olduğu sondaki Kaynaklar listesinde yazar. Son söz kendi geminin CoF'unda ve P&amp;A Manual'ındadır.</p>
+<p><b>Aklında pasaport kontrolü gibi kalsın:</b> Yolcunun biletindeki ad pasaportundakiyle aynı değilse vizesine bakmanın anlamı yoktur. Yük de aynı böyledir: önce ad, sonra diğer kapılar.</p>
+<p><b>Altı iş:</b> adı eşle, satırı oku, sertifikaya bak, bilgiyi tamamla, Manual'ı oku, yazılı cevap ver.</p>
+<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 452" role="img" aria-label="Önerilen yük ile gemi arasındaki beş kapı ve bakılan belge"></svg></div>
+<div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<p class="src">Kontroller IBC Code ve Annex II'den, altıya bölme ve sıra bizimdir. Örnek yük toluene'dir. Çizim temsilîdir; kendi geminin usulü geçerlidir.</p>
+<p>Bu altı iş yalnızca belgeleri kapsar. Tank kaplaması, yan tanktaki yükle uyum (compatibility), önceki yük ve stabilite ayrıca kontrol edilir; onlar başka haftaların konusudur.</p>
+<p>Altı kapının hepsi her zaman açılmaz. Birinde takılırsan ne yapacağını önceden bil.</p>
+<h3 id="ters">Bir şey ters giderse?</h3>
+<dl><dt>Belgede yalnızca ticari ad var</dt><dd>Resmî product name'i yazılı iste. Benzer addan tahmin yürütme.</dd>
+<dt>Yük bölüm 17'de var, CoF'ta yok</dt><dd>Bu gemide taşımaya onaylı değildir. Yüklemeyi kabul etme. Şirket, bayrak devleti veya klas üzerinden CoF'a ek (addendum) isteyebilir; ek gemiye gelmeden yük alınmaz.</dd>
+<dt>Yük geçici listede ve bitiş tarihi yakın</dt><dd>Yükleme günü anlaşma geçerli mi, bak. Sefer sırasında biterse yükleme anındaki şartlar sürer.</dd>
+<dt>SDS'teki bilgi ile IBC Code satırı farklı</dt><dd>Önce adın aynı madde olduğunu doğrula. Kategori için IBC Code veya MEPC.2/Circ geçerlidir. Farkı yazılı sor, cevap gelmeden kapıyı geçme.</dd>
+<dt>16.2.6 veya 16.2.9 var, değer yok</dt><dd>Viskozite veya erime noktasını shipping document'ta iste. Güvenli taşıma için gereken bilgi yoksa yük <b>reddedilir</b>.</dd>
+<dt>Yük bir biyoyakıt karışımı</dt><dd>Önce hangi ekin uygulandığını sor: bazı karışımlar Annex I'e girer. TSG(C) 4.3.2'ye göre karışımın %25'inden fazlası Annex II ürünüyse yük Annex II'ye göre taşınır. Daha azsa Annex I'e göre taşınabilir, ama geminin ODME'si (denize verilen sudaki yağı ölçen cihaz) o karışım için onaylı olmalıdır. Tanınan biyoyakıtlar MEPC.2/Circ'in 11 ve 12 numaralı eklerindedir.</dd>
+<dt>Sörvey penceresi seferde kapanıyor</dt><dd>Kaptana ve şirkete hemen bildir. Sörvey süresinde yapılmazsa sertifika geçersiz olur.</dd></dl>
+<p>Arızaları bilmek vardiyayı kurtarır. Gemiye kabul edilen yükün sorumluluğu ise bir adım daha ister.</p>
+<h3 id="kaptan2">2. kaptan olarak bu bölümden sana ne kalır?</h3>
+<p>Vardiya zabitiyken satırı okumak yeterliydi. 2. kaptan olunca yükün kabulünü sen hazırlar, sonucunu da sen taşırsın. Bu yüzden şu dört şeyi başkasına sormadan bilmelisin:</p>
+<dl><dt>Tank dağılımı</dt><dd>CoF, ürünün yanında taşıma şartlarını ve tank numaralarını yazar. Ürünün listede olması, her tanka konabileceği anlamına gelmez.</dd>
+<dt>Tank başına üst sınır</dt><dd>Type 1 gerektiren yükten bir tanka en fazla 1250 m³, type 2 gerektirenden en fazla 3000 m³ konur. Büyük tanklı gemide yükleme planını bu sınır bozabilir.</dd>
+<dt>Tahliye limanının işi</dt><dd>Prewash gerekiyorsa limanda kalış uzar ve alım tesisi ayarlanır. Bunu yüklemeden önce kaptana ve şirkete söyle.</dd>
+<dt>Ekibin bilgisi</dt><dd>Liman devleti, ekibin temel kirlilik önleme usullerini bilmediğine dair açık belirti görürse işletme denetimi yapabilir ve durum düzelene kadar gemiyi bırakmaz. Bu yüzden vardiya zabitlerine her yükten önce kategoriyi ve usulü anlat.</dd></dl>
+<h3 id="denetci">Denetçi "bu yükü neye göre aldın?" derse ne gösteririm?</h3>
+<p>Altı adımı kâğıt üzerinde yeniden yürütürsün: shipping document'taki ad, IBC Code satırı, CoF'taki ürün ve sörvey işlemeleri, SDS, P&amp;A Manual'daki usul, Cargo Record Book kaydı. Hepsinde aynı ad ve aynı kategori yazmalıdır. Biri farklıysa denetçiden önce sen bulmalısın.</p>
+<p>Hangi kapıda ne olduğunu sonradan hatırlamak zordur. Bu yüzden iş, kayıtla biter.</p>
+<h3>Neyi dosyalarım?</h3>
+<ul><li>Yük önerisi ve resmî product name'i gösteren yazı.</li><li>Baktığın listenin adı ve tarihi. MEPC.2/Circ kullandıysan sayısı.</li><li>CoF'taki ilgili sayfanın kopyası.</li><li>SDS, viskozite ve erime noktası. Varsa inhibitör sertifikası.</li><li>Verdiğin cevap ve şartların.</li></ul>
+<p>Yük yüklendiğinde Cargo Record Book'un <b>(A)</b> kısmına yükleme yeri, tank, maddenin adı ve <b>kategorisi</b> yazılır. İlk adımda bulduğun harf burada resmî kayda girer.</p>
+<p class="src">İnhibitör, yükün kendi kendine tepkimeye (polimerleşme) girmesini önleyen katkıdır. Dosya listesi genel uygulamadır; şirket usulün farklı olabilir.</p>
+<h3>Kendi pratik notun</h3>
+<label for="note">Kendi geminden not al: CoF'un nerede durduğu, sörvey tarihleri, yük önerisine kimin cevap verdiği.</label><textarea id="note"></textarea>
+<p class="next">Bir yükün adından yola çıkıp kategorisine, sertifikasına ve kararına ulaştın. <a href="#sorular">Bakalım aynı yolu kendin yürüyebiliyor musun?</a></p>
+</section>
+<section id="sorular">
+<h2>Kontrol soruları</h2>
+<p>Şıklar kapalı gelir. Önce cevabı kafandan söyle, sonra şıkları aç. Her soru en fazla 2 puandır: ilk denemede doğru 2, ikincide 1, sonrası 0. Açık uçlu sorularda önce cevabını yaz, sonra ölçütlerle karşılaştırıp kendin işaretle.</p>
+<div class="num" id="score"></div><p id="scoret" aria-live="polite"></p>
+<div class="btns"><button id="again">Eksik kalanları yeniden sor</button></div>
+<div id="qs"></div>
+<div class="tool" id="plan" style="margin-top:24px"><h3 style="margin-top:0">Tekrar planı</h3><p id="plant" aria-live="polite"></p><div class="btns"><button id="fin" class="main">Turu bitir ve kaydet</button><button id="newr">Yeni tur başlat</button></div><p class="src" id="planh"></p></div>
+<p class="next">Soruları bitirdin mi? <a href="#ozet">Can alıcı cümleleri bir de ezberden söyle.</a></p>
+</section>
+
+<section id="ozet">
+<h2>Hızlı tekrar</h2>
+<p>Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<div class="cards">
+<details><summary>Annex II'de NLS hangi kategorileri kapsar?</summary><p><b class="k">X, Y ve Z.</b> OS, NLS sayılmaz.</p></details>
+<details><summary>X, Y ve Z'nin tehlike sözcükleri nedir?</summary><p><b class="k">Major hazard, hazard, minor hazard.</b> Büyük tehlike, tehlike, küçük tehlike.</p></details>
+<details><summary>Yalnızca OS içeren artık için Annex II ne ister?</summary><p><b class="k">Hiçbir şart koymaz.</b> Ama insan güvenliği için önlem gerekebilir.</p></details>
+<details><summary>Kategoriyi hangi üç listede ararsın?</summary><p><b class="k">IBC Code bölüm 17, bölüm 18 ve MEPC.2/Circ.</b></p></details>
+<details><summary>Listede olmayan yük ne zaman taşınabilir?</summary><p><b class="k">İlgili hükûmetler tam anlaştıktan sonra.</b> IMO'ya en geç 30 gün içinde bildirilir.</p></details>
+<details><summary>Kimyasal tankerde NLS Certificate yerine hangi belge geçer?</summary><p><b class="k">CoF.</b> Aynı güçte sayılır.</p></details>
+<details><summary>Yıllık sörvey penceresi nedir?</summary><p><b class="k">Yıldönümünden 3 ay önce ile 3 ay sonra arası.</b> Yıldönümü, bitiş tarihinin gün ve ayıdır.</p></details>
+<details><summary>Ara sörvey ne zaman yapılır?</summary><p><b class="k">2. veya 3. yıldönümünün ±3 ayında.</b> Bir yıllık sörveyin yerine geçer.</p></details>
+<details><summary>Hangi gemi tipi en çok korur?</summary><p><b class="k">Type 1.</b> En ağır tehlikeli yükler içindir.</p></details>
+<details><summary>Yük önerisinde ilk kapı nedir?</summary><p><b class="k">Resmî product name.</b> Ad yanlışsa bulduğun satır da yanlıştır.</p></details>
+</div>
+<p class="next">Sırada artığın kendisi var: <a href="index.html">Bölüm 2: Stripping ve su testi</a></p>
+</section>
+
+<section id="terimler">
+<h2>Sözlük: bir terimi unutursan</h2>
+<dl>
+<dt>NLS<span>Noxious Liquid Substance</span></dt><dd>Category X, Y veya Z olan zararlı sıvı madde.</dd>
+<dt>OS<span>Other Substances</span></dt><dd>Değerlendirilmiş ve X, Y, Z dışında kalmış madde.</dd>
+<dt>Pollution category<span>Kirlilik kategorisi</span></dt><dd>Maddenin denize verdiği zarara göre aldığı harf. Gemi tipiyle karıştırma.</dd>
+<dt>GESAMP Hazard Profile<span>Tehlike profili</span></dt><dd>Maddenin deneylerle bulunan özelliklerinin puan tablosu. Kategori bundan çıkar.</dd>
+<dt>IBC Code<span>International Bulk Chemical Code</span></dt><dd>Dökme tehlikeli kimyasal taşıyan gemilerin yapım ve donanım kodu.</dd>
+<dt>MEPC.2/Circ</dt><dd>IMO'nun yılda bir yenilenen geçici kategori listesi.</dd>
+<dt>Provisional assessment<span>Geçici değerlendirme</span></dt><dd>Listede olmayan madde için hükûmetlerin anlaştığı geçici kategori ve şartlar.</dd>
+<dt>Tripartite agreement<span>Üçlü anlaşma</span></dt><dd>Bu geçici değerlendirme üzerindeki anlaşmanın sektördeki adı.</dd>
+<dt>Product name<span>Ürün adı</span></dt><dd>Yükün listelerde geçen resmî adı. Ticari ad değildir.</dd>
+<dt>Shipping document<span>Yük belgesi</span></dt><dd>Yükleyenin yük için verdiği, product name'i içeren belge.</dd>
+<dt>CoF<span>International Certificate of Fitness</span></dt><dd>Kimyasal tankerin IBC Code sertifikası. Ürün listesini içerir.</dd>
+<dt>NLS Certificate</dt><dd>Annex II'nin kendi sertifikası. Kimyasal tankerde CoF yerini tutar.</dd>
+<dt>Anniversary date<span>Yıldönümü</span></dt><dd>Sertifikanın bitiş tarihinin her yıla düşen gün ve ayı.</dd>
+<dt>Endorsement<span>İşleme</span></dt><dd>Yapılan sörveyin, yetkili kişinin imzasıyla sertifikaya yazılması.</dd>
+<dt>Ship type<span>Gemi tipi</span></dt><dd>Geminin yaralanınca yükü ne kadar koruduğu. 1 en yüksek, 3 en düşük koruma.</dd>
+<dt>Alım tesisi<span>Reception facility</span></dt><dd>Prewash suyunu ve artığı gemiden alan yer.</dd>
+<dt>Prewash<span>Zorunlu ön yıkama</span></dt><dd>Annex II'nin istediği, limanda yapılan ve suyu alım tesisine verilen yıkama. Bölüm 3.</dd>
+<dt>P&amp;A Manual<span>Procedures and Arrangements Manual</span></dt><dd>Geminin İdare onaylı usul kitabı.</dd>
+<dt>SMPEP</dt><dd>Gemi deniz kirliliği acil durum planı.</dd>
+<dt>SDS<span>Safety Data Sheet</span></dt><dd>Yükün insana, yangına ve tepkimeye karşı tehlikelerini anlatan güvenlik bilgi formu.</dd>
+</dl></section>
+
+<section id="kayit">
+<h2>İlerleme yedeği ve kaynaklar</h2>
+<div class="two"><div>
+<h3 style="margin-top:0">Yedek</h3>
+<p>Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
+<div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
+<p id="bk" aria-live="polite"></p>
+</div><div>
+<h3 style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg., App. ve IBC Code</b> kuraldır. <b>ISGOTT, TSG(C), Verwey, Framo ve MAIB</b> kılavuz veya rapordur, kural değildir. <b>Mantığı</b>, benzetme, uydurma örnek ve "genel bilgi" etiketli satır kaynakta yazmaz; sınavda kural diye yazma. Kılavuz ile kural çelişirse kural geçerlidir.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Kategori aracı</b></p>
+<ul><li>X: <span class="src">Reg. 6.1.1, 13.6.1, 13.6.1.2, 12.3</span></li><li>Y: <span class="src">Reg. 6.1.2, 13.2, 13.7.1, 12.3</span></li><li>Z: <span class="src">Reg. 6.1.3, 13.2, 13.7.1.2, 12.3</span></li><li>OS: <span class="src">Reg. 6.1.4</span></li><li>Listede yok: <span class="src">Reg. 6.3</span></li></ul>
+<p><b>Bütün kimyasallara neden aynı kural uygulanmıyor?</b></p>
+<ul><li>Chemical tanker: <span class="src">Reg. 1.16.1</span></li><li>NLS tanker: <span class="src">Reg. 1.16.2</span></li></ul>
+<p><b>X, Y, Z ve OS birbirinden nasıl ayrılır?</b></p>
+<ul><li>Category X: <span class="src">Reg. 6.1.1</span></li><li>Category Y: <span class="src">Reg. 6.1.2</span></li><li>Category Z: <span class="src">Reg. 6.1.3</span></li><li>OS: <span class="src">Reg. 6.1.4</span></li><li>X denize verilmiyorsa X tankında normal tank yıkama nasıl yapılıyor? <span class="src">Reg. 13.6.1.2</span></li><li>OS, "tehlikesiz yük" demek midir? <span class="src">IBC Code 18.2</span></li></ul>
+<p><b>Yükün kategorisini nereden okurum?</b></p>
+<ul><li>IBC Code bölüm 18: <span class="src">IBC Code 18.3</span></li></ul>
+<p><b>Yük hiçbir listede yoksa ne olur?</b></p>
+<ul><li><span class="src">TSG(C) 4.3.2; Reg. 6.3</span></li></ul>
+<p><b>Annex II'nin içinde yolumu nasıl bulurum?</b></p>
+<ul><li>Bölüm 1, Reg. 1–5: <span class="src">Reg. 3</span></li></ul>
+<p><b>Geminin bu yükü taşıyabileceğini ne kanıtlar?</b></p>
+<ul><li><span class="src">Reg. 9</span></li><li>Sertifika neden bir kez verilip bırakılmıyor? <span class="src">Reg. 10.1</span></li><li>Initial survey: <span class="src">Reg. 8.1.1</span></li><li>Annual survey: <span class="src">Reg. 8.1.4</span></li><li>Intermediate survey: <span class="src">Reg. 8.1.3</span></li><li>Renewal survey: <span class="src">Reg. 8.1.2</span></li><li>Additional survey: <span class="src">Reg. 8.1.5; Reg. 1.1</span></li><li>Yenilemeyi erken yaparsam gün kaybeder miyim? <span class="src">Reg. 10.2.1; Reg. 10.2.3</span></li><li>Sertifika ne zaman geçersiz olur? <span class="src">Reg. 10.5</span></li></ul>
+<p><b>Kural geminin yapısına neden karışır?</b></p>
+<ul><li>Boşalabilen tank: <span class="src">Reg. 12.3</span></li><li>Su altı deşarj çıkışı: <span class="src">Reg. 12.6</span></li><li>Type 1: <span class="src">IBC Code 16.1.1</span></li><li>Type 2: <span class="src">IBC Code 16.1.2</span></li></ul>
+<p><b>Gemide hangi dört belgeyi bulmalıyım?</b></p>
+<ul><li>Taşıyabilir miyim? <span class="src">Reg. 7 ve 9; IBC Code 1.5.4.3</span></li><li>Nasıl yapacağım? <span class="src">Reg. 14</span></li><li>Ne yaptım? <span class="src">Reg. 15; Reg. 15.1</span></li><li>Kaza olursa? <span class="src">Reg. 17; Reg. 17.3; IBC Code 16.2.1; Reg. 14.2</span></li></ul>
+<p><b>Gemiye yeni bir yük önerilince ne yaparım?</b></p>
+<ul><li>Belgede yalnızca ticari ad var: <span class="src">IBC Code 16.2.2</span></li><li>Yük geçici listede ve bitiş tarihi yakın: <span class="src">MEPC.2/Circ.32 par. 3.5</span></li><li>16.2.6 veya 16.2.9 var, değer yok: <span class="src">IBC Code 16.2.4</span></li><li>Sörvey penceresi seferde kapanıyor: <span class="src">Reg. 10.9.1</span></li><li>Tank başına üst sınır: <span class="src">IBC Code 16.1</span></li><li>Ekibin bilgisi: <span class="src">Reg. 16.9</span></li></ul>
+<p><b>Hızlı tekrar</b></p>
+<ul><li>Annex II'de NLS hangi kategorileri kapsar? <span class="src">Reg. 1.10, 6.1</span></li><li>X, Y ve Z'nin tehlike sözcükleri nedir? <span class="src">Reg. 6.1</span></li><li>Yalnızca OS içeren artık için Annex II ne ister? <span class="src">Reg. 6.1.4; IBC Code 18.2</span></li><li>Kategoriyi hangi üç listede ararsın? <span class="src">IBC Code 16.2.2</span></li><li>Listede olmayan yük ne zaman taşınabilir? <span class="src">Reg. 6.3</span></li><li>Kimyasal tankerde NLS Certificate yerine hangi belge geçer? <span class="src">Reg. 7</span></li><li>Yıllık sörvey penceresi nedir? <span class="src">Reg. 1.1, 8.1.4</span></li><li>Ara sörvey ne zaman yapılır? <span class="src">Reg. 8.1.3</span></li><li>Hangi gemi tipi en çok korur? <span class="src">IBC Code 2.1.2</span></li><li>Yük önerisinde ilk kapı nedir? <span class="src">IBC Code 16.2.2</span></li></ul>
+<p><b>Sözlük: bir terimi unutursan</b></p>
+<ul><li>NLS: <span class="src">Reg. 1.10</span></li><li>OS: <span class="src">Reg. 6.1.4</span></li><li>Provisional assessment: <span class="src">Reg. 6.3</span></li><li>Product name: <span class="src">IBC Code 16.2.2</span></li><li>NLS Certificate: <span class="src">Reg. 9</span></li><li>Anniversary date: <span class="src">Reg. 1.1</span></li><li>Ship type: <span class="src">IBC Code 2.1.2</span></li><li>P&amp;A Manual: <span class="src">Reg. 14</span></li><li>SMPEP: <span class="src">Reg. 17</span></li></ul>
+<p><b>Gemiye yeni yük önerilince: altı iş</b></p>
+<ul><li>Adı harfi harfine eşle: <span class="src">IBC Code 16.2.2</span></li><li>Satırı oku: <span class="src">IBC Code bölüm 17</span></li><li>CoF'a bak: <span class="src">Reg. 7, 10.9; IBC Code 1.5.4</span></li><li>Yük bilgisini tamamla: <span class="src">IBC Code 16.2.3, 16.2.4</span></li><li>P&amp;A Manual'dan çıkışı planla: <span class="src">Reg. 14.2</span></li><li>Yazılı cevap ver: <span class="src">Gemi uygulaması</span></li></ul>
+</details>
+<p>Annex II kuralları (Reg. 1, 2, 4, 6–17, Appendix 1 ve 2) <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a>'den ve onun <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> alındı. Bölüm 10 (Polar Code) da bu kopyadadır. Appendix 1'in puan açıklamaları <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.344(78).pdf">MEPC.344(78)</a> ile değişti.</p>
+<p>IBC Code bölüm 17, 18, 19, sütun açıklamaları ve 16.2.7 <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.318(74).pdf">MEPC.318(74)</a>'tendir (1 Ocak 2021). Bölüm 1, 2 ve 16'daki diğer maddeler <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.119(52).pdf">MEPC.119(52)</a>'den okundu. Sonraki IBC Code değişiklikleri de tarandı: MEPC.250(66), MEPC.302(72), MEPC.318(74) ve MEPC.345(78). Burada kullanılan 1.5.4.3, 2.1.2, 16.1 ve 16.2.1–16.2.6 maddelerini değiştirmezler.</p>
+<p>Geçici liste: <a href="https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/TripartiteAgreementsWeb/MEPC.2-Circ.32.pdf">MEPC.2/Circ.32</a>. IMO'nun <a href="https://www.imo.org/en/mediacentre/meetingsummaries/pages/mepc-85-meeting-summary.aspx">MEPC 85 özetinde</a> (30 Kasım–4 Aralık 2026) Annex II değişikliği yer almıyor. IMO, erime noktası yüksek veya koyu yüklerde stripping ve prewash kurallarını güçlendirmeyi çalışıyor (PPR 13, 2026); kabul edilmiş yeni bir metne rastlanmadı. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3).</p>
+<p><b>Emniyet kılavuzu:</b> Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C). Biyoyakıt satırında ve üçlü anlaşmanın taraflarında (4.3.2) kullanıldı. Kural değil, sektör kılavuzudur.</p>
+<p>"Mantığı" satırları, pasaport benzetmesi ve altı işin sırası kaynakta yazmaz. GESAMP tanıtımı ve "Neyi dosyalarım?" listesi genel bilgidir. Sınavda kural olarak yazma.</p>
+</div></div>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i),KEY='zabit.h5b1';
+const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const f3=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:3,maximumFractionDigits:3});
+const DEF={v:1,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+let S=structuredClone(DEF);
+const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
+function merge(d){const r=structuredClone(DEF);if(!valid(d))return r;if(valid(d.q))r.q=d.q;if(valid(d.o))r.o=d.o;if(typeof d.note==='string')r.note=d.note;
+ const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};return r}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+/* kategori */
+const CAT={X:[['Büyük tehlike',''],['Yasak','ancak prewash sonrası konan su'],['Her zaman','muafiyet dışında'],['En fazla 75 L','2007 ve sonrası gemi'],'Önce limanda prewash, sonra deniz.','X tankı, gemi tahliye limanından ayrılmadan prewash\'tan geçer. Tankın iyi süzdürülmüş olması bunu değiştirmez.',[1,1,1,0]],
+Y:[['Tehlike',''],['Şartlarla',''],['Bazı yüklerde',''],['En fazla 75 L','2007 ve sonrası gemi'],'Harf tek başına yetmez, yükün özelliklerine de bak.','High-viscosity, solidifying ve belirli alanlarda persistent floater Y yükleri prewash ister. Manual\'a uygun boşaltılmayan Y tankı da ister.',[0,0,1,0]],
+Z:[['Küçük tehlike',''],['Şartlarla',''],['Manual\'a uyulmazsa',''],['En fazla 75 L','2007 ve sonrası gemi'],'Manual\'a uygun boşalttıysan prewash gerekmez.','Artık yine de serbestçe denize verilemez; hız, mesafe ve derinlik şartları Z için de geçerlidir.',[0,0,0,0]],
+OS:[['Denize zararsız sayılır',''],['Annex II şartı yok',''],['Yok','Annex II kapsamı dışında'],['Sınır yok','sınır yalnızca X, Y, Z için'],'Annex II şart koymaz.','Bu, yalnızca OS içeren artık için geçerlidir. İçine X, Y veya Z karışırsa kural geri gelir. Güvenlik önlemleri ise her zaman sürer.',[0,0,0,0]],
+N:[['Bilinmiyor',''],['Belirsiz','önce kategori gerekir'],['Belirsiz','önce kategori gerekir'],['Belirsiz','önce kategori gerekir'],'Yük taşınamaz.','İlgili hükûmetler geçici kategori ve şartlarda tam anlaşana kadar yük alınmaz.',[1,1,1,1]]};
+function cat(){const c=CAT[$('dc').value],T=['Zararı ne?','Artık denize verilir mi?','Prewash gerekir mi?','Tankta ne kadar artık kalabilir?'];
+ $('gates').innerHTML=T.map((t,i)=>`<li class="${c[6][i]?'on':''}"><b>${t}</b><span>${c[i][0]}</span>${c[i][1]?`<small>${c[i][1]}</small>`:''}</li>`).join('');$('dv').textContent=c[4];$('dw').textContent=c[5]}
+
+/* satır okuma: MEPC.318(74) */
+const RW=[['Creosote (coal tar)','17','X','S/P','1','15.12, 15.17, 15.19.6, 16.2.6, 16.2.9','Tahliyeden sonra her durumda prewash gerekir. Yalnızca type 1 gemi taşır. Viskozite ve erime noktasını shipping document\'ta ara.'],
+['Palm oil','17','Y','P','2(k)','15.19.6, 16.2.6, 16.2.7, 16.2.9','Koda yalnızca kirlilik nedeniyle girmiş. 16.2.7, belirli Avrupa alanlarında prewash demektir. 16.2.6 ve 16.2.9, başka yerde de prewash gerekebileceğini haber verir: tahliye sıcaklığına bak. (k) işareti, gemi tipinin Reg. 4.1.3\'teki muafiyete bağlı olabileceğini gösterir.'],
+['Toluene','17','Y','S/P','3','15.12, 15.17, 15.19.6','16.2.6, 16.2.7 ve 16.2.9 yok. Manual\'a uygun boşaltılırsa prewash gerekmez. Zehirli buhar ve taşma kontrolü şartları için bölüm 15\'i oku.'],
+['Sulphuric acid','17','Y','S/P','2','15.11, 15.12, 15.16.2, 15.17, 15.19, 16.2.9','Type 2 gemi ister. 16.2.9 var: erime noktasını belgede ara, çünkü soğukta solidifying olabilir. 15.11 asitlere özgü şartlardır.'],
+['Adiponitrile','17','Z','S/P','2','15.12, 15.17, 15.19, 16.2.9','Harfi Z, ama type 2 gemi ister. Küçük deniz tehlikesi, küçük insan tehlikesi demek değildir.'],
+['Ethyl alcohol','18','Z','','','','Bölüm 18\'dedir, IBC Code uygulanmaz. Yine de Z\'dir: Annex II uygulanır ve CoF\'ta "chapter 18 Category Z" olarak yer almalıdır.'],
+['Molasses','18','OS','','','','Bölüm 18\'dedir ve OS\'dir. Yalnızca bundan kalan artığa Annex II şart koymaz.'],
+['Yalnızca ticari adı bilinen karışım','yok','','','','','Satır yok. Önce resmî product name\'i iste. Bölüm 17, 18, 19 ve MEPC.2/Circ\'te yine bulamazsan Reg. 6.3 yolu işler ve anlaşma olmadan yük alınmaz.']];
+function row(){if(!$('rw').options.length)$('rw').innerHTML=RW.map((r,i)=>`<option value="${i}" ${i===2?'selected':''}>${r[0]}</option>`).join('');const r=RW[+$('rw').value],d=[['Liste',r[1]==='yok'?'Bulunamadı':'IBC Code bölüm '+r[1]],['a, product name',r[1]==='yok'?'':r[0]],['c, kategori',r[2]],['d, hazards',r[3]],['e, gemi tipi',r[4]],['o, ek şartlar',r[5]]];
+ $('rd').innerHTML=d.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');$('rx').textContent=r[6]}
+
+/* sörvey takvimi */
+function tl(){const m=+$('tm').value,I=+$('ti').value,x=k=>20+k*7.33,w=[1,2,3,4].map(y=>[y*12-3,y*12+3,y===I?'ara':'yıllık',y]),r=[57,60,'yenileme',5],a=[...w,r],h=a.find(q=>m>=q[0]&&m<=q[1]);$('tmo').textContent=m+'. ay';
+ $('tl').innerHTML=`<path d="M20 74H460" stroke="var(--steel)" stroke-width="4"/>`+a.map(q=>`<rect x="${x(q[0])}" y="58" width="${(q[1]-q[0])*7.33}" height="32" fill="var(--${q[2]==='ara'?'res':q[2]==='yıllık'?'water':'key'})" opacity="${q===h?1:.55}"/><text x="${q[3]===5?462:x(q[3]*12)}" y="${q[3]===5?28:48}" style="font-size:20px" text-anchor="${q[3]===5?'end':'middle'}">${q[2]}</text><path d="M${x(q[3]*12)} 90V100" stroke="var(--ink)" stroke-width="2"/><text x="${q[3]===5?462:x(q[3]*12)}" y="120" style="font-size:20px" text-anchor="${q[3]===5?'end':'middle'}">${q[3]}. yıl</text>`).join('')+`<path d="M${x(m)} 52V96" stroke="var(--ink)" stroke-width="3"/><circle cx="${x(m)}" cy="74" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+ $('tv').textContent=!h?'Şu an açık bir pencere yok.':h[2]==='ara'?'Ara sörvey penceresi açık.':h[2]==='yıllık'?'Yıllık sörvey penceresi açık.':'Yenileme sörveyi için en iyi zaman.';
+ const n=a.find(q=>q[0]>m);$('tw').textContent=!h?(n?`Sıradaki pencere ${n[0]}. ayda açılır: ${n[2]} ${n[2]==='yenileme'?'sörveyi':'sörvey'}.`:''):h===r?(m===60?'Sertifika bugün bitiyor. Yenileme tamamlanmadıysa sertifika geçersiz kalır.':'Şimdi biterse yeni 5 yıl eski bitiş tarihinden sayılır.'):`Pencere ${h[1]}. ayın sonunda kapanır. `.replace('ayın sonunda','ayda')+(h[2]==='ara'?'Bu yıl ayrıca yıllık sörvey gerekmez; ara sörvey onun yerine geçer.':'Kapanana kadar sörvey yapılıp sertifikaya işlenmelidir.')}
+
+/* altı adım */
+let U=0;const us=[
+['Adı harfi harfine eşle','Shipping document\'taki product name\'i IBC Code bölüm 17, 18 veya MEPC.2/Circ\'teki adla karşılaştır. Yalnızca ticari ad varsa resmî adı iste.','Yanlış adla bulunan satır da yanlıştır. Sonraki beş kapının hepsi bu ada dayanır.','IBC Code 16.2.2',{o:1,t:'Shipping document',L:['Product name: Toluene','IBC Code bölüm 17: Toluene','Sonuç: aynı ad'],h:2,k:'ADI EŞLE',e:'harfi harfine aynı mı?'}],
+['Satırı oku','Kategoriyi (c), neden listede olduğunu (d), gemi tipini (e) ve ek şartları (o) not et. Sütun o\'daki her numarayı bölüm 15 ve 16\'da aç.','Bu satır sorduğun her şeyin anahtarıdır. Sertifikada neyi arayacağını, belgede hangi değeri isteyeceğini buradan öğrenirsin.','IBC Code bölüm 17',{o:2,t:'IBC Code bölüm 17',L:['c: Category Y','d: S/P (güvenlik ve kirlilik)','e: type 3','o: 15.12, 15.17, 15.19.6'],h:0,k:'SATIRI OKU',e:'kategori, gemi tipi, ek şart'}],
+['CoF\'a bak','Ürün listede mi, hangi tanklarda taşınabiliyor, sertifika geçerli mi, sörveyler işlenmiş mi? Dördüne de bak. Yükleme ve tahliye gününde hâlâ geçerli olacağını doğrula.','Kod yükün taşınabileceğini söyler. Onu senin geminin taşıyabileceğini yalnızca sertifika söyler.','Reg. 7, 10.9; IBC Code 1.5.4',{o:3,t:'Certificate of Fitness',L:['Ürün listesi: Toluene var','Tanklar: izin verilenler yazılı','Geçerlilik: sürüyor','Sörveyler: işlenmiş'],h:0,k:'SERTİFİKAYA BAK',e:'listede mi, geçerli mi?'}],
+['Yük bilgisini tamamla','Fiziksel ve kimyasal özellikleri, tepkimeleri, dökülme ve temas önlemlerini, yangınla mücadeleyi ve temizlik usulünü iste. 16.2.6 veya 16.2.9 varsa viskozite ve erime noktasını da ara.','Manual\'daki prewash kararı bu değerlerle verilir. Yeterli bilgi yoksa kod yükün reddedilmesini ister.','IBC Code 16.2.3, 16.2.4',{o:4,t:'SDS ve yük bilgisi',L:['Özellikler ve tepkimeler','Dökülme ve temas önlemi','Yangınla mücadele','Transfer ve tank temizliği'],h:-1,k:'BİLGİYİ TAMAMLA',e:'eksik bilgi, ret nedenidir'}],
+['P&A Manual\'dan çıkışı planla','Yükü almadan önce nasıl boşaltacağını ve artığını ne yapacağını oku: stripping usulü, prewash gereği, alım tesisi, deniz şartları.','Tahliye limanında prewash gerekiyorsa zaman ve alım tesisi şimdiden ayarlanır. Bunu tahliye bitince öğrenmek geç olur.','Reg. 14.2',{o:5,t:'P&A Manual',L:['Stripping usulü: var','Yük: Category Y, akışkan','Manual\'a uyulursa prewash yok','Artıklı su: Reg. 13.2 şartları'],h:2,k:'MANUAL\'I OKU',e:'yüklemeden çıkışı planla'}],
+['Yazılı cevap ver','Kaptanın onayıyla şirkete cevap ver: uygun, şartla uygun veya uygun değil. Baktığın belgeleri, tarihlerini ve şartlarını yaz, dosyala.','Sözlü "olur" kimsenin elinde kalmaz. Yazı, kararın hangi bilgiye dayandığını gösterir.','Gemi uygulaması',{o:5,g:1,t:'Cevap',L:['Yük: Toluene, Category Y','Tanklar: CoF\'a göre','Şart: stripping Manual\'a göre','Karar: belgeler uygun'],h:3,k:'YAZILI CEVAP VER',e:'uygun, şartlı veya uygun değil'}]];
+const START={o:0,t:'Yük önerisi geldi',L:['Bir yük adı yazıyor.','İlk hangi kapıya gidersin?'],h:-1,k:'BAŞLA',e:'ilk ne yaparsın?'};let PR=null;const N=us.length;
+const VX=[112,168,224,280,336],VN=['Ad','Satır','Sertifika','Bilgi','Manual'];
+function washBuild(){const st='var(--steel)';
+ $('wash').innerHTML=`<rect x="10" y="86" width="62" height="72" fill="var(--inside)" stroke="${st}" stroke-width="4"/><rect x="13" y="100" width="56" height="55" fill="var(--res)"/><text x="41" y="76" text-anchor="middle">Yük</text>
+ <path d="M74 122H384" stroke="${st}" stroke-width="22"/><path d="M74 122H384" stroke="var(--inside)" stroke-width="14"/><path id="zfl" d="M74 122H384" stroke="var(--res)" stroke-width="14" pathLength="310"/>
+ <path d="M384 92H472V148Q472 164 456 164H400Q384 164 384 148Z" fill="var(--inside)" stroke="${st}" stroke-width="4"/><rect id="zgt" class="lq" x="387" y="112" width="82" height="49" fill="var(--res)" style="transform-origin:0 161px"/><text x="428" y="80" text-anchor="middle">Gemi</text><text id="zst" x="472" y="190" text-anchor="end"></text>
+ ${VX.map((x,i)=>`<path id="zv${i}" d="M${x-15} 106L${x+15} 138V106L${x-15} 138Z" stroke-width="3"/><text x="${x}" y="${i%2?168:88}" text-anchor="middle">${VN[i]}</text>`).join('')}
+ <text id="zct" x="10" y="28"></text>
+ <path d="M10 206H470V386H10Z" fill="var(--bg)" stroke="var(--key)" stroke-width="3"/><text id="zdt" x="28" y="236" style="font-size:19px"></text><path d="M28 248H452" stroke="var(--line)" stroke-width="2"/><g id="zdl"></g>
+ <circle cx="28" cy="420" r="19" fill="var(--key)"/><text id="zxn" x="28" y="427" text-anchor="middle" style="fill:var(--keyink);font-size:20px"></text><text id="zxk" class="w" x="58" y="418"></text><text id="zxe" x="58" y="442" style="font-size:17px"></text><circle id="zrg" class="rg" r="27" cy="122"/>`}
+function pumpDraw(){if(!$('zfl'))washBuild();const n=PR?PR.n-1:U,z=n<0?START:us[n][4],end=z.g?310:z.o<5?VX[z.o]-15-74:310;
+ $('zfl').setAttribute('stroke-dasharray',`${z.g||z.o<5?end:VX[4]+30-74} 999`);$('zgt').style.transform=`scaleY(${z.g?1:0})`;$('zst').textContent=z.g?'karar verildi':'karar bekliyor';$('zct').textContent=`Kapılar: ${z.o}/5 açık`;
+ VX.forEach((x,i)=>{const o=i<z.o;$('zv'+i).setAttribute('fill',o?'var(--key)':'var(--bg)');$('zv'+i).setAttribute('stroke',o?'var(--key)':'var(--ink)')});
+ $('zdt').textContent=z.t;$('zdl').innerHTML=z.L.map((t,i)=>`${i===z.h?`<rect x="18" y="${256+i*31}" width="444" height="29" fill="var(--panel)"/><path d="M18 ${256+i*31}v29" stroke="var(--res)" stroke-width="6"/>`:''}<text x="30" y="${276+i*31}" style="font-size:17px">${t}</text>`).join('');
+ $('zxn').textContent=n<0?'?':n+1;$('zxk').textContent=z.k;$('zxe').textContent=z.e;$('zrg').style.display=n<0?'none':'';$('zrg').setAttribute('cx',z.g?428:VX[Math.max(0,z.o-1)]);
+ const done=PR&&PR.n===N,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
+ if(see){const [t,x,w,r]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${w}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='Şirket yeni bir yük önerdi. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
+ $('ub').disabled=!U;$('uf').textContent=U===N-1?'Baştan başla':'Sonraki adım';
+ if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${us[i][4].k.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))}</button>`).join('');
+ if(!PR)$('um').textContent=''}
+const UH=['Elinde yalnızca bir ad var. Önce o adın doğru olduğundan emin ol.','Ad doğru. Bu ad listede nasıl tanımlanmış?','Yükün ne istediğini biliyorsun. Gemi bunu karşılamaya onaylı mı?','Gemi onaylı. Ama yükün değerleri ve önlemleri eksik; Manual bunları soracak.','Bütün değerler elinde. Artığın nereye gideceğini hangi kitap söyler?','Bütün kapılar açık. Geriye kararı kalıcı hâle getirmek kaldı.'];
+function pick(i){if(i===PR.n){PR.n++;$('um').textContent=PR.n===N?(PR.e?`Bitti, ${PR.e} yanlış seçim yaptın. Bir daha dene; hatasız olunca aklında kalmış demektir.`:'Hatasız! Bunu birkaç gün sonra bir daha dene.'):'Doğru.';pumpDraw();$('uo').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}else{PR.e++;$('um').textContent='Henüz değil. '+UH[PR.n]}}
+function practice(){if(PR&&PR.n<N)PR=null;else{const o=us.map((_,i)=>i);do{for(let i=N-1;i;i--){const j=rnd(0,i);[o[i],o[j]]=[o[j],o[i]]}}while(o.every((x,i)=>x===i));PR={n:0,e:0,o};$('um').textContent=''}pumpDraw()}
+
+/* sorular */
+const Q=[
+['Bir madde Annex II\'ye göre ne zaman NLS\'dir?',['Yanıcı olduğunda','Category X, Y veya Z olduğunda','IBC Code bölüm 18\'de yazdığında','OS olduğunda'],1,'NLS, kategorisi X, Y veya Z olan maddedir. Bölüm 18\'de Z de OS de vardır; OS, NLS değildir.','neden'],
+['Hangi tanım Category Y\'ye aittir?',['Büyük tehlike, denize verilmesi yasaklanır','Küçük tehlike, daha hafif sınırlama','Zararsız sayılır, şart yoktur','Tehlike, denize verilenin niteliği ve miktarı sınırlanır'],3,'Büyük tehlike X, küçük tehlike Z, zararsız sayılan OS\'dir.','kategori'],
+['Tankta yalnızca OS olan bir yükün artığı var. Annex II ne ister?',['Hiçbir şart koymaz','Prewash ister','Artığın alım tesisine verilmesini ister','En az 7 deniz mili hız ister'],0,'Bu yalnızca deniz kirliliği içindir; güvenlik önlemleri sürer.','kategori'],
+['Bir maddenin kategorisi hangi yolla belirlenir?',['Yükleyenin beyanıyla','Kaptanın kararıyla','GESAMP tehlike profili ve Appendix 1 tablosuyla','Yalnızca parlama noktasıyla'],2,'Harf ölçülmüş özelliklerden çıkar. Yükleyen kategori belirlemez.','kim'],
+['IBC Code bölüm 17\'de gereken gemi tipi hangi sütundadır?',['c','e','d','o'],1,'c kategori, d tehlike, e gemi tipi, o ek şartlardır.','liste'],
+['Yük belgesinde "Methanol" yazıyor. Ne yaparsın?',['Bölüm 17\'de bulamadığın için yükü reddedersin','OS sayarsın','Adı benzediği için Ethyl alcohol satırını kullanırsın','Bölüm 19 dizininden resmî ada gider, belgede Methyl alcohol yazılmasını istersin'],3,'Bölüm 19 eş adı product name\'e bağlar. Belgede product name kullanılmalıdır.','liste'],
+['Sütun o\'da 16.2.9 yazıyor. Shipping document\'ta hangi değer bulunmalı?',['Erime noktası','Parlama noktası','Buhar basıncı','pH'],0,'16.2.9 erime noktasını, 16.2.6 viskoziteyi ister.','liste'],
+['Bir yük hiçbir listede yok. Ne zaman taşınabilir?',['Kaptan uygun bulunca','Yükleyen garanti verince','İlgili hükûmetler geçici değerlendirmede tam anlaşınca','IMO\'ya bildirimden 30 gün sonra'],2,'30 gün, anlaşmadan sonra IMO\'ya bildirmenin son süresidir; bekleme süresi değildir.','listedeyok'],
+['Kimyasal tankerde ayrı bir NLS Certificate neden aranmaz?',['Annex II kimyasal tankere uygulanmaz','CoF aynı güçte kabul edilir','P&A Manual onun yerine geçer','Yalnızca 150 GT altı gemide gerekir'],1,'IBC Code\'a göre verilen sertifika aynı güçte sayılır.','sertifika'],
+['CoF\'un bitiş tarihi 20 Kasım 2029. 2027 yıllık sörveyi en geç ne zaman yapılabilir?',['20 Kasım 2027','20 Ağustos 2027','31 Aralık 2027','20 Şubat 2028'],3,'Yıldönümü 20 Kasım 2027\'dir. Pencere 3 ay sonra, 20 Şubat 2028\'de kapanır.','sertifika'],
+['Yıllık sörvey yapıldı, ama sertifikaya işlenmedi. Sertifikanın durumu nedir?',['Geçersizdir','Geçerlidir, çünkü sörvey yapılmıştır','Yalnızca yükleme limanında geçersizdir','3 ay daha geçerlidir'],0,'İşlenmemiş yıllık veya ara sörvey sertifikayı geçersiz kılar.','sertifika'],
+['2010\'da yapılmış bir gemide Category Z tankı için artık sınırı kaç litredir?',['300 L','100 L','75 L','Sınır yoktur'],2,'1 Ocak 2007 ve sonrasında yapılan gemide X, Y ve Z için sınır aynıdır.','yapi'],
+['Adiponitrile Category Z\'dir, ama type 2 gemi ister. Bu ne gösterir?',['Listede hata vardır','Kategori ile gemi tipi farklı soruların cevabıdır','Z yükleri her zaman type 2 ister','Type 2, type 3\'ten daha az korur'],1,'Kategori, denize karışan artığın zararına bakar. Gemi tipi, gemi yaralanınca yükün kaçmasını önlemeye bakar.','yapi'],
+['Yük IBC Code bölüm 17\'de var, geminin CoF\'unda yok. Ne yaparsın?',['Kategorisi Z ise yüklersin','Kaptanın imzasıyla yüklersin','Benzer bir yük CoF\'ta varsa yüklersin','Kabul etmezsin; gerekiyorsa CoF\'a ek istenir'],3,'Kod yükü, CoF gemiyi onaylar. Ek gemiye gelmeden yük alınmaz.','ters']];
+const O=[
+['Yeni bir vardiya zabiti soruyor: "Bu yük Z, demek ki tehlikesiz, eldivene gerek yok." Ona ne dersin?',['Kategorinin denize karışan artığın zararını gösterdiğini söyledim','İnsan güvenliği için SDS\'e ve sütun d ile o\'ya yönlendirdim','Z ama tehlikeli bir örnek verdim'],'Örnek cevap: Harf, yükün denize verdiği zararı anlatır, sana verdiği zararı değil. Koruyucu donanım için SDS\'e ve IBC Code satırındaki d ve o sütunlarına bakılır. Ethyl alcohol Z\'dir ama yanıcıdır. Adiponitrile Z\'dir ama S/P işaretlidir ve type 2 gemi ister.'],
+['CoF\'un bitiş tarihi 5 Haziran 2028. Yenileme sörveyi 20 Nisan 2028\'de bitti. Yeni sertifika en geç hangi tarihe kadar geçerli olabilir, neden?',['Sörveyin bitişten önceki son 3 ay içinde bittiğini gördüm','5 yılı eski bitiş tarihinden saydım','5 Haziran 2033 buldum'],'Örnek cevap: 20 Nisan, 5 Haziran\'dan 3 aydan az öncedir. Reg. 10.2.1 uygulanır ve 5 yıl eski bitiş tarihinden sayılır: en geç 5 Haziran 2033. Sörvey 1 Mart 2028\'de bitseydi 5 yıl o günden sayılırdı.'],
+['Senaryo: 2. kaptansın. Şirket, geminin hiç taşımadığı bir Y yükü öneriyor ve bir saat içinde cevap istiyor. Sırayla ne yaparsın?',['Önce resmî product name\'i doğruladım, sonra IBC Code satırını okudum','CoF\'ta ürünü, izin verilen tankları ve geçerliliği kontrol ettim','Yük bilgisini ve P&A Manual\'daki prewash gereğini tamamlayıp yazılı cevap verdim'],'Örnek cevap: Önce shipping document\'taki adı listedeki product name ile eşlerim. Satırdan kategoriyi, gemi tipini ve sütun o\'yu alırım. CoF\'ta ürünü, izin verilen tankları, geçerliliği ve sörvey işlemelerini kontrol ederim. Viskozite, erime noktası ve SDS bilgisini tamamlarım. Manual\'dan prewash gereğine bakarım. Bilgi eksikse bir saatlik baskı bunu değiştirmez: "bilgi gelene kadar uygun değil" diye yazılı cevap veririm.']];
+const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
+const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
+const oq=i=>valid(S.o[i])?S.o[i]:{};
+const op=i=>{const o=oq(i);if(!o.done)return null;const c=[0,1,2].filter(k=>o.c?.[k]).length;return c===3?2:c?1:0};
+const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
+function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
+ $('score').textContent=`${s}/${m}`;plan();
+ $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Sıradaki konu Bölüm 2, stripping ve su testi.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
+const SEC=Q.map(q=>q[4]),open=new Set;
+function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
+function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
+const fillO=i=>{$('o'+i).value=typeof oq(i).t==='string'?oq(i).t:''};
+function quiz(){$('qs').innerHTML=Q.map((_,i)=>`<div class="q" id="q${i}">${qhtml(i)}</div>`).join('')+O.map((_,i)=>`<div class="q" id="oq${i}">${ohtml(i)}</div>`).join('');O.forEach((_,i)=>fillO(i));score()}
+/* aralıklı tekrar */
+const GAP=[1,3,7,21,60],iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tr=x=>x.split('-').reverse().join('.');
+const pts=()=>[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))];
+function plan(){const a=pts(),left=a.filter(x=>x===null).length,r=S.r,now=iso(new Date()),isDue=r.done&&r.due&&r.due<=now;
+ $('fin').hidden=r.done;$('fin').disabled=left>0;$('newr').hidden=!r.done;$('again').disabled=r.done||!a.some(x=>x!==null&&x<2);
+ $('plant').textContent=r.done?(isDue?'Bugün tekrar günü. Yeni tur başlat ve bölümü yeniden okumadan çöz.':`Tur kaydedildi. Sıradaki tekrar: ${tr(r.due)}. O gün bölümü yeniden okumadan önce soruları çöz; unuttuklarını böyle yakalarsın.`):left?`Turu kaydetmek için ${left} soru daha değerlendirilmeli. Kaydedince sana bir tekrar günü verilir.`:'Bütün soruları değerlendirdin. Turu kaydet, tekrar günün belli olsun.';
+ $('planh').textContent=r.hist.length?'Önceki turlar: '+r.hist.map(h=>`${tr(h.d)}: ${h.s}/${h.m}`).join(', '):'';
+ $('due').hidden=!isDue;$('due').innerHTML='Bugün bu bölümün tekrar günü. <a href="#sorular" style="color:inherit">Önce soruları çöz</a>, sonra eksik kalan yeri oku.'}
+/* alıştırma */
+let E;const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const dt=(y,m,d)=>new Date(Date.UTC(y,m,d)),am=(d,n)=>dt(d.getUTCFullYear(),d.getUTCMonth()+n,d.getUTCDate()),df=d=>`${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${d.getUTCFullYear()}`;
+function exNew(){const b=dt(rnd(2028,2031),rnd(0,11),rnd(1,28)),t=rnd(0,3),k=rnd(1,2),an=am(b,-12*k);let a,q,s,w=[];
+ if(t<2){a=am(an,t?-3:3);q=`${an.getUTCFullYear()} yıldönümünün yıllık sörveyi en ${t?'erken':'geç'} hangi gün yapılabilir?`;s=`Yıldönümü ${df(an)}. 3 ay ${t?'öncesi':'sonrası'} ${df(a)}.`;w=[[an,'Yıldönümünün kendisini yazdın; pencere onun 3 ay öncesinden 3 ay sonrasına uzanır. '],[am(an,t?3:-3),'Pencerenin öbür ucunu yazdın. '],[am(b,t?-3:3),'Yılı karıştırdın; sorulan yıldönümü bitiş yılı değil. ']]}
+ else{const late=t===2,c=am(b,late?-rnd(1,2):-rnd(4,6));a=am(late?b:c,60);q=`Yenileme sörveyi ${df(c)} günü tamamlandı. Yeni sertifika en geç hangi tarihe kadar geçerli olabilir?`;s=late?`Sörvey bitişten önceki son 3 ay içinde tamamlandı. 5 yıl eski bitişten sayılır: ${df(a)}.`:`Sörvey bitişten 3 aydan daha önce tamamlandı. 5 yıl sörveyin bittiği günden sayılır: ${df(a)}.`;w=[[am(late?c:b,60),late?'5 yılı sörvey gününden saydın; son 3 ay içindeysen eski bitişten sayılır. ':'5 yılı eski bitişten saydın; bu yalnızca son 3 ay içinde olur. ']]}
+ E={a,s,w};$('ex').textContent=`CoF 5 yıllık ve bitiş tarihi ${df(b)}. ${q}`;$('exa').value='';$('exr').textContent=''}
+function exCheck(){const v=$('exa').value.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/),R=$('exr');if(!v){R.textContent='Tarihi gün.ay.yıl olarak yaz, örneğin 10.08.2027.';return}
+ const g=df(dt(+v[3],+v[2]-1,+v[1])),x=E.w.find(q=>df(q[0])===g);R.textContent=(g===df(E.a)?'Doğru. ':x?x[1]:'Bu değil. ')+'Çözüm: '+E.s}
+function all(){$('note').value=S.note;cat();row();tl();open.clear();quiz();exNew();pumpDraw()}
+document.addEventListener('input',e=>{const t=e.target,i=t.id;
+ if(i==='dc'){cat();return}if(i==='rw'){row();return}if(i==='tm'||i==='ti'){tl();return}
+ if(i==='note')S.note=t.value;
+ else if(t.dataset.o){S.o[t.dataset.o]={...oq(t.dataset.o),t:t.value}}
+ else if(t.dataset.oc){const k=t.dataset.oc,o=oq(k);S.o[k]={...o,c:{...o.c,[t.dataset.k]:t.checked}};const p=$('oq'+k).querySelector('.pts');if(p)p.textContent=op(k)+'/2 puan';score()}
+ else return;save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+ else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
+ else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
+ else if(d.u)pick(+d.u);else if(b.id==='up')practice();
+ else if(b.id==='uf'){U=(U+1)%N;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
+ else if(b.id==='exc')exCheck();else if(b.id==='exn')exNew();
+ else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
+ else if(b.id==='newr'){S.q={};S.o={};S.r.done=false;open.clear();quiz();$('sorular').scrollIntoView()}
+ else if(b.id==='again'){open.clear();Q.forEach((_,i)=>{if(qp(i)!==null&&qp(i)<2)delete S.q[i]});O.forEach((_,i)=>{if(op(i)!==null&&op(i)<2)S.o[i]={t:oq(i).t}});quiz()}
+ else if(b.id==='mk'){$('json').value=JSON.stringify({app:KEY,v:1,data:S});const m=x=>$('bk').textContent=x;$('json').select();navigator.clipboard?.writeText($('json').value).then(()=>m('Yedek panoya kopyalandı.'),()=>m('Yedek kutuda hazır; seçip elle kopyala.'))??m('Yedek kutuda hazır; seçip elle kopyala.')}
+ else if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,data:S})],{type:'application/json'}));a.download='hafta5-bolum1-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+ else if(b.id==='ld'){let j;try{j=JSON.parse($('json').value)}catch{}if(j?.app!==KEY||!valid(j.data)){$('bk').textContent='Bu metin bu bölümün yedeği değil. Mevcut ilerlemen değişmedi.';return}S=merge(j.data);all();$('bk').textContent='Yedek yüklendi.'}
+ else return;save()});
+
+function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
+if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}</script></body></html>

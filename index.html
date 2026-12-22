@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
@@ -28,8 +28,19 @@ header{background:var(--band);color:#fff;color-scheme:dark}
 header p{color:#dcebed}
 .where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding-inline:max(5vw - 12px,4px)}
-nav a{flex:none;padding:10px 12px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
 svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
 .tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
 label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
@@ -70,6 +81,9 @@ a{color:var(--key)}
 #pump text{font-size:18px}#pump .w{font:600 32px BarlowC,"Arial Narrow",sans-serif}#pump .fl{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 15;stroke-linecap:round}#pump .rg{fill:none;stroke:var(--hi);stroke-width:5}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#pump .lq{transition:stroke-dashoffset 1.4s ease-in-out,transform 1.2s ease-in-out}#pump .fl{animation:fl .7s linear infinite}#pump .rg{animation:rg 1.2s ease-in-out infinite alternate}}
 @keyframes fl{to{stroke-dashoffset:-18}}@keyframes rg{to{stroke-width:2}}
+#gs text{font-size:22px}
+.leg{margin-top:12px;font-size:16px}.leg li{margin-bottom:4px}
+
 </style></head><body>
 
 <header>
@@ -86,12 +100,13 @@ a{color:var(--key)}
 </div></div>
 </header>
 
-<nav aria-label="Bölüm içi"><a href="#neden">Neden sınır var?</a><a href="#sinirlar">Ne kadar kalabilir?</a><a href="#test">Nereden biliyoruz?</a><a href="#kosullar">Hangi koşulda?</a><a href="#islem">Nasıl yapılır?</a><a href="#toplam">Sonuç uygun mu?</a><a href="#gemide">Gemide ne yaparım?</a><a href="#uygulama">Son saatte ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></nav>
+<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden sınır var?</a><a href="#sinirlar">Ne kadar kalabilir?</a><a href="#test">Nereden biliyoruz?</a><a href="#kosullar">Hangi koşulda?</a><a href="#islem">Nasıl yapılır?</a><a href="#toplam">Sonuç uygun mu?</a><a href="#gemide">Gemide ne yaparım?</a><a href="#uygulama">Son saatte ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
 
 <section id="neden">
 <h2>Tankı boşalttık, geriye kalan birkaç litre neden önemli?</h2>
-<p>Kimyasal tankerde tahliye bittiğinde tank gözle boş görünebilir, ama tamamen boş değildir. Dipte, pompada ve boru hattında bir miktar yük kalır. Annex II bu kalana <b>residue</b> (artık) der: elden çıkarılmak üzere kalan her türlü zararlı sıvı madde (Reg. 1.12).</p>
-<p>Bu artık kendi hâlinde durmaz. Tank yıkandığında suya karışır ve <b>residue/water mixture</b> (artık ve su karışımı, Reg. 1.13) olur. Bu karışımın gidebileceği yerlerden biri denizdir. Annex II, yani MARPOL'ün dökme taşınan zararlı sıvı maddelerle ilgili eki, tam bu yolu denetler.</p>
+<p>X, Y ve Z harflerinin ne demek olduğunu bilmiyorsan önce <a href="bolum1.html">Bölüm 1: Kategoriler ve kurallar</a>'a bak.</p>
+<p>Kimyasal tankerde tahliye bittiğinde tank gözle boş görünebilir, ama tamamen boş değildir. Dipte, pompada ve boru hattında bir miktar yük kalır. Annex II bu kalana <b>residue</b> (artık) der: elden çıkarılmak üzere kalan her türlü zararlı sıvı madde.</p>
+<p>Bu artık kendi hâlinde durmaz. Tank yıkandığında suya karışır ve <b>residue/water mixture</b> (artık ve su karışımı) olur. Bu karışımın gidebileceği yerlerden biri denizdir. Annex II, yani MARPOL'ün dökme taşınan zararlı sıvı maddelerle ilgili eki, tam bu yolu denetler.</p>
 <ol class="chain"><li><b>Yük tahliye edilir</b>Tankta ve hatta artık kalır</li><li><b>Tank yıkanır</b>Artık suya karışır</li><li><b>Karışım çıkarılır</b>Sahildeki alım tesisine veya şartları sağlanırsa denize verilir</li></ol>
 <p>Zincirin ilk halkasında ne kadar az artık kalırsa, sonraki halkalarda o kadar az zararlı madde taşınır. Bu yüzden Annex II işe yıkamadan değil, tahliyenin sonundan başlar. <b>Reg. 13.1.2</b> bunu açıkça ister: herhangi bir ön yıkama (prewash) veya denize boşaltma yapılmadan önce tank, geminin onaylı el kitabındaki (Manual) usule göre azami ölçüde boşaltılmalıdır. Tahliyenin sonunda, dipte ve hatta kalan son sıvıyı toplayıp basma işine <b>stripping</b> (süzdürme) denir.</p>
 <details><summary>Önce sen düşün: Bütün maddeler aynı derecede mi tehlikelidir?</summary><p>Hayır. Reg. 6.1 zararlı sıvı maddeleri (Noxious Liquid Substances, NLS), tank yıkama veya balast boşaltmayla denize verildiklerinde doğuracakları tehlikeye göre ayırır. <b>Category X</b> büyük tehlike (major hazard) sayılır ve denize verilmesi yasaklanır. <b>Category Y</b> tehlike (hazard) sayılır; verilecek miktar ve nitelik sınırlanır. <b>Category Z</b> küçük tehlike (minor hazard) sayılır ve sınırlamaları daha hafiftir.</p></details>
@@ -102,7 +117,7 @@ a{color:var(--key)}
 <h2>Tankta en fazla ne kadar artık kalabilir?</h2>
 <div class="two"><div>
 <p>Cevap <b>Reg. 12.3</b>'tedir: X, Y veya Z taşımaya sertifikalı her tankta, tankın içinde ve ona bağlı hatta en fazla <b>75 litre</b>. Kural bunu mürettebatın becerisine bırakmaz. Geminin bu sonucu sağlayacak bir pompa ve boru düzeniyle donatılmasını ister.</p>
-<p>Kural yenilenmiş Annex II ile geldi. IMO metni 15 Ekim 2004'te kabul etti (adopted), metin 1 Ocak 2007'de yürürlüğe girdi (entered into force). 75 litre, bu tarihte veya sonrasında inşa edilen gemilere uygulanır. İnşa tarihi teslim tarihi değildir; omurganın kızağa konduğu veya inşanın benzer aşamada olduğu tarihtir (Reg. 1.14.1).</p>
+<p>Kural yenilenmiş Annex II ile geldi. IMO metni 15 Ekim 2004'te kabul etti (adopted), metin 1 Ocak 2007'de yürürlüğe girdi (entered into force). 75 litre, bu tarihte veya sonrasında inşa edilen gemilere uygulanır. İnşa tarihi teslim tarihi değildir; omurganın kızağa konduğu veya inşanın benzer aşamada olduğu tarihtir.</p>
 </div><div class="tool">
 <div class="num">75 L</div>
 <p>X, Y ve Z için, tank ve bağlı hat toplamı</p>
@@ -110,29 +125,31 @@ a{color:var(--key)}
 </div></div>
 <details><summary>Önce sen düşün: 75 litre geminin tamamı için mi, tek bir tank için mi?</summary><p>Tek bir tank için. Metin "each tank", yani "her bir tank" der. On tanklı bir gemide on tankın her biri ayrı ayrı 75 litreyi aşmamalıdır.</p></details>
 <h3>Neden yalnızca tank dibine bakılmıyor?</h3>
-<p>Çünkü yük yalnızca tankın dibinde kalmaz. Reg. 12.3 bu yüzden "tank ve <b>associated piping</b>" der. Associated piping (tanka bağlı boru hattı), tanktaki emme noktasından (suction point) sahil bağlantısına kadar uzanan hattır; tahliye hattıyla açık bağlantıda olan boruları, <b>pompaları ve filtreleri</b> kapsar (Reg. 1.2). Yani kuralda "pompa" ayrıca yazmasa da pompada kalan yük hesaba girer. Yukarıdaki tank çiziminde dört noktayı birlikte toplamanın nedeni budur.</p>
-<p class="src">Daha önce inşa edilmiş gemilerin sınırı farklıdır. Öyle bir gemiye katılırsan geminin P&amp;A Manual'ına bak. Kaynak: MEPC.118(52), karar metni par. 3; Annex II Reg. 12.3, 1.2, 1.14.1.</p>
+<p>Çünkü yük yalnızca tankın dibinde kalmaz. Reg. 12.3 bu yüzden "tank ve <b>associated piping</b>" der. Associated piping (tanka bağlı boru hattı), tanktaki emme noktasından (suction point) sahil bağlantısına kadar uzanan hattır; tahliye hattıyla açık bağlantıda olan boruları, <b>pompaları ve filtreleri</b> kapsar. Yani kuralda "pompa" ayrıca yazmasa da pompada kalan yük hesaba girer. Yukarıdaki tank çiziminde dört noktayı birlikte toplamanın nedeni budur.</p>
+<p class="src">Daha önce inşa edilmiş gemilerin sınırı farklıdır. Öyle bir gemiye katılırsan geminin P&amp;A Manual'ına bak.</p>
 <p class="next">Elimizde bir sınır var: 75 litre. Ama kapalı bir tankta ve boruların içinde kalanı güverteden göremezsin. <a href="#test">Öyleyse geminin bu sınırı tuttuğunu nereden biliyoruz?</a></p>
 </section>
 
 <section id="test">
 <h2>75 litrenin aşılmadığını nereden biliyoruz?</h2>
-<p>Tahmin ederek değil, ölçerek. Reg. 12.3 bu yüzden sınırı yazdıktan hemen sonra bir <b>performance test</b> (performans testi) ister. Testin nasıl yapılacağını Annex II'nin <b>Appendix 5</b>'i anlatır. Amacı, kargo pompa sisteminin verimini sınamaktır (par. 1.1.1). Kısaca şunu sorar: bu geminin pompası ve boruları, tankı gerçekten yeterince boşaltabiliyor mu?</p>
-<p>Fikir basittir. Tanka su konur, normal tahliyenin sonundaki gibi basılır ve süzdürülür, sonra geride kalan su toplanıp ölçülür. Ölçülen bu miktara <b>stripping quantity</b> denir (par. 1.2.1). Adı yanıltabilir: basılan suyu değil, <b>geride kalan</b> suyu anlatır.</p>
+<p>Tahmin ederek değil, ölçerek. Reg. 12.3 bu yüzden sınırı yazdıktan hemen sonra bir <b>performance test</b> (performans testi) ister. Testin nasıl yapılacağını Annex II'nin <b>Appendix 5</b>'i anlatır. Amacı, kargo pompa sisteminin verimini sınamaktır. Kısaca şunu sorar: bu geminin pompası ve boruları, tankı gerçekten yeterince boşaltabiliyor mu?</p>
+<p>Fikir basittir. Tanka su konur, normal tahliyenin sonundaki gibi basılır ve süzdürülür, sonra geride kalan su toplanıp ölçülür. Ölçülen bu miktara <b>stripping quantity</b> denir. Adı yanıltabilir: basılan suyu değil, <b>geride kalan</b> suyu anlatır.</p>
 <h3>Neden yükle değil de suyla?</h3>
 <p>Reg. 12.5 test ortamının su olmasını şart koşar.</p>
 <p class="logic"><b>Mantığı (yorumdur, kural metni değil):</b> Birazdan göreceğin gibi, kalan sıvı tankın içinden de toplanır. Bu iş suyla yapılınca kimse kimyasal yükle karşı karşıya kalmaz. Ayrıca her gemi aynı sıvıyla sınandığı için sonuçlar karşılaştırılabilir.</p>
 <h3>Sonuca kim güvenir?</h3>
-<p>Testi <b>Administration</b> (İdare), yani geminin bayrak devletinin yetkili makamı onaylar (Reg. 12.5). Her tankın tek tek test edilmesi de her zaman gerekmez. İdare, bir tankta bulunan değeri <b>benzer</b> bir tank için kullanabilir; ama o tanktaki pompa sisteminin benzer olduğuna ve düzgün çalıştığına ikna olmalıdır (par. 1.2.2).</p>
+<p>Testi <b>Administration</b> (İdare), yani geminin bayrak devletinin yetkili makamı onaylar. Her tankın tek tek test edilmesi de her zaman gerekmez. İdare, bir tankta bulunan değeri <b>benzer</b> bir tank için kullanabilir; ama o tanktaki pompa sisteminin benzer olduğuna ve düzgün çalıştığına ikna olmalıdır.</p>
 <p class="next">Test sistemin gücünü ölçecekse, koşulları da adil olmalıdır. Gemiyi aşırı kıça yatırırsan su kolayca akar ve zayıf bir sistem bile iyi görünür. <a href="#kosullar">Bu yüzden sıradaki soru: test hangi koşullarda yapılmalı?</a></p>
 </section>
 
 <section id="kosullar">
 <h2>Test hangi koşullarda yapılmalı, neden?</h2>
-<p>Appendix 5 üç şeyi denetler: trim, list ve karşı basınç. Önce şemayla oyna. Trim'i başa al ve suyun nereye gittiğine bak; sonra 3 dereceyi geçir.</p>
+<p>Appendix 5 üç şeyi denetler: trim, list ve karşı basınç. Bardağın dibindeki son yudumu düşün: pipetin durduğu yana eğersen gelir, öbür yana eğersen gelmez. Şimdi şemayla oyna. Trim'i başa al ve suyun nereye gittiğine bak; sonra 3 dereceyi geçir.</p>
 <div class="two"><div class="tool">
-<svg id="trimsvg" viewBox="0 0 440 210" role="img" aria-label="Boyuna kesitte trim ve kalan su"></svg>
-<svg id="listsvg" viewBox="0 0 440 190" role="img" aria-label="Enine kesitte list ve kalan su"></svg>
+<p class="src">Üstte gemiye sancaktan (yandan) bakıyorsun.</p><svg id="trimsvg" viewBox="0 -36 440 286" role="img" aria-label="Boyuna kesitte trim ve kalan su"></svg>
+<p class="src">Burada aynı gemiye kıçtan bakıyorsun.</p><svg id="listsvg" viewBox="0 -8 440 218" role="img" aria-label="Enine kesitte list ve kalan su"></svg>
+<ol class="leg"><li><b>Emme borusu:</b> suyu yukarı çeker. Alt ucu emme noktasıdır; buraya gelmeyen su alınamaz.</li><li><b>Kalan su:</b> tankın dibinde, hep alçak tarafa akar.</li><li><b>Tank tabanı:</b> gemi eğildikçe o da eğilir.</li><li><b>Kargo tankı.</b></li></ol>
+<div class="btns"><button id="tgo">Uygun örnek</button><button id="tgx">Uygun olmayan örnek</button></div>
 <label for="tr" class="r">Trim <output id="tro"></output></label><input type="range" id="tr" min="-2" max="5" step="0.1">
 <label for="li" class="r">List <output id="lio"></output></label><input type="range" id="li" min="-2" max="2" step="0.1">
 <p class="src">Şema temsilîdir; eğimler görünsün diye 4 kat büyütülmüştür. Emme noktası kıçta ve iskelede varsayılmıştır, gerçek yeri gemiden gemiye değişir.</p>
@@ -146,19 +163,20 @@ a{color:var(--key)}
 </div></div>
 <h3>Neden manifoldda karşı basınç?</h3>
 <div class="two"><div class="tool"><svg id="bp" viewBox="0 0 440 250" role="img" aria-label="Şekil 5-1: manifold ve dik test hortumu"></svg>
+<p class="src">Güverteye yandan bakıyorsun.</p><ol class="leg"><li><b>Geminin kargo hattı:</b> pompadan gelen boru.</li><li><b>Manifold valfi:</b> hattın gemideki son valfi. Test sırasında açıktır.</li><li><b>Manifold flanşı:</b> hortumun cıvatayla bağlandığı ağız.</li><li><b>Test hortumu veya borusu:</b> manifolddan en az 10 m yukarı çıkar.</li><li><b>Su sütunu:</b> ağırlığıyla geriye basınç yapar. Turuncu çizgi 10 m'yi gösterir.</li></ol>
 <label for="kp" class="r">Manifolddaki karşı basınç <output id="kpo"></output></label><input type="range" id="kp" min="0" max="160" step="5"></div>
 <div><p><b>Manifold</b>, güvertede gemi borularının sahil hortumuna veya koluna bağlandığı yerdir. <b>Back-pressure</b> (karşı basınç), pompanın bastığı suyun orada karşılaştığı dirençtir. Par. 3.1.3 bu direncin en az <b>100 kPa</b> olmasını ister; kPa (kilopascal) basınç birimidir.</p>
 <p class="logic"><b>Mantığı:</b> Gerçek tahliyede pompa, yükü sahil hattının direncine karşı basar. Su serbestçe aksaydı test, limandaki işten daha kolay olurdu.</p>
-<p>Bu basınç iki yolla sağlanabilir. <b>Şekil 5-1</b>'de manifolda bağlanan hortum veya boru en az 10 m yukarı uzatılır; basıncı içindeki su sütunu oluşturur. <b>Şekil 5-2</b>'de 100 kPa'ya ayarlı sabit basınç vanası (constant pressure valve) ve bir manometre (pressure gauge) kullanılır.</p></div></div>
-<details><summary>Önce sen düşün: Testte kullanılan trim ve list neden kaydedilir?</summary><p>Test bu değerlerle başarılı olduğu için. Par. 3.1.2, testte kullanılan <b>en küçük elverişli</b> (minimum favourable) trim ve list'in kaydedilmesini ister. Manual'daki stripping usulü de list ve trim gereklerini içerir; yani bu değerler tahliyede sana yol gösterir. Her tankın test süresi de yazılır ve sonraki testlere göre değiştirilebilir (par. 3.1.4).</p></details>
-<p class="src">Kaynak: MEPC.118(52), Appendix 5 par. 3.1.1–3.1.4, şekil 5-1 ve 5-2; Appendix 4 section 3.3.</p>
+<p>Bu basınç iki yolla sağlanabilir. <b>Şekil 5-1</b>'de manifolda bağlanan hortum veya boru en az 10 m yukarı uzatılır; basıncı içindeki su sütunu oluşturur. <b>Şekil 5-2</b>'de 100 kPa'ya ayarlı sabit basınç valfi (constant pressure valve) ve bir manometre (pressure gauge) kullanılır.</p></div></div>
+<details><summary>Önce sen düşün: Testte kullanılan trim ve list neden kaydedilir?</summary><p>Test bu değerlerle başarılı olduğu için. Par. 3.1.2, testte kullanılan <b>en küçük elverişli</b> (minimum favourable) trim ve list'in kaydedilmesini ister. Manual'daki stripping usulü de list ve trim gereklerini içerir; yani bu değerler tahliyede sana yol gösterir. Her tankın test süresi de yazılır ve sonraki testlere göre değiştirilebilir.</p></details>
 <p class="next">Gemi doğru duruşta, manifoldda da yeterli direnç var. <a href="#islem">Artık teste başlayabiliriz: hangi adımla başlarız?</a></p>
 </section>
 
 <section id="islem">
 <h2>Test nasıl yapılır, her adım neden gerekli?</h2>
 <p>Adımları sırayla ilerlet. Her adımda önce ne yapıldığını, sonra o adım atlanırsa neyin bozulacağını oku.</p>
-<div class="two"><div><svg id="proc" viewBox="0 0 440 300" role="img" aria-label="Su testinin adımları"></svg></div>
+<div class="two"><div><svg id="proc" viewBox="0 0 440 300" role="img" aria-label="Su testinin adımları"></svg>
+<p class="src">Tanka yandan bakıyorsun; mavi su, turuncu ise geride kalan sudur. Numaralar 4. adımda çıkar:</p><ol class="leg"><li>Emme noktası ve çevresi</li><li>Dipte sıvının hapsolduğu yerler</li><li>Pompanın alt dreni</li><li>Hattın alt drenleri</li></ol></div>
 <div aria-live="polite"><h3 id="pt" style="margin-top:0"></h3><p id="pd"></p><p class="logic" id="pw"></p>
 <div class="btns"><button id="pp">Geri</button><button id="pn" class="main">Sonraki adım</button></div><p class="src" id="pc"></p></div></div>
 <p class="next">Kapta artık ölçülebilir bir miktar su var. <a href="#toplam">Bu miktar sınırın içinde mi?</a></p>
@@ -167,8 +185,8 @@ a{color:var(--key)}
 <section id="toplam">
 <h2>Sonuç uygun mu, nasıl karar veririz?</h2>
 <div class="two"><div>
-<p>Başta 75 litrenin tank, pompa ve hattın toplamı olduğunu gördük. Şimdi aynı fikir ölçüme dönüşüyor. Par. 3.2.4 suyu dört yerden toplatır: emme noktası ve çevresi, tank dibinde sıvının hapsolduğu yerler, kargo pompasının en alt dreni (low point drain) ve manifold vanasına kadar hattın bütün alt drenleri. Bu liste "inter alia", yani "bunlarla sınırlı olmamak üzere" verilir; başka bir yerde su kaldıysa o da sayılır.</p>
-<p>Hepsinin toplamı o tankın stripping quantity değeridir (par. 3.2.5). Bu değer 75 litreyi geçmiyorsa tank Reg. 12.3'ü karşılar.</p>
+<p>Başta 75 litrenin tank, pompa ve hattın toplamı olduğunu gördük. Şimdi aynı fikir ölçüme dönüşüyor. Par. 3.2.4 suyu dört yerden toplatır: emme noktası ve çevresi, tank dibinde sıvının hapsolduğu yerler, kargo pompasının en alt dreni (low point drain) ve manifold valfine kadar hattın bütün alt drenleri. Bu liste "inter alia", yani "bunlarla sınırlı olmamak üzere" verilir; başka bir yerde su kaldıysa o da sayılır.</p>
+<p>Hepsinin toplamı o tankın stripping quantity değeridir. Bu değer 75 litreyi geçmiyorsa tank Reg. 12.3'ü karşılar.</p>
 <details><summary>Önce sen düşün: Ölçüm 76 litre çıkarsa ne olur?</summary><p>Sınır aşılmıştır. Appendix 5, 75 litrelik sınır için tolerans vermez.</p></details>
 <h3>Hat birkaç tankın ortağıysa, sudan hangi tank sorumlu?</h3>
 <p>Ortak pompa veya hatta kalan suyu tek bir tanka yazmak o tankı olduğundan kötü gösterir. Bu yüzden par. 3.2.6 bu suyun, sistemi paylaşan tanklara <b>eşit</b> bölünmesine izin verir.</p>
@@ -209,65 +227,98 @@ a{color:var(--key)}
 </div></div>
 <h3>Peki sınırın içinde kalan artığa ne olur?</h3>
 <p>75 litre, "bu kadarı önemsiz" demek değildir. Reg. 13.1.1, kalan artığın veya yıkama suyunun denize verilmesini Annex II'nin şartlarına tam uyulmadıkça yasaklar. Zincirin kalan halkaları sonraki bölümlerin konusudur:</p>
-<ul><li><b><a href="bolum3.html">Bölüm 3, prewash</a>:</b> Bazı durumlarda tank limandan ayrılmadan prewash'tan (zorunlu ön yıkama) geçer. Burada bir bağlantı da var: gereken en az prewash suyu, bu testte bulunan artık miktarı kullanılarak hesaplanır; formül bu değer için alt sınırlar da koyar (Appendix 6 par. 20). Yani iyi süzdürülmüş tank, daha az prewash suyu gerektirebilir.</li>
-<li><b>Bölüm 4, deniz deşarjı:</b> Denize verilmesine izin verilen karışım, su altı deşarj çıkışından (underwater discharge outlet) verilir. X, Y veya Z taşımaya sertifikalı gemide bulunması gereken bu çıkışı Reg. 12.6–12.10 düzenler.</li>
-<li><b>Yıkama suyu nerede toplanır?</b> Slop tank, yıkama suyu ve artığın toplandığı tanktır. Annex II ayrı bir slop tank zorunlu tutmaz; bazı yıkama usullerinde gerekebilir ve kargo tankları bu amaçla kullanılabilir (Reg. 12.11).</li></ul>
+<ul><li><b><a href="bolum3.html">Bölüm 3, prewash</a>:</b> Bazı durumlarda tank limandan ayrılmadan prewash'tan (zorunlu ön yıkama) geçer. Burada bir bağlantı da var: gereken en az prewash suyu, bu testte bulunan artık miktarı kullanılarak hesaplanır; formül bu değer için alt sınırlar da koyar. Yani iyi süzdürülmüş tank, daha az prewash suyu gerektirebilir.</li>
+<li><b><a href="bolum4.html">Bölüm 4, deniz deşarjı</a>:</b> Denize verilmesine izin verilen karışım, su altı deşarj çıkışından (underwater discharge outlet) verilir. X, Y veya Z taşımaya sertifikalı gemide bulunması gereken bu çıkışı Reg. 12.6–12.10 düzenler.</li>
+<li><b>Yıkama suyu nerede toplanır?</b> Slop tank, yıkama suyu ve artığın toplandığı tanktır. Annex II ayrı bir slop tank zorunlu tutmaz; bazı yıkama usullerinde gerekebilir ve kargo tankları bu amaçla kullanılabilir.</li></ul>
 <p class="next">Kâğıtta ne yazdığını biliyoruz. <a href="#uygulama">Peki pompa emişi kaybetmeye başladığında güvertede ne yaparım?</a></p>
 </section>
 
 <section id="uygulama">
 <h2>Tahliyenin son saatinde ne yaparım?</h2>
-<p>Buradan sonrası uygulamadır. Kural olan yerlerde Reg. numarasını yazdık; numara yoksa bilgi pompa üreticisinden, kulüp (P&amp;I) yayınından veya kaza raporundan gelir. Kendi geminde son söz her zaman P&amp;A Manual ile pompanın kendi kılavuzundadır.</p>
+<p>Buradan sonrası uygulamadır. Bilgiler emniyet kılavuzlarından, pompa üreticisinden, kulüp (P&amp;I) yayınından ve kaza raporlarından gelir. Hangisinin kural olduğu sondaki Kaynaklar listesinde yazar. İki kılavuz kullanıyoruz: petrol tankerleri için yazılan <b>ISGOTT</b> ve kimyasal tankerler için yazılan <b>TSG(C)</b>, yani Tanker Safety Guide (Chemicals). Annex II yüklerinde TSG(C)'yi esas alıyoruz; çünkü tank temizliği bölümü bu yükler için yazılmıştır ve Annex I yükleri için ISGOTT'a gönderir. Kendi geminde son söz her zaman P&amp;A Manual ile pompanın kendi kılavuzundadır.</p>
 <h3>Neden son saat ayrı bir iştir?</h3>
 <p>Tank doluyken pompa sıvıya gömülüdür ve emiş sorunu yaşamaz. Seviye düşünce emme noktasında <b>vortex</b> (girdap) oluşur ve pompa sıvıyla birlikte hava çeker. Buna emişi kaybetmek (losing suction) denir. Hidrolik pompada iki belirtisi vardır: titreşim ve hidrolik basıncın bir yükselip bir düşmesi (hunting).</p>
 <h3>Başlamadan önce neyi netleştiririm?</h3>
 <ul><li><b>Manual, Section 3.3:</b> bu tankın list ve trim gereği, valf sırası ve su testindeki stripping süresi.</li>
 <li><b>Yük:</b> tahliye sıcaklığı, viskozite ve erime noktası. Nedenini birazdan göreceğiz.</li>
-<li><b>Terminal:</b> hattı kim, hangi gazla, hangi basınçla üfleyecek; işi durdurma işareti ne; telsiz çalışıyor mu? Reg. 18.4, terminalin süzdürmeyi kolaylaştıracak düzeni sağlamasını ister ve terminal hortumunda veya hattında kalan yükün gemiye geri akıtılmasını yasaklar.</li></ul>
+<li><b>Terminal:</b> hattı kim, hangi gazla, hangi basınçla üfleyecek; işi durdurma işareti ne; telsiz çalışıyor mu? Reg. 18.4, terminalin süzdürmeyi kolaylaştıracak düzeni sağlamasını ister ve terminal hortumunda veya hattında kalan yükün gemiye geri akıtılmasını yasaklar.</li>
+<li><b>Alıcı tank:</b> süzdürdüğün yük gemideki başka bir tankta toplanıyorsa o tankın üstündeki boşluk (ullage) sürekli azalır. Dikkatin boşalan tanktayken dolan tank taşabilir; onu da izle.</li></ul>
 
 <p>Hazırlık tamam. Şimdi asıl soruya gelelim: tank boş görünürken pompada ve boruda kalanı nasıl alacağız?</p>
 <h3 id="adim">Son litreler pompadan nasıl çıkar?</h3>
 <p>Örnek olarak <b>submerged pump</b>'ı (tankın dibinde duran dalgıç pompa) alalım. Tank boşaldığında pompadan güverteye çıkan dikey boru, yani <b>pipe stack</b>, hâlâ yük doludur. Pompayı öylece durdurup bırakırsan bu yük gemide kalır. Aşağıdaki altı adım o boruyu da boşaltır.</p>
 <p><b>Aklında pipet gibi kalsın:</b> Dolu bir pipetin üstünü parmağınla kapatırsan içindeki sıvı dökülmez. Kapalı kargo valfi o parmaktır, pipe stack da pipet. Pipeti boşaltmak için üstünden üflersin; burada üfleyen gazdır. Yalnız sıvı tanka değil, ince stripping hattından güverteye gider.</p>
 <p><b>Altı kelime:</b> yavaşlat, kapat, hattı boşalt, gazı bağla, üfle, süpür.</p>
-<div class="two"><div><svg id="pump" viewBox="0 0 480 400" role="img" aria-label="Dalgıç pompa ve valflerin bu adımdaki durumu"></svg></div>
+<div class="two"><div><svg id="pump" viewBox="0 0 480 540" role="img" aria-label="Dalgıç pompa ve valflerin bu adımdaki durumu"></svg></div>
 <div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<h3 id="pompa-parca">Çizimdeki numaralar ne?</h3>
+<dl><dt>1. Pompa<span>Submerged cargo pump</span></dt><dd>Tankın dibinde, kuyunun (pump well) içinde durur ve yükü yukarı basar.</dd>
+<dt>2. Pipe stack<span>Boru kolonu</span></dt><dd>Pompadan güverteye çıkan dikey boru. Örnekteki pipet budur.</dd>
+<dt>3. Kargo valfi<span>Cargo valve</span></dt><dd>Pipe stack'in üstünde durur, onu güverte hattından ayırır. Pipetin üstündeki parmaktır.</dd>
+<dt>4. Stripping hattı<span>Stripping line</span></dt><dd>İnce borudur. Pipe stack'te kalan son yükü güverte hattına çıkarır.</dd>
+<dt>5. Stripping valfi<span>Stripping valve</span></dt><dd>İnce hattı açıp kapatır. Yalnızca üfleme sırasında açılır.</dd>
+<dt>6. Manifold valfi<span>Manifold valve</span></dt><dd>Gemi hattını sahil hortumundan ayıran valf.</dd>
+<dt>7. Üfleme gazı bağlantısı<span>Purge gas connection</span></dt><dd>Gaz hortumunun pipe stack'e bağlandığı yer.</dd>
+<dt>8. Sahil tankı<span>Shore tank</span></dt><dd>Yükün gittiği yer.</dd></dl>
+<p>Kelebek biçimli işaret valftir: <b>içi dolu</b> olan açık, <b>içi boş</b> olan kapalıdır. Turuncu yüktür. Valf adları markaya göre değişebilir; geminin hat planına bak.</p>
 <p class="src">Adımlar Framo'nun "Operation of Framo Cargo Pumps" bülteninden (bölüm 5) ve stripping sayfasından özetlendi. Başka marka ve tipte valf düzeni farklıdır. Çizim temsilîdir.</p>
 <details><summary>Önce sen düşün: Üfleme gazının basıncı neden "1 bar + statik yükseklik"?</summary>
 <p>Gaz, borudaki yükü dibe itip ince stripping borusundan güverteye kadar kaldırmak zorundadır. Kaldıracağı sıvı sütununun basıncını yenmeli, üstüne biraz da pay bırakmalıdır. Bülten bunun genelde 2–4 bar tuttuğunu yazar.</p>
 <p><b>Örnek:</b> yükseklik h = 12 m, yük yoğunluğu ρ = 900 kg/m³, yerçekimi ivmesi g = 9,81 m/s². Sütun basıncı ρ × g × h = 900 × 9,81 × 12 ≈ 105 900 Pa ≈ 1,06 bar. Gereken basınç 1 + 1,06 ≈ 2,1 bar. (1 bar = 100 000 Pa.) Örnek sayılar bizimdir; geminin izin verilen basıncını aşma.</p></details>
 
+<p>Dördüncü adımda "gazı bağla" dedik. Yanlış gazı bağlarsan aynı adım yangın çıkarabilir.</p>
+<h3 id="gaz">Hangi gazla üflerim: hava mı, azot mu?</h3>
+<p>Karar iki soruya bağlıdır. <b>Yük yanıcı mı?</b> <b>Yük static accumulator mı?</b> Birine bile "evet" dersen basınçlı hava kullanılmaz, inert gaz kullanılır. Kimyasal tankerde tercih edilen inert gaz azottur (nitrogen). Bu yüklerde hattı havayla üflemeyi TSG(C) 6.7.16 istisnasız yasaklar.</p>
+<p><b>Static accumulator</b>, elektriği kötü ileten sıvıdır. Akarken veya içinden kabarcık geçerken elektrik yükü üretir ve bu yükü gövdeye hızla veremez. Ölçüsü iletkenliktir (conductivity); birimi pS/m, yani metre başına pikosiemenstir. Sınır <b>50 pS/m</b>'dir: altı static accumulator sayılır.</p>
+<div class="two"><div class="tool"><label for="gy">Yükü seç</label><select id="gy"></select>
+<svg id="gs" viewBox="0 0 440 122" role="img" aria-label="Seçilen yükün iletkenliği, 50 pS/m sınırına göre"></svg>
+<p class="verdict" id="gv" aria-live="polite"></p><p id="gw"></p><p class="src">Değerler TSG(C) Table 1.1'deki tipik iletkenliklerdir. Çizgide her bölme bir öncekinin 100 katıdır. Katkı maddesi değeri değiştirebilir; yükünün SDS'ine bak.</p></div>
+<div><p class="logic"><b>Mantığı:</b> Yangın için yanıcı buhar, oksijen ve kıvılcım gerekir. Basınçlı hava bunlardan ikisini birden getirir: oksijeni taşır, kabarcıklarıyla da elektrik yükü üretir. Azot da kabarcık yapar, ama oksijen getirmez.</p>
+<p><b>Metanol neden iyi bir tuzaktır?</b> İletkenliği çok yüksektir, yani static accumulator değildir. Yine de havayla üflenmez, çünkü yanıcıdır. İki sorudan yalnız birini sorarsan burada yanılırsın.</p>
+<p><b>Gaz sıvının içinden tanka geçtiyse bekle.</b> Kabarcıklar yükseldikçe ve su damlaları çöktükçe elektrik yükü oluşmaya devam eder. Tank inert değilse, üflemeden sonra en az <b>30 dakika</b> dinlenme süresi bırak. Bu süre dolmadan tanka metal ölçüm veya numune aleti sokma. Tanka giren gazı da en azda tut.</p></div></div>
+<details><summary>Önce sen düşün: ISGOTT, hortumu sahile doğru boşaltırken basınçlı havaya da yer veriyor. Kimyasal tankerde hangisine uyarsın?</summary><p>TSG(C)'ye. ISGOTT 12.1.14.4 petrol yükleri için yazılmıştır ve havayı sıkı önlemlerle kabul eder. TSG(C) kimyasal yükler içindir ve yanıcı ya da static accumulator yükte havayı kabul etmez. ISGOTT da hortumu <b>gemiye doğru</b> havayla boşaltmayı istemez.</p></details>
+
 <p>Bu sıra dalgıç pompa içindi. Her gemide aynı pompa yoktur.</p>
 <h3>Pompa başka tipse ne değişir?</h3>
-<dl><dt>Submerged pump<span>Motoru da tankın dibinde</span></dt><dd>Yukarıdaki sıra geçerlidir. Bazılarında isteğe bağlı vacuum drain hattı vardır; emme kuyusunda (suction well) kalanı da çeker.</dd>
-<dt>Deepwell pump<span>Motoru güvertede, uzun şaftla döner</span></dt><dd>Fikir aynıdır: tank boşalınca ana valf kapanır, stripping valfi açılır, boru gazla boşaltılır. Valf sırası ve hız ayarı üreticiye göre değişir.</dd>
-<dt>Pump-room pump<span>Pompa dairesinde</span></dt><dd>Genel bilgi: yük pompaya uzun bir emiş hattından gelir. Bu yüzden emiş hattı, filtre ve pompa gövdesi de boşaltılmalıdır; çoğu zaman ayrı bir stripping pompası veya eductor (akışkanla emiş yapan parça) kullanılır.</dd></dl>
+<dl><dt>Submerged pump<span>Motoru tankın dibinde, hidrolik</span></dt><dd>Yukarıdaki sıra geçerlidir. Bazılarında isteğe bağlı vacuum drain hattı vardır; emme kuyusunda (suction well) kalanı da çeker.</dd>
+<dt>Motoru güvertede olan pompa<span>Electric deepwell pump</span></dt><dd>Motor güvertededir, pompaya şaftla bağlanır. Valf sırası ve hız ayarı için pompanın kendi kılavuzuna ve Manual'ın Section 3.3'üne bak; yukarıdaki sırayı bu pompada kullanma. Ad karışabilir: TSG(C) tank içindeki hidrolik pompaya da "deepwell" der.</dd>
+<dt>Pump-room pump<span>Pompa dairesinde</span></dt><dd>Yük pompaya emiş hattından gelir. Kural emiş noktasından sahil bağlantısına kadar bütün boruyu, pompayı ve filtreyi "bağlı boru" sayar. Yani 75 litrelik sınır bunların içinde kalanı da kapsar. Boşaltma sırası Manual'ın Section 3.3'ündedir.</dd></dl>
 
 <p>Pompayı tanıdık. Ama sonucu yalnızca pompa belirlemez; bastığın sıvı da belirler.</p>
 <h3 id="yuk">Yük suya benzemiyorsa ne olur?</h3>
 <p>75 litre testi suyla yapıldı. Koyu veya donmaya yakın yük, su gibi emme noktasına akmaz ve tankta daha çok kalabilir. Annex II bu yükleri iki tanımla ayırır:</p>
-<ul><li><b>High-Viscosity Substance</b> (Reg. 1.17.1): tahliye sıcaklığında viskozitesi 50 mPa·s veya üstü olan X ya da Y maddesi. Viskozite akmaya karşı dirençtir; mPa·s (milipaskal saniye) birimidir.</li>
-<li><b>Solidifying Substance</b> (Reg. 1.15.1): erime noktasına fazla yakın sıcaklıkta tahliye edilen madde. Erime noktası 15 °C'nin altındaysa aradaki fark 5 °C'den az, 15 °C veya üstündeyse 10 °C'den az olduğunda bu sınıfa girer.</li></ul>
+<ul><li><b>High-Viscosity Substance</b>: tahliye sıcaklığında viskozitesi 50 mPa·s veya üstü olan X ya da Y maddesi. Viskozite akmaya karşı dirençtir; mPa·s (milipaskal saniye) birimidir.</li>
+<li><b>Solidifying Substance</b>: erime noktasına fazla yakın sıcaklıkta tahliye edilen madde. Erime noktası 15 °C'nin altındaysa aradaki fark 5 °C'den az, 15 °C veya üstündeyse 10 °C'den az olduğunda bu sınıfa girer.</li></ul>
 <div class="tool"><h3 style="margin-top:0">Yükünü kontrol et</h3>
 <div class="two"><div><label for="yc">Kategori</label><select id="yc"><option>X</option><option selected>Y</option><option>Z</option></select>
 <label class="r" for="ym"><span>Erime noktası</span><output id="ymo"></output></label><input id="ym" type="range" min="-20" max="60" value="20"></div>
 <div><label class="r" for="yt"><span>Tahliye sıcaklığı</span><output id="yto"></output></label><input id="yt" type="range" min="0" max="80" value="28">
 <label class="r" for="yv"><span>O sıcaklıkta viskozite</span><output id="yvo"></output></label><input id="yv" type="range" min="1" max="150" value="30"></div></div>
 <p class="verdict" id="yr" aria-live="polite"></p><p id="ys"></p></div>
-<p style="margin-top:18px"><b>Isıtılan yükte acele neden önemli?</b> Seviye ısıtma serpantinlerinin (heating coils) altına inince yük hızla ısı kaybeder ve süzdürmek zorlaşır (UK P&amp;I Club). Bu yüzden son aşamada ara vermemek gerekir. Isıtma gereği Manual'ın Section 3.4'ündedir; ısıtma arızası da Section 3.5'e girer.</p>
+<p style="margin-top:18px"><b>Isıtılan yükte acele neden önemli?</b> Seviye ısıtma serpantinlerinin (heating coils) altına inince yük hızla ısı kaybeder ve süzdürmek zorlaşır. Bu yüzden son aşamada ara vermemek gerekir. Isıtma gereği Manual'ın Section 3.4'ündedir; ısıtma arızası da Section 3.5'e girer.</p>
+
+<p>Her şeyi doğru yaptın, ama koyu yağ yine de pompanın çevresine yayıldı ve akmıyor. O zaman akla tanka girmek gelir.</p>
+<h3 id="sweeping">Dipte kalan yağı elle pompaya itebilir miyim?</h3>
+<p>Buna <b>sweeping</b> denir: hayvansal veya bitkisel yağdan sonra tankta kalan yarı katı yükü elle pompanın emişine itmek. TSG(C) 6.7.21 bunu mümkün görür, ama her seferinde tam bir kapalı alan girişi olarak yapılmasını ister.</p>
+<p><b>Bitkisel yağ neden tehlikeli olsun?</b> Çünkü tankta bozunur. Bozunurken oksijeni tüketir, hidrojen sülfür (H₂S) ve karbon monoksit (CO) çıkarabilir. İkisi de zehirlidir. "Doğal ürün" demek "temiz hava" demek değildir.</p>
+<ul><li><b>Girmeden önce:</b> tahliye sürerken tankı en az <b>1 saat</b> mekanik olarak havalandır. Yanık riskine karşı ısıtma serpantini valflerini kapat. Kapalı alan girişi usulünü eksiksiz uygula, ekip liderini belirle.</li>
+<li><b>İçerideyken:</b> havalandırma durmaz. Herkes kişisel çoklu gaz dedektörü taşır. Sorumlu bir kişi tank ağzından ayrılmaz ve oksijeni izler. Oksijen <b>%21</b>'in altına düşerse herkes çıkar.</li>
+<li><b>Sahil işçisi giriyorsa:</b> sorumluluk yine gemidedir. Usulü sen anlatırsın, kontrol sende kalır.</li></ul>
+<p>Zemin kaygan, tank sıcaktır. Düşme ve sıcak çarpması da bu işin gerçek tehlikesidir.</p>
 
 <p>Buraya kadar yükü çıkarmaya baktık. Oysa bu işte basınçlı gaz ve yük buharı da vardır.</p>
 <h3>Bu işte insana ne zarar verir?</h3>
 <dl><dt>Yük buharı<span>Kaza: Teesside, 2009, MAIB raporu</span></dt><dd>Prewash sonunda pompa emişi kaybetti. Gemici, pompa ve boruyu havayla süzdürmeye hazırlanmak için pompanın hidrolik valflerini kapatmaya indi ve bayıldı. Yanına solunum cihazı (breathing apparatus, BA) olmadan giden ikinci kaptan da etkilendi. Orası açık güverteydi, ama kapalı alan (enclosed space) gibi davranan bir çukurdu. <b>Ders:</b> valfin yeri güvertede diye havası temiz sanma; koruyucu donanımı yükün SDS'inden (güvenlik bilgi formu) belirle; yığılan birine BA'sız yaklaşma.</dd>
-<dt>Fazla basınç<span>Kaza: Texas, 2019, NTSB raporu</span></dt><dd>Tahliye sırasında tanklara azot verilirken bir kargo tankı yırtıldı. Rapor nedeni, usullere uyulmaması ve gemi ile terminal arasındaki kopuk iletişim olarak yazar; terminale ulaşılamadığı hâlde tahliye sürdürülmüştür. <b>Ders:</b> tank basıncını izle, gazın çıkış yolunun açık olduğunu doğrula, iletişim koparsa dur.</dd>
-<dt>Statik elektrik</dt><dd>Tanka üflenen gazın kabarcıkları sıvının içinden yükselirken elektrik yükü üretir. Elektriği kötü ileten (static accumulator, iletkenliği 50 pS/m'nin altında) yükte bu yük birikir. Yanıcı yükte hava mı azot mu kullanılacağını Manual, SDS ve terminalle netleştir; kendin seçme.</dd>
-<dt>Azot<span>Genel bilgi</span></dt><dd>Kokusuzdur ve oksijenin yerini alır. Filtreli maske oksijen sağlamaz, bu yüzden azotlu ortamda korumaz.</dd></dl>
+<dt>Fazla basınç<span>Kaza: Texas, 2019, NTSB raporu</span></dt><dd>Tahliye sırasında tanklara azot verilirken bir kargo tankı yırtıldı. Rapor nedeni, usullere uyulmaması ve gemi ile terminal arasındaki kopuk iletişim olarak yazar; terminale ulaşılamadığı hâlde tahliye sürdürülmüştür. <b>Ders:</b> tank basıncını izle, gazın çıkış yolunun açık olduğunu doğrula, iletişim koparsa dur. Sahil azotu 10 bara kadar basınçla gelebilir. Debiyi manifold valfini kısarak ayarlamaya çalışma; o valf sıvı için yapılmıştır. Debi manifolddan önce küçük bir hortum veya daraltıcıyla sınırlanır, basıncı terminal kontrol eder. Manifold valfi yalnızca acil durdurma içindir.</dd>
+<dt>Hortumu sökmek</dt><dd>Her tahliyede yapıldığı için sıradan görünür. Aslında kapalı bir yük hattını bilerek açıyorsun. Önce kalan yükü süzdür, basıncı tahliye et, ekibe yükün tehlikesine uygun koruyucu donanımı giydir. Damlama tavasında (drip tray) uyuşmayan yükleri karıştırma.</dd>
+<dt>Statik elektrik</dt><dd>Kıvılcımın kaynağıdır. Gaz seçimini ve 30 dakikalık beklemeyi <a href="#gaz">yukarıda gördük</a>.</dd>
+<dt>Azot</dt><dd>Kokusuzdur ve oksijenin yerini alır; insan bunu duyularıyla fark edemez. Filtreli maske oksijeni az havada korumaz, bu yüzden azotlu ortamda işe yaramaz.</dd></dl>
 
 <p>Tehlikeleri bilince sorunu erken fark edersin. Peki fark edince ilk hareketin ne olmalı?</p>
 <h3 id="ters">Bir şey ters giderse?</h3>
-<dl><dt>Pompa titriyor, basınç oynuyor</dt><dd>Emişi kaybediyor. Önce hızı düşür. Kargo valfini biraz kısmak da sonucu iyileştirebilir (Framo 5.1–5.2).</dd>
+<dl><dt>Pompa titriyor, basınç oynuyor</dt><dd>Emişi kaybediyor. Önce hızı düşür. Kargo valfini biraz kısmak da sonucu iyileştirebilir.</dd>
 <dt>Yük emme noktasına gelmiyor</dt><dd>List ve trim'i Manual'daki değerle karşılaştır, yükün sıcaklığına bak. Rıhtım trim'e izin vermiyorsa bunu kaydet ve ikinci kaptana bildir.</dd>
-<dt>Boru bir türlü boşalmıyor</dt><dd>Güverte hattında basınç kalmış olabilir; en iyi sonuç en düşük karşı basınçla alınır (Framo 5.4). Gaz basıncını, stripping valfini ve pompanın döndüğünü kontrol et.</dd>
+<dt>Boru bir türlü boşalmıyor</dt><dd>Güverte hattında basınç kalmış olabilir; en iyi sonuç en düşük karşı basınçla alınır. Gaz basıncını, stripping valfini ve pompanın döndüğünü kontrol et.</dd>
 <dt>Terminal cevap vermiyor</dt><dd>Kararlaştırılan işaretle işi durdur. İletişim dönmeden devam etme.</dd>
 <dt>Sistem arızalandı</dt><dd>Durdur, ikinci kaptana haber ver, Section 3.5'i aç. Saati, arızanın niteliğini ve nedenini not et; Cargo Record Book madde 11 bunları ve sistemin yeniden çalıştığı saati ister.</dd></dl>
 <details><summary>Önce sen düşün: Y kategorisi bir tankı Manual'a uygun boşaltamadın. Sadece deftere yazmak yeter mi?</summary>
@@ -277,6 +328,14 @@ a{color:var(--key)}
 <h3>Tankın boş olduğunu kim söyler?</h3>
 <p>İki ayrı kayıt vardır, karıştırma. <b>Cargo Record Book</b> madde 9, MARPOL kaydıdır. <b>Dry tank certificate</b> ise ticari belgedir: sahil temsilcisi imzalar, gemide kalan yükü (ROB, remaining on board) "unpumpable" yani basılamaz olarak tanımlar ve gemi donanımının iyi çalıştığını belirtir. UK P&amp;I Club bunu, sonradan "yük eksik" iddiasına karşı önerir; belge alınamazsa kulüp temsilcisine ve işletmeciye danışılır.</p>
 <p>Gözle kontrol için tanka girilecekse, bu bir kapalı alan girişidir. "Tank boş" demek "havası temiz" demek değildir.</p>
+<h3 id="kaptan2">2. kaptan olarak sana ne kalır?</h3>
+<p>Valfleri vardiya çevirir, ama şu kararları sen önceden vermiş olmalısın:</p>
+<ul><li><b>Gaz:</b> her yük için hava mı inert gaz mı, hangi basınç. Yükün yanıcı ve static accumulator olup olmadığını tahliye planına yaz.</li>
+<li><b>Sıra ve duruş:</b> hangi tank ne zaman süzdürülecek, o anda gereken list ve trim sağlanabiliyor mu.</li>
+<li><b>Yedek plan:</b> tank Manual'a uygun süzdürülemezse prewash yapılacağını ve gemi kalkışının gecikeceğini kaptana söylemek.</li></ul>
+<p><b>Denetçi sorarsa ne gösteririm?</b> Manual'daki stripping quantity değerini, tahliye planını, Cargo Record Book kaydını; sweeping yapıldıysa kapalı alan giriş iznini.</p>
+<h3 id="goster">Gemide yap ve göster</h3>
+<p>Bir sonraki tahliyede tek bir tank seç. Manual Section 3.3'ten list, trim ve üfleme usulünü oku. Yükün iletkenliğini ve yanıcı olup olmadığını SDS'ten bul. Sonra pompa başında altı adımı, kitaba bakmadan bir gemiciye anlat.</p>
 <h3>Kendi pratik notun</h3>
 <label for="note">Gemideki uygulamayı buraya kendin yazabilirsin: kendi geminin tank değerleri, trim alışkanlığı, süre.</label><textarea id="note"></textarea>
 <p class="next">Zinciri baştan sona gördün: neden sınır var, nasıl ölçülür, son litre nasıl çıkar, ters giderse ne yaparsın. <a href="#sorular">Bakalım kendin anlatabiliyor musun?</a></p>
@@ -295,15 +354,15 @@ a{color:var(--key)}
 <section id="ozet">
 <h2>Hızlı tekrar</h2>
 <p>Bölümün can alıcı cümleleri burada, ama önce soruyu görürsün. Cevabı sesli söyle, sonra aç ve karşılaştır. Yalnızca okuyup geçmek daha az akılda kalır.</p>
-<div class="cards"><details><summary>Bir tankta en fazla ne kadar artık kalabilir ve bu neyin toplamıdır?</summary><p><b class="k">75 L.</b> X, Y ve Z için her tankta kalabilecek en fazla artık budur. Tank, pompa ve bağlı hattın toplamıdır. <span class="src">(Reg. 12.3, 1.2)</span></p></details>
-<details><summary>Kural ne zaman yürürlüğe girdi, hangi gemilere uygulanır?</summary><p><b class="k">1 Ocak 2007.</b> Kural bu tarihte yürürlüğe girdi. Bu tarihte ve sonrasında inşa edilen gemilere uygulanır; ölçüt teslim değil, omurga tarihidir. <span class="src">(Reg. 12.3, 1.14.1)</span></p></details>
-<details><summary>Performans testi neyle yapılır, kim onaylar?</summary><p><b class="k">Su.</b> Performans testi suyla yapılır ve testi İdare onaylar. <span class="src">(Reg. 12.5)</span></p></details>
-<details><summary>Testte trim ve list en fazla kaç derece olabilir?</summary><p><b class="k">3° ve 1°.</b> Testte trim kıça en fazla 3°, list en fazla 1° olabilir. İkisi de suyu emme noktasına akıtmalıdır. <span class="src">(App. 5 par. 3.1.1)</span></p></details>
-<details><summary>Manifoldda en az ne kadar karşı basınç olmalıdır?</summary><p><b class="k">100 kPa.</b> Kargo tankının tahliye manifoldunda en az bu kadar karşı basınç sağlanır. <span class="src">(App. 5 par. 3.1.3)</span></p></details>
-<details><summary>Stripping quantity neyi anlatır?</summary><p><b class="k">Geride kalan.</b> Stripping quantity, basılan suyu değil, testten sonra tankta ve hatta kalan suyun toplamını anlatır. <span class="src">(App. 5 par. 1.2.1, 3.2.5)</span></p></details>
-<details><summary>Test 76 litre verirse ne olur?</summary><p><b class="k">Tolerans yok.</b> 76 litre ölçülürse 75 litrelik sınır aşılmıştır. <span class="src">(App. 5 par. 2.2)</span></p></details>
-<details><summary>Stripping usulü ve tankların ölçülmüş değerleri nerede yazar?</summary><p><b class="k">P&amp;A Manual.</b> Stripping usulü Section 3.3'te, tankların ölçülmüş değerleri Table 2'dedir. Tahliyede bu usule uyulur ve Cargo Record Book'a işlenir. <span class="src">(App. 4, App. 2)</span></p></details><details><summary>Pompa titriyor ve basıncı oynuyorsa ilk iş nedir?</summary><p><b class="k">Hızı düşür.</b> Pompa emişi kaybediyor.</p></details>
-<details><summary>Y veya Z tankı Manual'a uygun boşaltılamadıysa ne olur?</summary><p><b class="k">Limandan ayrılmadan prewash.</b> Ya da sörveyörün kabul edeceği başka önlem (Reg. 13.7.1.2).</p></details>
+<div class="cards"><details><summary>Bir tankta en fazla ne kadar artık kalabilir ve bu neyin toplamıdır?</summary><p><b class="k">75 L.</b> X, Y ve Z için her tankta kalabilecek en fazla artık budur. Tank, pompa ve bağlı hattın toplamıdır.</p></details>
+<details><summary>Kural ne zaman yürürlüğe girdi, hangi gemilere uygulanır?</summary><p><b class="k">1 Ocak 2007.</b> Kural bu tarihte yürürlüğe girdi. Bu tarihte ve sonrasında inşa edilen gemilere uygulanır; ölçüt teslim değil, omurga tarihidir.</p></details>
+<details><summary>Performans testi neyle yapılır, kim onaylar?</summary><p><b class="k">Su.</b> Performans testi suyla yapılır ve testi İdare onaylar.</p></details>
+<details><summary>Testte trim ve list en fazla kaç derece olabilir?</summary><p><b class="k">3° ve 1°.</b> Testte trim kıça en fazla 3°, list en fazla 1° olabilir. İkisi de suyu emme noktasına akıtmalıdır.</p></details>
+<details><summary>Manifoldda en az ne kadar karşı basınç olmalıdır?</summary><p><b class="k">100 kPa.</b> Kargo tankının tahliye manifoldunda en az bu kadar karşı basınç sağlanır.</p></details>
+<details><summary>Stripping quantity neyi anlatır?</summary><p><b class="k">Geride kalan.</b> Stripping quantity, basılan suyu değil, testten sonra tankta ve hatta kalan suyun toplamını anlatır.</p></details>
+<details><summary>Test 76 litre verirse ne olur?</summary><p><b class="k">Tolerans yok.</b> 76 litre ölçülürse 75 litrelik sınır aşılmıştır.</p></details>
+<details><summary>Stripping usulü ve tankların ölçülmüş değerleri nerede yazar?</summary><p><b class="k">P&amp;A Manual.</b> Stripping usulü Section 3.3'te, tankların ölçülmüş değerleri Table 2'dedir. Tahliyede bu usule uyulur ve Cargo Record Book'a işlenir.</p></details><details><summary>Pompa titriyor ve basıncı oynuyorsa ilk iş nedir?</summary><p><b class="k">Hızı düşür.</b> Pompa emişi kaybediyor.</p></details>
+<details><summary>Y veya Z tankı Manual'a uygun boşaltılamadıysa ne olur?</summary><p><b class="k">Limandan ayrılmadan prewash.</b> Ya da sörveyörün kabul edeceği başka önlem.</p></details>
 <details><summary>Yığılan birine nasıl yaklaşılır?</summary><p><b class="k">Yalnızca BA ile.</b> Önce alarm verilir.</p></details></div>
 <p class="next">Artığı azalttık, ama bazı yüklerde bu yetmez. <a href="bolum3.html">Bölüm 3: Prewash ne zaman ve nasıl yapılır?</a></p>
 </section>
@@ -313,20 +372,23 @@ a{color:var(--key)}
 <p>Terimleri ilk geçtikleri yerde açıkladık. Burada hepsi bir arada.</p>
 <dl>
 <dt>Annex II<span>MARPOL Ek II</span></dt><dd>Gemilerin dökme taşıdığı zararlı sıvı maddelerden doğan deniz kirliliğini önleyen MARPOL ekidir. Bu maddelere <b>Noxious Liquid Substances (NLS)</b>, yani zararlı sıvı maddeler denir.</dd>
-<dt>Category X, Y, Z<span>Kirlilik kategorileri, Reg. 6.1</span></dt><dd>NLS, tank yıkama veya balast boşaltma sırasında denize verildiğinde doğuracağı tehlikeye göre ayrılır. X büyük tehlike (major hazard) sayılır ve denize verilmesi yasaklanır. Y tehlike (hazard) sayılır; denize verilecek miktar ve nitelik sınırlanır. Z küçük tehlike (minor hazard) sayılır ve daha hafif sınırlamalara tabidir.</dd>
-<dt>Residue<span>Artık, Reg. 1.12</span></dt><dd>Elden çıkarılmak üzere kalan her türlü zararlı sıvı maddedir. Bu bölümde, tahliye bittikten sonra tankta ve hatta kalan yükü anlatır.</dd>
-<dt>Associated piping<span>Tanka bağlı boru hattı, Reg. 1.2</span></dt><dd>Kargo tankındaki emme noktasından (suction point), yükün tahliye edildiği sahil bağlantısına (shore connection) kadar uzanan hattır. Kargo tahliye hattıyla açık bağlantıda olan bütün gemi borularını, <b>pompaları ve filtreleri</b> kapsar. Yani kuralda "pompa" ayrıca yazmasa da pompada kalan yük bu tanımla hesaba girer.</dd>
+<dt>Category X, Y, Z<span>Kirlilik kategorileri</span></dt><dd>NLS, tank yıkama veya balast boşaltma sırasında denize verildiğinde doğuracağı tehlikeye göre ayrılır. X büyük tehlike (major hazard) sayılır ve denize verilmesi yasaklanır. Y tehlike (hazard) sayılır; denize verilecek miktar ve nitelik sınırlanır. Z küçük tehlike (minor hazard) sayılır ve daha hafif sınırlamalara tabidir.</dd>
+<dt>Residue<span>Artık</span></dt><dd>Elden çıkarılmak üzere kalan her türlü zararlı sıvı maddedir. Bu bölümde, tahliye bittikten sonra tankta ve hatta kalan yükü anlatır.</dd>
+<dt>Associated piping<span>Tanka bağlı boru hattı</span></dt><dd>Kargo tankındaki emme noktasından (suction point), yükün tahliye edildiği sahil bağlantısına (shore connection) kadar uzanan hattır. Kargo tahliye hattıyla açık bağlantıda olan bütün gemi borularını, <b>pompaları ve filtreleri</b> kapsar. Yani kuralda "pompa" ayrıca yazmasa da pompada kalan yük bu tanımla hesaba girer.</dd>
 <dt>Stripping<span>Süzdürme</span></dt><dd>Tahliyenin sonunda, tankın dibinde ve hatta kalan son sıvıyı toplayıp basma işlemidir.</dd>
-<dt>Stripping quantity<span>Süzdürme sonrası kalan miktar, App. 5 par. 1.2.1</span></dt><dd>Su testinde ölçülen miktardır. Adı yanıltabilir: basılan suyu değil, <b>geride kalan</b> suyu anlatır.</dd>
-<dt>Ship constructed<span>Geminin inşa tarihi, Reg. 1.14.1</span></dt><dd>Omurganın (keel) kızağa konduğu veya inşanın benzer aşamada olduğu tarihtir. Teslim tarihi değildir. Sonradan kimyasal tankere dönüştürülen gemi, kuraldaki istisna dışında, dönüşümün başladığı tarihte inşa edilmiş kimyasal tanker sayılır.</dd>
-<dt>Chemical tanker<span>Kimyasal tanker, Reg. 1.16.1</span></dt><dd>International Bulk Chemical Code (IBC Code) bölüm 17'de listelenen herhangi bir sıvı ürünü dökme taşımak için inşa edilmiş veya uyarlanmış gemidir.</dd>
+<dt>Stripping quantity<span>Süzdürme sonrası kalan miktar</span></dt><dd>Su testinde ölçülen miktardır. Adı yanıltabilir: basılan suyu değil, <b>geride kalan</b> suyu anlatır.</dd>
+<dt>Ship constructed<span>Geminin inşa tarihi</span></dt><dd>Omurganın (keel) kızağa konduğu veya inşanın benzer aşamada olduğu tarihtir. Teslim tarihi değildir. Sonradan kimyasal tankere dönüştürülen gemi, kuraldaki istisna dışında, dönüşümün başladığı tarihte inşa edilmiş kimyasal tanker sayılır.</dd>
+<dt>Chemical tanker<span>Kimyasal tanker</span></dt><dd>International Bulk Chemical Code (IBC Code) bölüm 17'de listelenen herhangi bir sıvı ürünü dökme taşımak için inşa edilmiş veya uyarlanmış gemidir.</dd>
 <dt>Administration<span>İdare</span></dt><dd>Geminin bayrak devletinin yetkili makamıdır. Performans testini bu makam onaylar.</dd>
 <dt>Manual<span>Procedures and Arrangements Manual, P&amp;A Manual</span></dt><dd>Geminin İdare onaylı "Usuller ve Düzenlemeler" el kitabıdır. Kendi gemindeki stripping usulünü ve her tankın ölçülmüş stripping quantity değerini burada bulursun.</dd>
-<dt>Manifold</dt><dd>Güvertede, gemi borularının sahil hortumuna veya koluna bağlandığı yerdir. Bu noktadaki vanaya manifold valve denir.</dd>
+<dt>Manifold</dt><dd>Güvertede, gemi borularının sahil hortumuna veya koluna bağlandığı yerdir. Bu noktadaki valfe manifold valve denir.</dd>
 <dt>Pipe stack<span>Boru kolonu</span></dt><dd>Tank dibindeki pompadan güverteye çıkan dikey boru.</dd>
 <dt>Cofferdam<span>Pompadaki ara bölme</span></dt><dd>Yük contası ile hidrolik yağ contası arasındaki boşluk. Kaçan sıvı burada toplanır; gazla süpürülünce güvertede görülür ve ölçülür.</dd>
-<dt>High-viscosity / solidifying<span>Reg. 1.17 ve 1.15</span></dt><dd>Tahliye sıcaklığında koyu olan, ya da erime noktasına çok yakın tahliye edilen madde.</dd>
+<dt>High-viscosity / solidifying</dt><dd>Tahliye sıcaklığında koyu olan, ya da erime noktasına çok yakın tahliye edilen madde.</dd>
 <dt>ROB<span>Remaining on board</span></dt><dd>Tahliyeden sonra gemide kalan yük veya artık.</dd>
+<dt>Static accumulator<span>Statik yük biriktiren sıvı</span></dt><dd>İletkenliği 50 pS/m'nin altında olan sıvı. Üzerinde oluşan elektrik yükünü yavaş boşaltır.</dd>
+<dt>Sweeping<span>Elle süpürme</span></dt><dd>Hayvansal ve bitkisel yağda, tankta kalan yarı katı yükü elle pompa emişine itmek. Kapalı alan girişidir.</dd>
+<dt>Ullage</dt><dd>Tankta sıvının yüzeyi ile üstteki ölçüm noktası arasındaki boşluk.</dd>
 <dt>Dry tank certificate<span>Boş tank belgesi</span></dt><dd>Sahil temsilcisinin imzaladığı ticari belge. MARPOL kaydı değildir.</dd>
 </dl>
 </section>
@@ -339,11 +401,41 @@ a{color:var(--key)}
 <label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
 <div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
 <p id="bk" aria-live="polite"></p>
+<details><summary>Hattı basınçlı havayla üflemeden önce hangi iki soruyu sorarsın?</summary><p><b class="k">Yanıcı mı? Static accumulator mı?</b> Birine evet dersen yalnızca inert gaz.</p></details>
+<details><summary>Sweeping'den önce en az ne kadar havalandırma gerekir, ne zaman tanktan çıkılır?</summary><p><b class="k">1 saat; oksijen %21'in altına düşünce.</b> Havalandırma iş boyunca sürer.</p></details>
 </div><div>
 <h3 style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg., App. ve IBC Code</b> kuraldır. <b>ISGOTT, TSG(C), Verwey, Framo ve MAIB</b> kılavuz veya rapordur, kural değildir. <b>Mantığı</b>, benzetme, uydurma örnek kaynakta yazmaz; sınavda kural diye yazma. Kılavuz ile kural çelişirse kural geçerlidir.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Çizimler</b></p>
+<ul><li>75 litre: <span class="src">MEPC.118(52) karar metni par. 3; Reg. 12.3, 1.2, 1.14.1</span></li><li>Testin koşulları: <span class="src">App. 5 par. 3.1.1–3.1.4, şekil 5-1 ve 5-2; App. 4 section 3.3</span></li><li>Beş adım: <span class="src">App. 5 par. 3.2.1–3.2.6 ve 1.2.1</span></li></ul>
+<p><b>Tankı boşalttık, geriye kalan birkaç litre neden önemli?</b></p>
+<ul><li><span class="src">Reg. 1.12; Reg. 1.13</span></li></ul>
+<p><b>Tankta en fazla ne kadar artık kalabilir?</b></p>
+<ul><li><span class="src">Reg. 1.14.1</span></li><li>Neden yalnızca tank dibine bakılmıyor? <span class="src">Reg. 1.2</span></li></ul>
+<p><b>75 litrenin aşılmadığını nereden biliyoruz?</b></p>
+<ul><li><span class="src">App. 5 par. 1.1.1; App. 5 par. 1.2.1</span></li><li>Sonuca kim güvenir? <span class="src">Reg. 12.5; App. 5 par. 1.2.2</span></li></ul>
+<p><b>Test hangi koşullarda yapılmalı, neden?</b></p>
+<ul><li>Neden manifoldda karşı basınç? <span class="src">App. 5 par. 3.1.4</span></li></ul>
+<p><b>Sonuç uygun mu, nasıl karar veririz?</b></p>
+<ul><li><span class="src">App. 5 par. 3.2.5</span></li></ul>
+<p><b>Test bitti, gemide bunu ne zaman kullanırım?</b></p>
+<ul><li>Peki sınırın içinde kalan artığa ne olur? <span class="src">Appendix 6 par. 20; Reg. 12.11</span></li></ul>
+<p><b>Tahliyenin son saatinde ne yaparım?</b></p>
+<ul><li><span class="src">TSG(C) Chapter 8</span></li><li>Neden son saat ayrı bir iştir? <span class="src">Framo 3.10</span></li><li>Başlamadan önce neyi netleştiririm? <span class="src">ISGOTT 12.1.13.11</span></li><li>Hangi gazla üflerim: hava mı, azot mu? <span class="src">TSG(C) 5.13.3; TSG(C) 1.4.2; ISGOTT 12.1.14.7; ISGOTT 3.2.1; ISGOTT 12.1.14.5</span></li><li>Motoru güvertede olan pompa: <span class="src">TSG(C) 5.5.2</span></li><li>Pump-room pump: <span class="src">Reg. 1.2; Reg. 12.3</span></li><li>Yük suya benzemiyorsa ne olur? <span class="src">Reg. 1.17.1; Reg. 1.15.1</span></li><li>Yükünü kontrol et: <span class="src">UK P&amp;amp;I Club</span></li><li>Fazla basınç: <span class="src">ISGOTT 12.1.14.8</span></li><li>Hortumu sökmek: <span class="src">TSG(C) 6.7.18</span></li><li>Azot: <span class="src">ISGOTT 12.1.14.8, TSG(C) 3.11.15</span></li><li>Pompa titriyor, basınç oynuyor: <span class="src">Framo 5.1–5.2</span></li><li>Boru bir türlü boşalmıyor: <span class="src">Framo 5.4</span></li></ul>
+<p><b>Hızlı tekrar</b></p>
+<ul><li>Bir tankta en fazla ne kadar artık kalabilir ve bu neyin toplamıdır? <span class="src">Reg. 12.3, 1.2</span></li><li>Kural ne zaman yürürlüğe girdi, hangi gemilere uygulanır? <span class="src">Reg. 12.3, 1.14.1</span></li><li>Performans testi neyle yapılır, kim onaylar? <span class="src">Reg. 12.5</span></li><li>Testte trim ve list en fazla kaç derece olabilir? <span class="src">App. 5 par. 3.1.1</span></li><li>Manifoldda en az ne kadar karşı basınç olmalıdır? <span class="src">App. 5 par. 3.1.3</span></li><li>Stripping quantity neyi anlatır? <span class="src">App. 5 par. 1.2.1, 3.2.5</span></li><li>Test 76 litre verirse ne olur? <span class="src">App. 5 par. 2.2</span></li><li>Stripping usulü ve tankların ölçülmüş değerleri nerede yazar? <span class="src">App. 4, App. 2</span></li><li>Y veya Z tankı Manual'a uygun boşaltılamadıysa ne olur? <span class="src">Reg. 13.7.1.2</span></li></ul>
+<p><b>Sözlük: bir terimi unutursan</b></p>
+<ul><li>Category X, Y, Z: <span class="src">Reg. 6.1</span></li><li>Residue: <span class="src">Reg. 1.12</span></li><li>Associated piping: <span class="src">Reg. 1.2</span></li><li>Stripping quantity: <span class="src">App. 5 par. 1.2.1</span></li><li>Ship constructed: <span class="src">Reg. 1.14.1</span></li><li>Chemical tanker: <span class="src">Reg. 1.16.1</span></li><li>High-viscosity / solidifying: <span class="src">Reg. 1.17 ve 1.15</span></li></ul>
+<p><b>İlerleme yedeği ve kaynaklar</b></p>
+<ul><li>Yedek: <span class="src">TSG(C) 6.7.16; TSG(C) 6.7.21</span></li></ul>
+<p><b>Son litreler pompadan nasıl çıkar?</b></p>
+<ul><li>Hızı düşür, tankı boşalt: <span class="src">Framo 5.1–5.2</span></li><li>Kargo valfini kapat, pompayı durdur: <span class="src">Framo 5.3</span></li><li>Güverte hattını boşalt, basıncını al: <span class="src">Framo 5.4</span></li><li>Pompayı çalıştır, gazı bağla: <span class="src">Framo 5.5–5.6</span></li><li>Boru boşalana kadar üfle: <span class="src">Framo 5.7</span></li><li>Kapat, gerekirse tekrarla, cofferdam'ı süpür: <span class="src">Framo 5.8–5.11</span></li></ul>
+</details>
 <p>Kurallar <b>IMO Resolution MEPC.118(52)</b> metninden alındı: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO'nun kendi PDF'i</a>. Reg. 1, 6, 12, 13, 14, Appendix 2, 4, 5 ve 6 kullanıldı.</p>
-<p>Reg. 12 ve Appendix 5, İngiltere hükûmetinin <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar değişiklikleri işlenmiş kopyasıyla</a> karşılaştırıldı; bu bölümde kullanılan kurallar aynıdır. Sonraki değişikliklerden <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.315(74).pdf">MEPC.315(74)</a> de okundu (1 Ocak 2021'de yürürlüğe girdi); Reg. 12 ve Appendix 5'i değiştirmez. 2015 sonrası değişikliklerin tam listesi doğrulanmadı.</p>
-<p><b>Uygulama kısmı</b> (kural değildir): <a href="https://www.framo.com/media/t1jborvm/no10_1993__operation_of_framo_cargo_pumps.pdf">Framo bülteni No. 10</a> ve <a href="https://www.framo.com/cargo-pumping-systems/cargo-pumping/safe-operation/">stripping sayfası</a>; <a href="https://pdf.nauticexpo.com/pdf/marflex/marflex-deepwell-pump/34025-103546.html">MarFlex deepwell kataloğu</a>; <a href="https://www.ukpandi.com/fileadmin/uploads/ukpandi/Documents/uk-p-i-club/carefully-to-carry/2023/UKPI_Carefully_to_Carry_2023_18.pdf">UK P&amp;I Club, Carefully to Carry, bölüm 18</a> (petrol yükleri için yazılmıştır); <a href="https://assets.publishing.service.gov.uk/media/547c6fd4ed915d4c0d00005b/JoEikReport.pdf">MAIB kaza raporu</a>; <a href="https://www.ntsb.gov/investigations/Pages/DCA19FM037.aspx">NTSB kaza özeti</a>; statik elektrik için <a href="https://www.isgintt.org/files/documents/ISGINTT2_2023_en.pdf">ISGINTT 2023</a> (iç su tankerleri kılavuzu). MarFlex ve ISGINTT yalnızca arama alıntılarından okundu. "Genel bilgi" yazan satırların ayrı bir kaynağı yoktur.</p>
+<p>Reg. 12 ve Appendix 5, İngiltere hükûmetinin <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar değişiklikleri işlenmiş kopyasıyla</a> karşılaştırıldı; bu bölümde kullanılan kurallar aynıdır. Sonraki değişikliklerden <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.315(74).pdf">MEPC.315(74)</a> de okundu (1 Ocak 2021'de yürürlüğe girdi); Reg. 12 ve Appendix 5'i değiştirmez. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3). Hiçbiri Reg. 12'yi veya Appendix 5'i değiştirmez.</p>
+<p><b>Uygulama kısmı</b> (kural değildir): <a href="https://www.framo.com/media/t1jborvm/no10_1993__operation_of_framo_cargo_pumps.pdf">Framo bülteni No. 10</a> ve <a href="https://www.framo.com/cargo-pumping-systems/cargo-pumping/safe-operation/">stripping sayfası</a>; <a href="https://www.ukpandi.com/fileadmin/uploads/ukpandi/Documents/uk-p-i-club/carefully-to-carry/2023/UKPI_Carefully_to_Carry_2023_18.pdf">UK P&amp;I Club, Carefully to Carry, bölüm 18</a> (petrol yükleri için yazılmıştır); <a href="https://assets.publishing.service.gov.uk/media/547c6fd4ed915d4c0d00005b/JoEikReport.pdf">MAIB kaza raporu</a>; <a href="https://www.ntsb.gov/investigations/Pages/DCA19FM037.aspx">NTSB kaza özeti</a>. Hepsi 22 Aralık 2026'da yeniden açılıp metinle karşılaştırıldı.</p>
+<p><b>Emniyet kılavuzları:</b> ISGOTT 6. baskı (International Safety Guide for Oil Tankers and Terminals) ve Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C). Madde numaraları yukarıdaki listededir. Kitaplardan alıntı yapılmadı, bilgi kendi cümlelerimizle anlatıldı. İkisi de kural değil, sektör kılavuzudur; geminde şirket usulü ve P&amp;A Manual geçerlidir.</p>
 <details><summary>Bu bölüm neden böyle öğretiyor?</summary>
 <p><b>Sorarak öğretiyor.</b> On öğrenme tekniğini karşılaştıran derlemede kendini sınama ve aralıklı tekrar en yararlı ikisi çıktı; yeniden okuma ve altını çizme düşük puan aldı (<a href="https://doi.org/10.1177/1529100612453266">Dunlosky ve ark., 2013</a>).</p>
 <p><b>Şıkları sonra gösteriyor.</b> Bir meta-analizde hatırlamaya dayalı testler, tanımaya dayalı testlerden daha çok yarar sağladı (<a href="https://doi.org/10.1037/a0037559">Rowland, 2014</a>).</p>
@@ -356,17 +448,20 @@ a{color:var(--key)}
 <script>{
 const $=i=>document.getElementById(i),KEY='zabit.h5b2';
 const fmt=n=>(Math.round(n*10)/10).toLocaleString('tr-TR');
-const DEF={v:3,h:[20,10,15,20],c:[30,15,24,36],n:1,rest:false,tr:1.5,li:0.5,kp:100,step:0,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+const DEF={v:4,h:[20,10,15,20],c:[30,15,24,36],n:1,rest:false,tr:1.5,li:0.5,kp:100,step:0,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
 let S=structuredClone(DEF);
 const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
 function merge(d){const r=structuredClone(DEF);if(valid(d))for(const k in DEF){const a=DEF[k],b=d[k];if(b!=null&&typeof a===typeof b&&Array.isArray(a)===Array.isArray(b)&&(!Array.isArray(a)||(b.length===a.length&&b.every(Number.isFinite)))&&(typeof b!=='number'||Number.isFinite(b)))r[k]=b}
- /* v2: 2. ve 7. soru değişti, eski cevapları silinir */ if(!valid(d)||!(d.v>=2)){r.q={...r.q};delete r.q[1];delete r.q[6]}const old=!valid(d)||!(d.v>=3);r.v=3;
+ /* v2: 2. ve 7. soru değişti, eski cevapları silinir */ if(!valid(d)||!(d.v>=2)){r.q={...r.q};delete r.q[1];delete r.q[6]}const old=!valid(d)||!(d.v>=4);r.v=4;
  const y=r.r,D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)).slice(-20).map(h=>({d:h.d,s:h.s,m:Number.isFinite(h.m)?h.m:24}))};
- /* v3: 5 yeni soru; kaydedilmiş tur yeni sorularla tamamlanır */ if(old&&r.r.done){r.r.done=false;r.r.lv=Math.max(0,r.r.lv-1)}
+ /* v3 ve v4: yeni sorular; kaydedilmiş tur yeni sorularla tamamlanır */ if(old&&r.r.done){r.r.done=false;r.r.lv=Math.max(0,r.r.lv-1)}
  r.step=Math.max(0,Math.min(4,r.step|0));r.n=Math.max(1,Math.min(6,r.n|0));return r}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 
 /* çizim parçaları */
+const nb=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:17px">${n}</text>`;
+const ld=(a,c,e,f)=>`<path d="M${a} ${c}L${e} ${f}" stroke="var(--ink)" stroke-width="2"/>`;
+
 const spot=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="12" fill="var(--res)"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:light-dark(#fff,#0b1d22)">${n}</text>`;
 const pool=(x,y,v,k=3.2)=>v>0?`<path d="M${x-Math.sqrt(v)*k} ${y}Q${x} ${y-Math.sqrt(v)*1.7} ${x+Math.sqrt(v)*k} ${y}Z" fill="var(--res)"/>`:'';
 function vessel(inner,over=''){return `<rect x="20" y="112" width="400" height="172" fill="var(--steel)" opacity=".22"/>
@@ -374,7 +469,7 @@ function vessel(inner,over=''){return `<rect x="20" y="112" width="400" height="
 <path d="M70 262V70H352" fill="none" stroke="var(--steel)" stroke-width="13"/><path d="M70 256V70H352" fill="none" stroke="var(--inside)" stroke-width="6"/>
 <rect x="55" y="226" width="30" height="32" rx="4" fill="var(--steel)"/>
 <path d="M352 58L376 82V58L352 82Z" fill="var(--steel)"/><path d="M376 70H396" stroke="var(--steel)" stroke-width="13"/><path d="M398 56V84" stroke="var(--steel)" stroke-width="5"/>
-<text x="364" y="46" text-anchor="middle">Manifold vanası</text><text x="100" y="246">Pompa</text>${over}`}
+<text x="364" y="46" text-anchor="middle">Manifold valfi</text><text x="130" y="56">Kargo hattı</text><text x="100" y="246">Pompa</text>${over}`}
 const names=['Emme noktası ve çevresi','Dipte sıvının hapsolduğu yerler','Pompanın alt dreni','Hattın alt drenleri'];
 function drawTank(){const v=S.h;$('tank').innerHTML=vessel(
  (v[0]?`<rect x="50" y="${270-Math.min(18,v[0]*.4)}" width="40" height="${Math.min(18,v[0]*.4)}" fill="var(--res)"/>`:'')+pool(270,250,v[1],6)+`<text x="230" y="150" text-anchor="middle">Kargo tankı</text>`,
@@ -392,22 +487,24 @@ function calc(){const L=75,ok=S.n===1||S.rest,n=ok?S.n:1,[a,b,c,d]=S.c,s=a+b+(c+
 function wedge(x0,y0,len,deg,A){const t=Math.tan(Math.abs(deg)*Math.PI/180);let h0,h1,x=len;if(t<1e-6)h0=h1=A/len;else{h0=Math.sqrt(2*A*t);x=h0/t;h1=0;if(x>len){h0=A/len+t*len/2;h1=h0-t*len;x=len}}
  const p=deg>=0?[[0,0],[0,h0],[x,h1],[x,0]]:[[len,0],[len,h0],[len-x,h1],[len-x,0]];return p.map(q=>(x0+q[0])+','+(y0-q[1])).join(' ')}
 function cond(){const {tr,li,kp}=S,K=4;
- $('trimsvg').innerHTML=`<text x="8" y="18">Kıç</text><text x="432" y="18" text-anchor="end">Baş</text><g transform="rotate(${-tr*K} 220 120)"><rect x="50" y="66" width="340" height="94" fill="var(--inside)" stroke="var(--steel)" stroke-width="4"/><polygon points="${wedge(52,158,336,tr*K,1500)}" fill="var(--water)"/><path d="M66 154V44" stroke="var(--steel)" stroke-width="9"/><text x="84" y="92">Emme noktası</text></g>`;
- $('listsvg').innerHTML=`<text x="8" y="18">İskele</text><text x="432" y="18" text-anchor="end">Sancak</text><g transform="rotate(${-li*K} 220 110)"><rect x="110" y="50" width="220" height="96" fill="var(--inside)" stroke="var(--steel)" stroke-width="4"/><polygon points="${wedge(112,144,216,li*K,900)}" fill="var(--water)"/><path d="M126 140V30" stroke="var(--steel)" stroke-width="9"/></g>`;
+ const rp=(x,y,cx,cy,g)=>{const r=g*Math.PI/180;return[cx+(x-cx)*Math.cos(r)-(y-cy)*Math.sin(r),cy+(x-cx)*Math.sin(r)+(y-cy)*Math.cos(r)]},st='stroke="var(--steel)" stroke-width="4"',
+ num=(g,cy,a)=>a.map(([x,y,X,Y,n])=>{const p=rp(x,y,220,cy,g),q=rp(X,Y,220,cy,g);return ld(p[0],p[1],q[0],q[1])+nb(q[0],q[1],n)}).join(''),
+ at=(x,y,cy,g,t)=>{const p=rp(x,y,220,cy,g);return`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" style="font-size:18px">${t}</text>`},gt=-tr*K,gl=-li*K;
+ $('trimsvg').innerHTML=`<rect y="112" width="440" height="138" fill="var(--water)" opacity=".28"/><g transform="rotate(${gt} 220 110)"><path d="M22 44H424Q412 120 384 168H62Q26 160 22 44Z" fill="var(--bg)" ${st}/><path d="M34 44V6H78V44Z" fill="var(--steel)"/><rect x="96" y="56" width="270" height="96" fill="var(--inside)" ${st}/><polygon points="${wedge(98,150,266,tr*K,1500)}" fill="var(--water)"/><path d="M112 146V30" stroke="var(--steel)" stroke-width="9"/></g>${at(60,120,110,gt,'Kıç')}${at(390,90,110,gt,'Baş')}${num(gt,110,[[112,34,140,18,1],tr<0?[346,146,300,122,2]:[116,146,168,118,2],[290,150,290,184,3],[364,74,334,84,4]])}`;
+ $('listsvg').innerHTML=`<rect y="106" width="440" height="104" fill="var(--water)" opacity=".28"/><g transform="rotate(${gl} 220 100)"><path d="M84 34H356V148Q354 172 330 172H110Q86 172 84 148Z" fill="var(--bg)" ${st}/><rect x="110" y="50" width="220" height="96" fill="var(--inside)" ${st}/><polygon points="${wedge(112,144,216,li*K,900)}" fill="var(--water)"/><path d="M126 140V20" stroke="var(--steel)" stroke-width="9"/></g><text x="8" y="70" style="font-size:18px">İskele</text><text x="432" y="70" text-anchor="end" style="font-size:18px">Sancak</text>${num(gl,100,[[126,26,156,14,1],li<0?[312,140,262,108,2]:[130,140,186,108,2],[270,144,270,186,3],[328,72,296,80,4]])}`;
  $('tro').textContent=tr===0?'0° (düz)':`${fmt(Math.abs(tr))}° ${tr>0?'kıça':'başa'}`;$('lio').textContent=li===0?'0° (dik)':`${fmt(Math.abs(li))}° ${li>0?'iskeleye':'sancağa'}`;$('kpo').textContent=kp+' kPa';
  const c=[[tr>0&&tr<=3,tr>3?'Trim kıça 3 dereceyi geçiyor. Test bu trimle yapılamaz.':tr<=0?'Bu şemada su emme noktasına akmıyor. Par. 3.1.1 emme noktasına elverişli akış (favourable drainage) ister.':'Trim kıça, 3 dereceyi geçmiyor ve suyu emme noktasına akıtıyor.'],
  [Math.abs(li)<=1&&li>=0,Math.abs(li)>1?'List 1 dereceyi geçiyor. Test bu meyille yapılamaz.':li<0?'List sınırın içinde, ama bu şemada suyu emme noktasından uzağa akıtıyor.':'List 1 dereceyi geçmiyor.'],
  [kp>=100,kp>=100?'Karşı basınç en az 100 kPa şartını sağlıyor.':'Karşı basınç 100 kPa\'nın altında. Düzenek şartı sağlamıyor.']];
  $('cond').innerHTML=c.map(a=>`<li class="${a[0]?'':'no'}" data-s="${a[0]?'Uygun':'Uygun değil'}">${a[1]}</li>`).join('');
  const h=kp*1.2,y=196;
- $('bp').innerHTML=`<path d="M0 218H300V250" fill="none" stroke="var(--steel)" stroke-width="4"/><text x="20" y="240">Güverte</text><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}V6" fill="none" stroke="var(--steel)" stroke-width="22"/><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}V4" fill="none" stroke="var(--inside)" stroke-width="15"/><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}" fill="none" stroke="var(--water)" stroke-width="15"/>${h>20?`<path d="M350 ${y-19}V${y-h}" stroke="var(--water)" stroke-width="15"/>`:''}<path d="M180 ${y-18}L212 ${y+18}V${y-18}L180 ${y+18}Z" fill="var(--steel)"/><path d="M232 ${y-18}V${y+18}" stroke="var(--steel)" stroke-width="6"/><text x="196" y="${y-26}" text-anchor="middle">Manifold vanası</text>
- <path d="M368 ${y-120}H436" stroke="var(--res)" stroke-width="3"/><text x="372" y="${y-128}">10 m</text><text x="335" y="60" text-anchor="end">Test hortumu</text><text x="335" y="80" text-anchor="end">veya borusu</text>`}
+ $('bp').innerHTML=`<path d="M0 218H300V250" fill="none" stroke="var(--steel)" stroke-width="4"/><text x="20" y="240">Güverte</text><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}V6" fill="none" stroke="var(--steel)" stroke-width="22"/><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}V4" fill="none" stroke="var(--inside)" stroke-width="15"/><path d="M10 ${y}H330Q350 ${y} 350 ${y-20}" fill="none" stroke="var(--water)" stroke-width="15"/>${h>20?`<path d="M350 ${y-19}V${y-h}" stroke="var(--water)" stroke-width="15"/>`:''}<path d="M180 ${y-18}L212 ${y+18}V${y-18}L180 ${y+18}Z" fill="var(--steel)"/><path d="M232 ${y-18}V${y+18}" stroke="var(--steel)" stroke-width="6"/><path d="M368 ${y-120}H436" stroke="var(--res)" stroke-width="3"/><text x="372" y="${y-128}">10 m</text>${ld(80,y,80,y-34)}${nb(80,y-44,1)}${ld(196,y,196,y-34)}${nb(196,y-44,2)}${ld(232,y-16,232,y-34)}${nb(232,y-44,3)}${ld(342,60,310,60)}${nb(300,60,4)}${ld(350,y-20,392,y-20)}${nb(400,y-20,5)}`}
 
 /* test adımları */
 const steps=[['Tankı ve hattı temizle','Test edilecek kargo tankının ve ona bağlı hattın temizlenmiş olduğundan ve tanka girişin emniyetli (safe for entry) olduğundan emin ol. ','3.2.1'],
 ['Tankı suyla doldur','Tankı, tahliyenin normal son aşamasını uygulayabilecek derinliğe kadar suyla doldur. Kural belirli bir seviye yazmaz; ölçüt, end of unloading usulünün gerçekten uygulanabilmesidir.','3.2.2'],
 ['Suyu bas ve süzdür','Suyu tanktan ve hattan, önerilen usullere (proposed procedures) göre tahliye et ve stripping yap. Manifoldda en az 100 kPa karşı basınç korunur ve süre kaydedilir.','3.2.3'],
-['Kalan suyu topla','Tankta ve hatta kalan bütün suyu kalibre edilmiş (hacmi ölçülü) bir kapta topla: emme noktası ve çevresi, dipte hapsolan yerler, pompanın alt dreni ve manifold vanasına kadar hattın bütün alt drenleri.','3.2.4'],
+['Kalan suyu topla','Tankta ve hatta kalan bütün suyu kalibre edilmiş (hacmi ölçülü) bir kapta topla: emme noktası ve çevresi, dipte hapsolan yerler, pompanın alt dreni ve manifold valfine kadar hattın bütün alt drenleri.','3.2.4'],
 ['Hacimleri topla','Toplanan suyun toplam hacmi o tankın stripping quantity değeridir. Bu değer Reg. 12 sınırıyla karşılaştırılır ve geminin Manual\'ına yazılır.','3.2.5 ve 1.2.1']];
 const why=['Eski yük veya yıkama artığı kalırsa ölçülen miktara karışır ve sonuç yanlış çıkar. Dördüncü adımda tanka girileceği için emniyet de baştan sağlanır.', 'Test tahliyenin son aşamasını taklit eder. Su çok az olursa o aşamadaki normal usul uygulanamaz.', 'Ölçmek istediğimiz şey budur: sistem, gemide gerçekten kullanılacak usulle ne kadarını çıkarabiliyor?', 'Kural tankla birlikte hattı da kapsar. Yalnızca tank dibini ölçersen pompada ve boruda kalanı kaçırırsın.', 'Tek tek küçük görünen miktarlar birlikte sınırı aşabilir. Karar her zaman toplamla verilir.'];
 let lvl=0,raf=0;
@@ -417,7 +514,7 @@ function drawProc(){const s=S.step,h=lvl,r=s>=2&&h<1;
  (s>=3?`<path d="M176 150H264L256 226H184Z" fill="var(--bg)" stroke="var(--key)" stroke-width="4"/><path d="${s===4?'M181 176H259L254 224H186Z':'M184 202H256L254 224H186Z'}" fill="var(--res)"/><path d="M180 170h14M182 188h14M184 206h14" stroke="var(--key)" stroke-width="2"/><text x="220" y="140" text-anchor="middle">Kalibre kap</text>`:'')+
  (s===3?spot(30,284,1)+spot(270,272,2)+spot(30,226,3)+spot(230,94,4):''))}
 function proc(anim){const s=S.step,to=s===1?80:0;cancelAnimationFrame(raf);
- $('pt').textContent=steps[s][0];$('pd').textContent=steps[s][1];$('pw').innerHTML='<b>Mantığı:</b> '+why[s];$('pc').textContent=`Adım ${s+1}/5. Appendix 5 par. ${steps[s][2]}`;$('pp').disabled=!s;$('pn').textContent=s===4?'Baştan başla':'Sonraki adım';
+ $('pt').textContent=steps[s][0];$('pd').textContent=steps[s][1];$('pw').innerHTML='<b>Mantığı:</b> '+why[s];$('pc').textContent=`Adım ${s+1}/5`;$('pp').disabled=!s;$('pn').textContent=s===4?'Baştan başla':'Sonraki adım';
  if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){lvl=to;drawProc();return}
  const from=s===2?80:lvl,t0=performance.now(),D=s===2?2600:900;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D));lvl=from+(to-from)*k;drawProc();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 
@@ -426,7 +523,7 @@ let U=0;const us=[
 ['Hızı düşür, tankı boşalt','Emiş kaybolmaya başlayınca pompanın hidrolik basıncını düşür ve kalan yükü düşük hızda bas. Kargo valfini biraz kısmak sonucu iyileştirebilir. Doğru hız yükün yoğunluğuna, viskozitesine ve basma yüksekliğine göre değişir.','Yavaş pompa daha zayıf girdap yapar, daha az hava çeker.','5.1–5.2',{l:.3,s:1,d:1,c:1,m:1,p:'yavaş',k:'YAVAŞLAT',e:'girdap hava çekmesin',r:[130,326],f:'up'}],
 ['Kargo valfini kapat, pompayı durdur','Tank boşalınca kargo valfini kapat ve pompayı durdur. Tank boş, ama dikey boru hâlâ dolu.','Valf kapanmasaydı güverte hattındaki yük geri dönebilirdi.','5.3',{l:0,s:1,d:1,p:'durdu',m:1,k:'KAPAT',e:'yük boruda asılı kalır',r:[200,70]}],
 ['Güverte hattını boşalt, basıncını al','Güverte hattını üfle, manifold valfini kapat ve hattaki basıncı tahliye et.','Son litreler bu hatta itilecek. Hat basınçlı kalırsa pompa ve gaz boşuna ona karşı çalışır.','5.4',{l:0,s:1,d:0,p:'durdu',k:'HATTI BOŞALT',e:'basınç kalmasın',r:[350,70]}],
-['Pompayı çalıştır, gazı bağla','Pompayı yerinden düşük hızda çalıştır. Küçük stripping valfini aç, hava veya inert gaz hortumunu boru kolonuna bağla. Basınç 1 bar + statik yükseklik, genelde 2–4 bardır.','Pompa bu kez basmak için değil, kapı olmak için döner: dönen çark yükün tanka kaçmasını önler.','5.5–5.6',{l:0,s:1,t:.35,v:1,g:1,p:'dönüyor',k:'GAZI BAĞLA',e:'dönen pompa kapı olur',r:[106,70]}],
+['Pompayı çalıştır, gazı bağla','Pompayı yerinden düşük hızda çalıştır. Stripping hattındaki küçük valfi aç, üfleme gazının hortumunu boru kolonuna bağla. Yanıcı veya static accumulator yükte bu gaz yalnızca inert gazdır. Basınç 1 bar + statik yükseklik, genelde 2–4 bardır.','Pompa bu kez basmak için değil, kapı olmak için döner: dönen çark yükün tanka kaçmasını önler.','5.5–5.6',{l:0,s:1,t:.35,v:1,g:1,p:'dönüyor',k:'GAZI BAĞLA',e:'dönen pompa kapı olur',r:[106,70]}],
 ['Boru boşalana kadar üfle','Gaz, borudaki yükü yukarıdan aşağı iter; yük pompadan geçip ince stripping borusuyla güverteye çıkar. Pompa hızı sık sık değişmeye başlarsa boru boşalmıştır.','Boru boşalınca pompadan bir sıvı, bir gaz geçer; yük değiştikçe hız da oynar.','5.7',{l:0,s:.3,t:1,v:1,g:1,j:1,p:'dönüyor',k:'ÜFLE',e:'aşağı in, ince hattan çık',r:[225,108],f:'st'}],
 ['Kapat, gerekirse tekrarla, cofferdam\'ı süpür','Stripping valfini kapat. Tankta yük kaldıysa sırayı tekrarla. Üflemeyi ve pompayı durdur, sonra pompanın cofferdam\'ını (yük ile hidrolik yağ arasındaki boş ara bölme) gazla süpür. Güverte hattına geçen son yükün sahile nasıl verileceğini Manual ve terminal anlaşması belirler.','Cofferdam\'dan çıkan sıvı, conta kaçağını gösterir. Bir sonraki yükten önce bunu bilmek gerekir.','5.8–5.11',{l:0,w:0,s:0,j:1,p:'durdu',k:'SÜPÜR',e:'conta kaçağını gör',r:[130,326]}]];
 const START={l:.55,s:1,d:1,c:1,m:1,p:'hızlı',f:'up',k:'BAŞLA',e:'ilk ne yaparsın?'};let PR=null;
@@ -440,17 +537,18 @@ function pumpBuild(){const st='var(--steel)',q=(d,W,id)=>`<path d="${d}" fill="n
  q(PD.d,16,'zpd')+`<path id="zpj" class="lq" pathLength="1" d="${PD.j}" stroke="var(--res)" stroke-width="8" stroke-dasharray="1 2"/>`+q(PD.t,7,'zpt')+q(PD.s,18,'zps')+
  `<path d="M14 70H119" stroke="${st}" stroke-width="10"/><path id="zpg" class="fl" d="M18 70H112" style="stroke:var(--water)"/><g id="zpf"></g>
  <circle cx="130" cy="326" r="20" fill="var(--bg)" stroke="${st}" stroke-width="4"/><path d="M130 312V340M116 326H144" id="zpi" stroke-width="5"/>`+
- v('zvc',200,70)+v('zvv',225,108)+v('zvm',350,70)+x('zxg',14,40,'start')+x('zxc',200,40)+x('zxm',350,40)+x('zxv',276,115,'start')+
- `<text x="478" y="40" text-anchor="end">Sahil</text><text x="110" y="205" text-anchor="end">Pipe</text><text x="110" y="226" text-anchor="end">stack</text><text x="198" y="303">Stripping hattı</text><text x="98" y="262" text-anchor="end">Pompa</text>`+x('zxp',98,283,'end')+
+ v('zvc',200,70)+v('zvv',225,108)+v('zvm',350,70)+
+ ld(130,346,130,366)+nb(130,370,1)+ld(121,210,90,210)+nb(78,210,2)+nb(200,42,3)+ld(189,290,212,290)+nb(224,290,4)+ld(238,112,262,122)+nb(272,128,5)+nb(350,42,6)+nb(60,42,7)+nb(456,70,8)+ld(456,84,456,92)+
+ `<text x="14" y="18" style="font-size:16px">Gemi, enine kesit</text><text x="478" y="18" text-anchor="end" style="font-size:16px">Sahil</text>`+[1,2,3,4,5,6,7,8].map((n,i)=>nb(i<4?22:262,428+i%4*32,n)+`<text id="zs${n}" x="${i<4?44:284}" y="${434+i%4*32}"></text>`).join('')+
  `<circle cx="290" cy="188" r="19" fill="var(--key)"/><text id="zxn" x="290" y="195" text-anchor="middle" style="fill:var(--keyink);font-size:20px"></text><text id="zxk" class="w" x="290" y="243" text-anchor="middle"></text><text id="zxe" x="290" y="270" text-anchor="middle" style="font-size:16px"></text><circle id="zrg" class="rg" r="27"/>`}
 function pumpDraw(){if(!$('zpd'))pumpBuild();const n=PR?PR.n-1:U,z=n<0?START:us[n][4],off=(i,f)=>$(i).style.strokeDashoffset=1-(f||0);
  $('zpl').style.transform=`scaleY(${z.l})`;$('zpw').style.opacity=z.w===0?0:1;off('zps',z.s);off('zpt',z.t);off('zpd',z.d);off('zpj',z.j);
- for(const [i,o,l,nm] of[['zvc',z.c,'zxc','Kargo'],['zvv',z.v,'zxv','Stripping'],['zvm',z.m,'zxm','Manifold']]){$(i).setAttribute('fill',o?'var(--key)':'var(--bg)');$(i).setAttribute('stroke',o?'var(--key)':'var(--ink)');$(l).textContent=nm+': '+(o?'açık':'kapalı')}
- $('zpg').style.display=z.g?'':'none';$('zxg').textContent=z.g?'Gaz: var':'Gaz: yok';$('zxp').textContent=z.p;$('zpi').setAttribute('stroke',z.p==='durdu'?'var(--steel)':'var(--key)');
+ for(const [i,o,l,nm] of[['zvc',z.c,'zs3','Kargo valfi'],['zvv',z.v,'zs5','Stripping valfi'],['zvm',z.m,'zs6','Manifold valfi']]){$(i).setAttribute('fill',o?'var(--key)':'var(--bg)');$(i).setAttribute('stroke',o?'var(--key)':'var(--ink)');$(l).textContent=nm+': '+(o?'açık':'kapalı')}
+ $('zpg').style.display=z.g?'':'none';$('zs7').textContent='Üfleme gazı: '+(z.g?'bağlı':'bağlı değil');$('zs1').textContent='Pompa: '+z.p;$('zs2').textContent='Pipe stack: '+(z.s===1?'dolu':z.s?'boşalıyor':'boş');$('zs4').textContent='Stripping hattı: '+(z.t?'yük var':'boş');$('zs8').textContent='Sahil tankı';$('zpi').setAttribute('stroke',z.p==='durdu'?'var(--steel)':'var(--key)');
  $('zpf').innerHTML=z.f==='up'?'<path class="fl" d="M130 300V70H456V88"/>':z.f==='st'?'<path class="fl" d="M130 262V326M185 326V108H262V80"/>':'';
  $('zxn').textContent=n<0?'?':n+1;$('zxk').textContent=z.k;$('zxe').textContent=z.e;$('zrg').style.display=z.r?'':'none';if(z.r){$('zrg').setAttribute('cx',z.r[0]);$('zrg').setAttribute('cy',z.r[1])}
  const done=PR&&PR.n===6,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
- if(see){const [t,x,w,r]=us[n];$('un').textContent=`Adım ${n+1}/6, bülten ${r}`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${w}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='Tankta az yük kaldı, pompa emişi kaybetmeye başladı. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
+ if(see){const [t,x,w,r]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${w}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='Tankta az yük kaldı, pompa emişi kaybetmeye başladı. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
  $('ub').disabled=!U;$('uf').textContent=U===5?'Baştan başla':'Sonraki adım';
  if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${us[i][4].k.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))}</button>`).join('');
  if(!PR)$('um').textContent=''}
@@ -460,27 +558,36 @@ function practice(){if(PR&&PR.n<6)PR=null;else{const o=[0,1,2,3,4,5];do{for(let 
 function cargo(){const c=$('yc').value,m=+$('ym').value,t=+$('yt').value,v=+$('yv').value,g=m<15?5:10,so=t-m<g,hv=c!=='Z'&&v>=50;
  $('ymo').textContent=m+' °C';$('yto').textContent=t+' °C';$('yvo').textContent=v+' mPa·s';
  $('yr').textContent=so&&hv?'Solidifying ve high-viscosity.':so?'Solidifying.':hv?'High-viscosity.':'İkisi de değil.';
- $('ys').textContent=(t<m?'Yük erime noktasının altında; bu hâlde basılamayabilir. ':`Tahliye sıcaklığı erime noktasının ${t-m} °C üstünde, eşik ${g} °C. `)+(c==='X'?'X kategorisinde bu ayrım prewash usulünü değiştirir; prewash zaten istenir (Reg. 13.6, ayrıntısı Bölüm 3).':c==='Z'?'High-viscosity tanımı Z\'yi kapsamaz ve Reg. 13.7.1.3\'teki prewash yalnızca Y içindir.':so||hv?'Y kategorisinde bu yük için prewash gerekir (Reg. 13.7.1.3). Limandaki zamanını buna göre planla.':'Reg. 13.7.1.3\'e göre prewash gerekmez. Kuzeybatı Avrupa gibi bazı sularda persistent floater kuralını ayrıca kontrol et (Reg. 13.7.1.4, 1 Ocak 2021\'den beri).')}
+ $('ys').textContent=(t<m?'Yük erime noktasının altında; bu hâlde basılamayabilir. ':`Tahliye sıcaklığı erime noktasının ${t-m} °C üstünde, eşik ${g} °C. `)+(c==='X'?'X kategorisinde bu ayrım prewash usulünü değiştirir; prewash zaten istenir (ayrıntısı Bölüm 3).':c==='Z'?'High-viscosity tanımı Z\'yi kapsamaz ve Reg. 13.7.1.3\'teki prewash yalnızca Y içindir.':so||hv?'Y kategorisinde bu yük için prewash gerekir. Limandaki zamanını buna göre planla.':'Reg. 13.7.1.3\'e göre prewash gerekmez. Kuzeybatı Avrupa gibi bazı sularda persistent floater kuralını ayrıca kontrol et (1 Ocak 2021\'den beri).')}
 for(const i of['yc','ym','yt','yv'])$(i).addEventListener('input',cargo);
+/* üfleme gazı: TSG(C) Table 1.1 */
+const GY=[['Toluen',1,1],['Benzen',.005,1],['Ksilen (xylene)',.1,1],['Stiren (styrene monomer)',10,1],['Etilen diklorür (EDC)',4000,1],['Etil alkol',1e5,1],['Metil alkol (metanol)',4e7,1]];
+function gas(){const [n,c]=GY[+$('gy').value||0],X=v=>30+(Math.log10(v)+3)/12*380,acc=c<50,x=X(c),l=X(50),tx=c>=1e6?c/1e6+' milyon':c.toLocaleString('tr-TR');
+ $('gs').innerHTML=`<rect x="30" y="56" width="${l-30}" height="20" fill="var(--res)"/><rect x="${l}" y="56" width="${410-l}" height="20" fill="var(--water)"/><path d="M${l} 46V86" stroke="var(--ink)" stroke-width="4"/>${[1,2,3,4,5].map(i=>`<path d="M${30+i*380/6} 76V84" stroke="var(--steel)" stroke-width="2"/>`).join('')}<text x="${l}" y="108" text-anchor="middle">50 pS/m</text><text x="30" y="108">Kötü</text><text x="410" y="108" text-anchor="end">İyi iletir</text><circle cx="${x}" cy="66" r="11" fill="var(--key)" stroke="var(--ink)" stroke-width="3"/><text x="${Math.max(100,Math.min(330,x))}" y="34" text-anchor="middle" style="font-weight:600">${tx} pS/m</text>`;
+ $('gv').textContent='Yalnızca inert gaz.';$('gw').textContent=acc?`${n} hem static accumulator hem yanıcıdır. İki soruya da "evet" dedin.`:`${n} static accumulator değildir, ama yanıcıdır. İkinci soru seni kurtarmaz; hava yine olmaz.`}
+$('gy').innerHTML=GY.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join('');$('gy').addEventListener('input',gas);gas();
+
 /* sorular */
 const Q=[
 ['Omurgası 2009\'da kızağa konmuş bir kimyasal tankerde, Z kategorisine sertifikalı bir tank için sınır nedir?',['50 L','100 L','75 L','Litre sınırı yoktur'],2,'Reg. 12.3, 1 Ocak 2007 ve sonrası gemilerde X, Y ve Z\'yi ayırmaz; hepsi için 75 L uygulanır.'],
-['Bir tankta test sonucu şöyle: emme noktası 30 L, tank dibi 10 L, pompa dreni 15 L, hat drenleri 25 L. Ortak sistem yok. Sonuç nedir?',['Uygun, noktaların hiçbiri 75 L\'yi geçmiyor','Uygun değil, toplam 80 L','Uygun, yalnızca tanktaki 40 L sayılır','Uygun değil, her nokta için sınır 20 L\'dir'],1,'30 + 10 + 15 + 25 = 80 L. Sınır, tank ile bağlı hattın toplamına uygulanır (Reg. 12.3); pompa ve hat da sayılır.'],
+['Bir tankta test sonucu şöyle: emme noktası 30 L, tank dibi 10 L, pompa dreni 15 L, hat drenleri 25 L. Ortak sistem yok. Sonuç nedir?',['Uygun, noktaların hiçbiri 75 L\'yi geçmiyor','Uygun değil, toplam 80 L','Uygun, yalnızca tanktaki 40 L sayılır','Uygun değil, her nokta için sınır 20 L\'dir'],1,'30 + 10 + 15 + 25 = 80 L. Sınır, tank ile bağlı hattın toplamına uygulanır; pompa ve hat da sayılır.'],
 ['Omurgası 2012\'de konmuş bir gemide test 82 L verdi. Hangisi doğru?',['Kabul edilir, küçük aşımlara tolerans var','Yalnızca Z için kabul edilir','Kaptan onaylarsa kabul edilir','Kabul edilmez, 75 L sınırı aşılmıştır'],3,'Reg. 12.3 sınırı 75 L\'dir ve Appendix 5 bu sınır için tolerans vermez.'],
 ['Reg. 12.3\'teki 75 litre hangi miktarı anlatır?',['Tankta ve bağlı hatta kalan toplam','Yalnızca tank dibinde kalan yük','Yalnızca pompada kalan yük','Gemideki bütün tankların toplamı'],0,'Metin "in the tank and its associated piping" der. Reg. 1.2\'ye göre associated piping, pompa ve filtreleri de kapsar. Sınır tank başınadır.'],
-['Su testinde karşı basınç nerede ve ne kadar olmalıdır?',['Pompa çıkışında, en çok 100 kPa','Kargo tankının tahliye manifoldunda, en az 100 kPa','Emme noktasında, en az 10 kPa','Sahil tankında, tam 100 kPa'],1,'App. 5 par. 3.1.3: kargo tankının tahliye manifoldunda (unloading manifold) 100 kPa\'dan az olmayan karşı basınç.'],
-['Test sırasında geminin duruşu için sınırlar hangisidir?',['Trim başa 3°, list 1°','Trim kıça 1°, list 3°','Trim kıça en fazla 3°, list en fazla 1°','Trim ve list sıfır olmalıdır'],2,'App. 5 par. 3.1.1. Ayrıca trim ve list, emme noktasına elverişli akış sağlamalıdır.'],
+['Su testinde karşı basınç nerede ve ne kadar olmalıdır?',['Pompa çıkışında, en çok 100 kPa','Kargo tankının tahliye manifoldunda, en az 100 kPa','Emme noktasında, en az 10 kPa','Sahil tankında, tam 100 kPa'],1,'Kargo tankının tahliye manifoldunda (unloading manifold) 100 kPa\'dan az olmayan karşı basınç.'],
+['Test sırasında geminin duruşu için sınırlar hangisidir?',['Trim başa 3°, list 1°','Trim kıça 1°, list 3°','Trim kıça en fazla 3°, list en fazla 1°','Trim ve list sıfır olmalıdır'],2,'Trim ve list ayrıca emme noktasına elverişli akış sağlamalıdır.'],
 ['Reg. 12.3\'teki 75 L sınırı hangi gemilere uygulanır?',['2004\'ten sonra teslim edilen gemilere','1 Ocak 2007\'de veya sonrasında inşa edilen, yani omurgası konan gemilere','1 Ocak 2007\'den sonra teslim edilen gemilere','Yalnızca X kategorisi taşıyan gemilere'],1,'Kural 1 Ocak 2007\'de yürürlüğe girdi. Reg. 1.14.1\'e göre inşa tarihi, omurganın konduğu veya inşanın benzer aşamada olduğu tarihtir; teslim tarihi değildir.'],
-['Performans testini kim onaylar ve testte ne kullanılır?',['İdare onaylar, su kullanılır','Terminal onaylar, taşınan yük kullanılır','Kaptan onaylar, su kullanılır','Yük sahibi onaylar, solvent kullanılır'],0,'Reg. 12.5: testler İdare tarafından onaylanır ve test ortamı sudur.'],
-['Üç tank aynı hattı kullanıyor. Ortak hatta kalan su hangi şartla üçe bölünebilir?',['Tanklar aynı hacimdeyse','Her tank ayrı günde test edilirse','Hat her tanktan sonra yıkanırsa','Manual\'da, gruptaki tüm tanklar boşalana kadar pompa veya hattın yıkanmayacağı yazıyorsa'],3,'App. 5 par. 3.2.6. Kısıtlama onaylı Manual\'da yazmalıdır.'],
+['Performans testini kim onaylar ve testte ne kullanılır?',['İdare onaylar, su kullanılır','Terminal onaylar, taşınan yük kullanılır','Kaptan onaylar, su kullanılır','Yük sahibi onaylar, solvent kullanılır'],0,'Testler İdare tarafından onaylanır ve test ortamı sudur.'],
+['Üç tank aynı hattı kullanıyor. Ortak hatta kalan su hangi şartla üçe bölünebilir?',['Tanklar aynı hacimdeyse','Her tank ayrı günde test edilirse','Hat her tanktan sonra yıkanırsa','Manual\'da, gruptaki tüm tanklar boşalana kadar pompa veya hattın yıkanmayacağı yazıyorsa'],3,'Kısıtlama onaylı Manual\'da yazmalıdır.'],
 ['Testten sonra hangi trim ve list kaydedilir?',['En büyük trim ve list','Yalnızca trim','Testte kullanılan en küçük elverişli trim ve list','Yükleme limanındaki trim ve list'],2,'App. 5 par. 3.1.2, "minimum favourable trim and list used during the water test" der.'],
 ['Tankta az yük kaldı. Pompa titriyor ve hidrolik basınç bir yükselip bir düşüyor. İlk ne yaparsın?',['Pompa hızını artırırım','Pompa hızını düşürürüm','Hemen hattı üflerim','Manifold valfini kapatırım'],1,'Pompa emişi kaybediyor. Üretici bülteni bu belirtilerde hızın, yani hidrolik basıncın düşürülmesini ister.'],
 ['Dalgıç pompada pipe stack üflenirken pompa neden dönmeye devam eder?',['Yükü ısıtmak için','Tankın buharını atmak için','Gazı sıkıştırmak için','Dönen çark yükün tanka geri kaçmasını önlediği için'],3,'Dönen çark (impeller) tek yönlü valf gibi çalışır. Dursaydı gaz, borudaki yükü tanka geri iterdi.'],
-['Yükün erime noktası 20 °C, tahliye sıcaklığı 28 °C. Annex II\'ye göre bu yük hangi sınıftadır?',['Solidifying, çünkü fark 10 °C\'den azdır','Non-solidifying, çünkü fark 5 °C\'den fazladır','Non-solidifying, çünkü yük sıvıdır','High-viscosity, çünkü 20 °C\'nin üstündedir'],0,'Reg. 1.15.1: erime noktası 15 °C veya üstündeyse eşik 10 °C\'dir. Fark 8 °C olduğu için solidifying sayılır.'],
-['Y kategorisi bir tank, stripping arızası yüzünden Manual\'a uygun boşaltılamadı. Kural ne ister?',['Yalnızca Cargo Record Book kaydı','Açık denizde seyreltip boşaltmak','Limandan ayrılmadan prewash veya sörveyörün kabul edeceği başka bir önlem','Bir sonraki yükleme limanında yıkama'],2,'Reg. 13.7.1.2. Arıza ayrıca Cargo Record Book madde 11\'e yazılır.']];
+['Yükün erime noktası 20 °C, tahliye sıcaklığı 28 °C. Annex II\'ye göre bu yük hangi sınıftadır?',['Solidifying, çünkü fark 10 °C\'den azdır','Non-solidifying, çünkü fark 5 °C\'den fazladır','Non-solidifying, çünkü yük sıvıdır','High-viscosity, çünkü 20 °C\'nin üstündedir'],0,'Erime noktası 15 °C veya üstündeyse eşik 10 °C\'dir. Fark 8 °C olduğu için solidifying sayılır.'],
+['Y kategorisi bir tank, stripping arızası yüzünden Manual\'a uygun boşaltılamadı. Kural ne ister?',['Yalnızca Cargo Record Book kaydı','Açık denizde seyreltip boşaltmak','Limandan ayrılmadan prewash veya sörveyörün kabul edeceği başka bir önlem','Bir sonraki yükleme limanında yıkama'],2,'Arıza ayrıca Cargo Record Book madde 11\'e yazılır.'],
+['Metanolün iletkenliği çok yüksektir, yani static accumulator değildir. Metanol hattını basınçlı havayla üfleyebilir misin?',['Evet, elektrik yükü birikmez','Evet, terminal isterse','Hayır, yanıcı olduğu için inert gaz kullanılır','Hayır, hat hiç üflenmez'],2,'TSG(C) 6.7.16 iki koşuldan birini yeterli görür: yanıcı veya static accumulator. Metanol yanıcıdır.'],
+['Bitkisel yağ tankında sweeping sürüyor. Havalandırma çalışıyor, oksijen %20,6 okunuyor. Ne yaparsın?',['Herkesi çıkarırım, havalandırmayla %21 sağlanmadan kimse girmez','İşi hızlandırıp bitiririm','Filtreli maske taktırıp devam ederim','Yalnızca kötü hissedeni çıkarırım'],0,'Oksijen %21\'in altına düşerse tank boşaltılır. Yağ bozunurken oksijeni tüketir, H₂S ve CO çıkarabilir.']];
 const O=[
-['Denetçi soruyor: "2010 yapımı geminizde 75 litre neyi kapsıyor ve bu değeri bana nerede gösterirsiniz?" Cevabını kendi cümlelerinle yaz.',['Tankı ve bağlı hattı (pompa ve filtre dahil) birlikte söyledim','Sınırın tank başına olduğunu söyledim','Manual\'daki stripping quantity değerini (Table 2) gösterdim'],'Örnek cevap: 75 litre, X, Y veya Z taşımaya sertifikalı her bir tankta ve ona bağlı hatta kalabilecek toplam artıktır. Bağlı hat, emme noktasından sahil bağlantısına kadar açık bağlantıdaki boru, pompa ve filtreleri kapsar. Su testinde ölçülen değer P&A Manual\'da, Table 2\'nin stripping quantity sütununda tank tank yazar. (Reg. 12.3, Reg. 1.2, App. 5 par. 1.2.1, App. 4)'],
-['Su testinin beş adımını sırasıyla anlat ve suyun hangi dört noktadan toplandığını yaz.',['Beş adımı doğru sırayla yazdım','Dört toplama noktasını yazdım','Toplam hacmin stripping quantity olduğunu söyledim'],'Örnek cevap: Tank ve hat temizlenir, girişin emniyetli olduğu doğrulanır. Tank, normal tahliye sonu usulüne yetecek kadar suyla doldurulur. Su, önerilen usulle basılır ve süzdürülür. Kalan su emme noktası ve çevresinden, dipteki hapsolmuş yerlerden, pompanın alt dreninden ve manifold vanasına kadar hat drenlerinden kalibre kaba alınır. Toplam hacim tankın stripping quantity değeridir. (App. 5 par. 3.2.1–3.2.5)'],
+['Denetçi soruyor: "2010 yapımı geminizde 75 litre neyi kapsıyor ve bu değeri bana nerede gösterirsiniz?" Cevabını kendi cümlelerinle yaz.',['Tankı ve bağlı hattı (pompa ve filtre dahil) birlikte söyledim','Sınırın tank başına olduğunu söyledim','Manual\'daki stripping quantity değerini (Table 2) gösterdim'],'Örnek cevap: 75 litre, X, Y veya Z taşımaya sertifikalı her bir tankta ve ona bağlı hatta kalabilecek toplam artıktır. Bağlı hat, emme noktasından sahil bağlantısına kadar açık bağlantıdaki boru, pompa ve filtreleri kapsar. Su testinde ölçülen değer P&A Manual\'da, Table 2\'nin stripping quantity sütununda tank tank yazar.'],
+['Su testinin beş adımını sırasıyla anlat ve suyun hangi dört noktadan toplandığını yaz.',['Beş adımı doğru sırayla yazdım','Dört toplama noktasını yazdım','Toplam hacmin stripping quantity olduğunu söyledim'],'Örnek cevap: Tank ve hat temizlenir, girişin emniyetli olduğu doğrulanır. Tank, normal tahliye sonu usulüne yetecek kadar suyla doldurulur. Su, önerilen usulle basılır ve süzdürülür. Kalan su emme noktası ve çevresinden, dipteki hapsolmuş yerlerden, pompanın alt dreninden ve manifold valfine kadar hat drenlerinden kalibre kaba alınır. Toplam hacim tankın stripping quantity değeridir.'],
 ['Senaryo: Stripping valfinin yanında bir gemici yığıldı, çevrede keskin koku var. Sen vardiya zabitisin. Ne yaparsın, ne yapmazsın?',['Yanına solunum cihazı olmadan gitmem ve kimseyi göndermem dedim','Alarm verip kaptana haber verdim, BA\'lı kurtarma ekibi istedim','Yük ve üfleme işini durdurup terminale bildirdim'],'Örnek cevap: Önce koşup yanına gitmem, çünkü onu yere seren hava beni de serebilir. Alarm veririm; kaptana yeri, yükün adını ve gaz şüphesini bildiririm. Pompayı ve üflemeyi durdurtup terminale haber veririm. Kurtarmayı solunum cihazı (BA) takan ekip yapar; yükün SDS\'i sağlık ekibi için hazırlanır. 2009 Teesside kazasında yardıma BA\'sız giden ikinci kaptan da etkilenmişti.']];
 const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
 const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
@@ -490,7 +597,7 @@ const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
 function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
  $('score').textContent=`${s}/${m}`;plan();
  $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet; Bölüm 3\'e, prewash konusuna geçebilirsin.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
-const SEC=['sinirlar','sinirlar','toplam','sinirlar','kosullar','kosullar','sinirlar','test','toplam','kosullar','ters','adim','yuk','ters'],open=new Set;
+const SEC=['sinirlar','sinirlar','toplam','sinirlar','kosullar','kosullar','sinirlar','test','toplam','kosullar','ters','adim','yuk','ters','gaz','sweeping'],open=new Set;
 function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
 function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
 const fillO=i=>{$('o'+i).value=typeof oq(i).t==='string'?oq(i).t:''};
@@ -533,7 +640,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
  else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
  else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
- else if(d.u)pick(+d.u);else if(b.id==='up')practice();
+ else if(d.u)pick(+d.u);else if(b.id==='up')practice();else if(b.id==='tgo'||b.id==='tgx'){const g=b.id==='tgo';S.tr=g?2:-1.5;S.li=g?.8:-1.5;$('tr').value=S.tr;$('li').value=S.li;cond();save();return}
  else if(b.id==='uf'){U=(U+1)%6;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
  else if(b.id==='exc')exCheck();else if(b.id==='exn')exNew();
  else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
@@ -547,5 +654,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
 if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }</script></body></html>

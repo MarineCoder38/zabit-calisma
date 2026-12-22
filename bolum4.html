@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Deniz deşarjı</title>
+<meta name="claude:search" content="Turkish interactive study chapter on discharging chemical tanker washings into the sea under MARPOL Annex II. The reader moves a ship over a seabed section, checks speed, distance and depth, sizes the underwater outlet, runs a six-decision voyage scenario and answers scored questions. Also: exam prep app, discharge time calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b45">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}b{font-weight:600}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+section:nth-of-type(even){background:var(--panel)}
+section:nth-of-type(even) .tool{background:var(--bg)}
+header{background:var(--band);color:#fff;color-scheme:dark}
+header p{color:#dcebed}
+.where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
+svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
+.tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
+label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:0 0 6px;accent-color:var(--key)}
+select,textarea,input[type=text]{font:16px Barlow,"Segoe UI",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:4px 0 12px}
+textarea{min-height:96px}
+button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border:1px solid var(--key);background:transparent;color:var(--key);border-radius:4px;cursor:pointer}
+button.main{background:var(--key);color:var(--keyink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--res);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:var(--key)}
+.num{font-size:clamp(46px,7vw,72px);line-height:1}
+.bar{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);margin:30px 0 10px}
+header .bar{background:#062229}
+.bar i{display:block;height:100%;background:var(--res);max-width:100%}.bar em{position:absolute;top:-24px;bottom:-5px;border-left:3px solid currentColor;padding-left:5px;font:600 14px/18px Barlow,sans-serif;white-space:nowrap}
+.bar em.l{border-left:0;border-right:3px solid;padding:0 5px 0 0;transform:translateX(-100%)}
+.verdict{font-weight:600}
+.src{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:600;padding-right:18px}dt span{display:block;font-weight:400;color:var(--soft);font-size:15px}dd{max-width:none}
+ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px}.when div{border-top:8px solid var(--line);padding:12px 12px 0 0}.when .on{border-color:var(--res)}.when b{display:block;font-size:20px}
+.cond{list-style:none;padding:0}.cond li{padding-left:92px;position:relative}.cond li::before{content:attr(data-s);position:absolute;left:0;font-weight:600}
+.cond li.no,.no{color:var(--res)}
+.q{border-top:1px solid var(--line);padding:22px 0;max-width:860px!important;margin:0!important}
+.q p{font-weight:600}.q .ans{display:grid;gap:8px}.q .ans button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);background:var(--bg)}
+.q .ans button.ok{border:3px solid var(--key);font-weight:600}.q .ans button.bad{text-decoration:line-through;color:var(--soft)}
+.q .fb{margin-top:12px}.q .fb p{font-weight:400}
+.next{border-top:3px solid var(--key);padding-top:14px;margin-top:32px!important;font-size:19px;max-width:none}.next a{font-weight:600}
+details{border:1px solid var(--line);border-radius:4px;margin:20px 0}summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:44px}details p{padding:0 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cards details{margin:0}.k{color:var(--res)}
+.logic{padding-left:18px;font-style:normal;color:var(--soft)}.logic b{color:var(--ink)}
+.chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:20px 0}.chain li{position:relative;background:var(--panel);padding:16px;margin:0;border-top:8px solid var(--res)}.chain li:nth-child(2){border-top-color:var(--water)}.chain li:nth-child(3){border-top-color:var(--key)}.chain b{display:block;font-size:19px}.chain li+li::before{content:"→";position:absolute;left:-22px;top:18px;font-weight:600}
+.pts{float:right;margin-left:12px;font-weight:600;color:var(--key)}
+a{color:var(--key)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.chain li+li::before{content:"↓";left:16px;top:-34px}.cond li{padding-left:0}.cond li::before{position:static;display:block}}
+#wash text{font-size:18px}#wash .w{font:600 32px BarlowC,"Arial Narrow",sans-serif}#wash .fl{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 15;stroke-linecap:round}#wash .rg{fill:none;stroke:var(--hi);stroke-width:5}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#wash .lq{transition:stroke-dashoffset 1.4s ease-in-out,transform 1.2s ease-in-out}#wash .fl{animation:fl .7s linear infinite}#wash .rg{animation:rg 1.2s ease-in-out infinite alternate}}
+@keyframes fl{to{stroke-dashoffset:-18}}@keyframes rg{to{stroke-width:2}}
+.row{grid-template-columns:9em minmax(0,1fr)}.row dt,.row dd{padding:8px 0!important;border-bottom:1px solid var(--line)!important}.gates{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 18px!important}
+.gates li{margin:0;border-top:8px solid var(--line);padding:12px 8px 0 0;max-width:none}.gates b{display:block}.gates span{display:block;font:600 24px/1.2 BarlowC,"Arial Narrow",sans-serif;margin:6px 0}.gates small{color:var(--soft);font-size:15px}
+.gates .on{border-color:var(--res)}.gates .on span{color:var(--res)}.gates .off{opacity:.55}.gates .off span{font-size:18px}
+.kb{margin:6px 0 18px}.kb div{display:grid;grid-template-columns:5em 1fr 3em;gap:10px;align-items:center;min-height:30px}.kb i{display:block;height:16px;background:var(--line)}.kb em{font-style:normal;text-align:right}.kb .on{font-weight:600}.kb .on i{background:var(--water)}
+sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top:18px}
+@media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
+@keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.gates .good{border-color:var(--key)}.gates .good span{color:var(--key)}#wash #zp{transition:none}
+.tw{overflow-x:auto;margin:14px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-weight:600}
+.leg{margin-top:12px;font-size:16px}.leg li{margin-bottom:4px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.docs button{min-height:64px;border-width:1px 1px 1px 8px}.page{border-left:8px solid var(--key);padding:10px 16px;margin:12px 0 16px;background:var(--panel)}
+#gorev .tool .q{max-width:none!important}#gm{margin-top:14px}
+@media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.docs button{padding:9px 10px}}
+</style></head><body>
+
+<header>
+<p class="where">Hafta 5: Annex II artıkları &nbsp;/&nbsp; Deniz deşarjı &nbsp;/&nbsp; Bölüm 4/6</p>
+<div class="two">
+<div><h1>Şimdi denize basabilir miyim?</h1>
+<p>Tank yıkandı, su hazır bekliyor. Bu suyu denize vermeye <b>deniz deşarjı</b> (discharge into the sea) denir. Annex II izin verir, ama gemi doğru yerde, doğru hızda ve doğru çıkıştan basıyorsa.</p>
+<p>Çizimin altındaki sürgüyle gemiyi kıyıdan uzaklaştır, hızı ve suyu değiştir. Dört kapının hepsi uygun olunca basabilirsin.</p>
+<p id="due" class="verdict" hidden></p></div>
+<div><div class="r"><label for="sv">Hız</label><output id="svo"></output></div><input type="range" id="sv" min="0" max="16" step="0.5" value="12">
+<label for="sw">Basılacak su</label><select id="sw"></select>
+<label for="sa">Bölge</label><select id="sa"><option value="0">Kutup suları dışında</option><option value="1">Antarctic area (60° güneyin güneyi)</option><option value="2">Arctic waters</option></select></div>
+</div>
+<svg id="sea" viewBox="0 0 480 270" role="img" aria-label="Kıyıdan açığa deniz tabanı kesiti, 12 deniz mili ve 25 metre sınırları" style="max-width:820px;margin-top:10px"></svg>
+<div style="max-width:820px;margin:8px auto 0"><div class="r"><label for="sx">Gemiyi sağa sürükle: geminin yeri</label><output id="sxo"></output></div><input type="range" id="sx" min="1" max="36" step="0.5" value="8"></div>
+<ol class="gates" id="gates"></ol>
+<p class="verdict" id="dv" aria-live="polite" style="font-size:22px"></p><p id="dw"></p>
+<p class="src" style="color:#a5babf">Deniz tabanı ve gemi temsilîdir. Dikey ölçek büyütülmüştür.</p>
+</header>
+
+<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden izin var?</a><a href="#sartlar">Dört şart</a><a href="#cikis">Su altı çıkışı</a><a href="#hangisu">Hangi su, hangi şart?</a><a href="#ppm">1 ppm ballast</a><a href="#hava">Havalandırma</a><a href="#yasak">Yasak bölgeler</a><a href="#zaman">Yetişir mi?</a><a href="#uygulama">Gemide sıra</a><a href="#gorev">Görev: sen karar ver</a><a href="#ters">Ters giderse</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+
+<section id="neden">
+<h2>Zararlı bir maddenin suyunu denize vermeye neden izin var?</h2>
+<p>Bölüm 2'de tankı en fazla 75 litre artık kalacak kadar boşalttık. Bölüm 3'te en zararlı ve en yapışkan yüklerin artığını prewash ile sahile verdik. Geriye az miktarda artık içeren çok su kaldı. Kural, işte bu suyun denizde güvenle dağılabileceği şartları yazar.</p>
+<p>Ama başlangıç noktası izin değil, yasaktır. <b>Reg. 13.1.1</b>: Category X, Y veya Z artığının, bu artığı içeren ballast'ın, tank yıkama suyunun ve başka karışımların denize verilmesi yasaktır; ancak Annex II'nin bütün şartlarına uyulursa verilebilir. Tek bir şart eksikse yasak geri gelir.</p>
+<p><b>Reg. 13.1.2</b> bir ön şart daha koyar: prewash'tan veya deşarjdan önce tank, P&amp;A Manual'daki usulle azami ölçüde boşaltılmış olmalıdır. <b>P&amp;A Manual</b> (Procedures and Arrangements Manual), geminin İdare tarafından onaylanmış Annex II usul kitabıdır.</p>
+<p class="logic"><b>Mantığı:</b> Denizin kaldırabileceği şey, çok suya karışmış az artıktır. Tankı iyi boşaltmadan yıkarsan aynı şartlarla çok daha fazla yükü denize verirsin. Bu yüzden stripping, deniz deşarjının ilk adımıdır.</p>
+<p class="next">Demek ki izin şartlara bağlı. <a href="#sartlar">Bu şartlar kaç tane ve her biri neyi koruyor?</a></p>
+</section>
+
+<section id="sartlar">
+<h2>Dört şart neyi koruyor?</h2>
+<p>Hepsi <b>Reg. 13.2.1</b>'dedir ve <b>aynı anda</b> sağlanmalıdır. Bugünkü hâli 1 Ocak 2007'de yürürlüğe girdi.</p>
+<dl>
+<dt id="t-enroute">Yol alırken, en az 7 knot<span>En route</span></dt><dd>Knot, saatte bir deniz milidir. Kendi makinesi olmayan gemide sınır 4 knot'tur. <b>En route</b>, geminin seferde olması ve rotasının suyu makul ve mümkün olan en geniş alana yayacak şekilde olmasıdır. Bir noktada daire çizerek basmak buna uymaz.<br><b>Mantığı:</b> Hız arttıkça aynı su daha uzun bir yola dağılır, pervane de karıştırır.</dd>
+<dt id="t-outlet">Su hattının altından, su altı çıkışından<span>Underwater discharge outlet</span></dt><dd>Debi, bu çıkışın tasarlandığı en yüksek debiyi geçemez.<br><b>Mantığı:</b> Yüzeye veya bordadan dökülen karışım yüzeyde kalabilir. Altından verilen karışım gemi boyunca pervaneye gider.</dd>
+<dt id="t-12nm">En yakın karadan en az 12 deniz mili<span>Nearest land</span></dt><dd>Mesafe gördüğün kıyıdan değil, <b>baseline</b>'dan ölçülür. Baseline, karasularının ölçülmeye başladığı çizgidir ve adaların dışından geçebilir. Avustralya'nın kuzeydoğusunda ise kural kendi koordinatlarını verir; orada çizgi kıyıdan çok açıktadır.<br><b>Mantığı:</b> Kıyıdaki yaşam, balıkçılık ve plajlar korunur.</dd>
+<dt id="t-25m">En az 25 m derinlik<span>Depth of water</span></dt><dd>Derinlik, <b>haritada yazan derinliktir</b> (charted depth). İskandilin o an gösterdiği değer değildir.<br><b>Mantığı:</b> Sığ suda karışım dağılacak yer bulamaz, dibe ulaşır.</dd></dl>
+<details><summary>Önce sen düşün: Yukarıdaki çizimde gemi 26 milde. Karadan çok uzak ama basamıyor. Neden?</summary><p>Orada bir sığlık var ve harita derinliği 25 m'nin altında. Mesafe tek başına yetmez. Sürgüyü 26'ya getir ve derinlik kapısına bak.</p></details>
+<h3>Hız suya göre mi, yere göre mi?</h3>
+<p>Annex II metni bunu yazmaz. Akıntı varsa iki değer farklı çıkar. Güvenli yol, ikisinin de 7 knot'un üstünde olduğu bir hız seçmektir. Bu bir pratik öneridir, kural değildir; şirketinin usulünde farklı yazabilir.</p>
+<p class="next">Üç şartı köprüden okuyabilirsin. İkinci şart ise geminin karinasındaki bir deliğe bağlı. <a href="#cikis">O delik neden öyle bir yerde ve neden belirli bir çapta?</a></p>
+</section>
+
+<section id="cikis">
+<h2>Su altı çıkışı neden belirli bir çapta olmalı?</h2>
+<p>Gemi giderken gövdesine yapışık ince bir su tabakasını da yanında sürükler. Bu tabakaya <b>boundary layer</b> (sınır tabakası) denir. Kural, karışımın bu tabakayı <b>delip geçmemesini</b> ister.</p>
+<p><b>Aklında bahçe hortumu gibi kalsın:</b> Hortumun ucunu parmağınla daraltırsan aynı su uzağa fışkırır. Parmağını çekersen yakına, yavaşça dökülür. Biz ikincisini istiyoruz: karışım gövdeden uzağa fışkırmasın.</p>
+<p class="logic"><b>Mantığı:</b> Tabakanın içinde kalan karışım gövde boyunca kıça gider ve pervanede çok suyla karışır. Dar delikten hızlı çıkan su ise tabakayı deler ve pervaneye uğramadan arkada kalır. Bu yüzden aynı debi için delik yeterince geniş olmalıdır.</p>
+<div class="two"><div>
+<p>Su gövdeye dik çıkıyorsa en küçük çap şudur:</p>
+<p class="num" style="font-size:44px">d = Q<sub>d</sub> / (5 × L<sub>d</sub>)</p>
+<ul><li><b>d</b>: çıkışın en küçük çapı, metre (m)</li><li><b>Q<sub>d</sub></b>: bu çıkıştan basılacak en yüksek debi, saatte metreküp (m³/h)</li><li><b>L<sub>d</sub></b>: baş kaimeden (forward perpendicular) çıkışa kadar mesafe, metre (m)</li></ul>
+<p>Formül bu birimlerle kurulmuştur; debiyi başka birimle yazarsan sonuç yanlış çıkar. Su gövdeye açılı çıkıyorsa Q<sub>d</sub> yerine debinin yalnızca gövdeye dik bileşeni yazılır.</p></div>
+<div class="tool"><p><b>Gemiye yandan bakıyorsun.</b> Tabaka ve çıkış, görünsün diye çok büyütüldü.</p>
+<svg id="bl" viewBox="0 0 480 302" role="img" aria-label="Gemiye yandan bakış: su altı çıkışı, sınır tabakası, basılan karışım ve pervane"></svg>
+<ol class="leg"><li><b>Su altı çıkışı:</b> suyun gemiden çıktığı delik.</li><li><b>Sınır tabakası:</b> gövdeyle birlikte sürüklenen su, koyu mavi bant. Kıça doğru kalınlaşması kuralda yazmaz; akışkanlar mekaniğinin genel sonucudur.</li><li><b>Basılan karışım:</b> turuncu. Mavi bandın içinde kalmalı.</li><li><b>Pervane:</b> karışımı çok suyla burada karıştırır.</li></ol>
+<div class="btns"><button id="blo">Uygun örnek</button><button id="blx">Uygun olmayan örnek</button></div>
+<div class="r"><label for="cq">Debi Q<sub>d</sub></label><output id="cqo"></output></div><input type="range" id="cq" min="40" max="300" step="10" value="150">
+<div class="r"><label for="cl">Baştan mesafe L<sub>d</sub></label><output id="clo"></output></div><input type="range" id="cl" min="40" max="160" step="10" value="100">
+<div class="r"><label for="cd">Çıkış çapı d</label><output id="cdo"></output></div><input type="range" id="cd" min="0.1" max="0.6" step="0.02" value="0.3">
+<p class="verdict" id="cv" aria-live="polite"></p></div></div>
+<h3>Sürgüler sana ne anlatıyor?</h3>
+<ul><li><b>Debiyi artırırsan</b> su daha hızlı çıkar ve tabakayı delmeye yaklaşır.</li><li><b>Çıkış baştan uzaklaşırsa</b> orada tabaka daha kalındır, karışım içinde daha kolay kalır.</li><li><b>Çapı büyütürsen</b> aynı su daha yavaş çıkar ve gövdeye yakın kalır.</li></ul>
+<p>Gemide çap ve yer değişmez. Senin elindeki tek sürgü <b>debidir</b>.</p>
+<h3>Çözümlü örnek</h3>
+<p>Çıkış baştan 90 m geride, istenen en yüksek debi 180 m³/h. d = 180 / (5 × 90) = 180 / 450 = <b>0,40 m</b>. Çap en az 40 cm olmalıdır.</p>
+<p>Gemide soru tersinden de sorulabilir: çap bellidir, debi aranır. O zaman Q<sub>d</sub> = 5 × L<sub>d</sub> × d. Çap 0,30 m, mesafe 100 m ise Q<sub>d</sub> = 5 × 100 × 0,30 = <b>150 m³/h</b>. Yine de hesabı sen yapmazsın; onaylı değeri P&amp;A Manual'dan okursun.</p>
+<h3>Çıkış nerede durur, her gemide var mı?</h3>
+<p>Çıkış yük bölgesinde, <b>turn of the bilge</b> (sintine dönümü, yani bordanın dibe kıvrıldığı yer) yakınındadır ve basılan karışım geminin deniz suyu alıcılarına geri girmeyecek yerdedir. X, Y veya Z taşımaya sertifikalı gemide zorunludur. İstisna: 1 Ocak 2007'den önce yapılmış gemide <b>yalnızca Z</b> için zorunlu değildir. Hız, mesafe ve derinlik o gemide de geçerlidir.</p>
+<p class="next">Kapıların hepsini tanıyorsun. Ama her su dört kapıdan da geçmek zorunda değil, bazısı ise hiç geçemez. <a href="#hangisu">Elindeki suyun hangisi olduğunu nasıl anlarsın?</a></p>
+</section>
+
+<section id="hangisu">
+<h2>Hangi su, hangi şarta bağlı?</h2>
+<p>P&amp;A Manual bu ayrımı Addendum A'daki akış şemasıyla yapar. Her yol bir <b>CDP</b> numarasına çıkar: Cleaning and Disposal Procedure, yani temizlik ve bertaraf usulü. Kendi Manual'ında yalnızca senin gemine uyan yollar yazar.</p>
+<div class="tw"><table><thead><tr><th>Artık</th><th>Yol</th><th>Sonra denizde</th></tr></thead><tbody>
+<tr><td>Category X</td><td><b>1(a)</b> limanda prewash, suyu alım tesisine</td><td>Tanka sonradan konan su, dört şartla</td></tr>
+<tr><td>Y, high-viscosity veya solidifying</td><td><b>1(a)</b> aynı yol</td><td>Dört şartla</td></tr>
+<tr><td>Aynı Y yükü, tanka ballast alınacak</td><td><b>1(b)</b> prewash + ek yıkama</td><td>1 ppm altı ballast: yalnızca 12 deniz mili ve 25 m</td></tr>
+<tr><td>Diğer Y ve Z, Manual'a uygun boşaltılmış</td><td><b>2(a)</b> prewash yok</td><td>Normal tank yıkama suyu, dört şartla</td></tr>
+<tr><td>Z, 2007 öncesi gemi</td><td><b>2(b)</b></td><td>Su altı çıkışı aranmaz, diğer üçü aranır</td></tr>
+<tr><td>Buharlaşarak temizlenebilen yük</td><td><b>3</b> onaylı havalandırma</td><td>Sonradan konan su temiz sayılır, şart yok</td></tr>
+<tr><td>OS</td><td>Yol yok</td><td>Annex II şart koymaz</td></tr></tbody></table></div>
+<p>İki ek satır akış şemasında açıkça yazmaz, ama kuralda vardır. Y veya Z tankı <b>Manual'a uygun boşaltılmadıysa</b> prewash gerekir. Belirli Avrupa sularında <b>persistent floater</b> (suda yüzen, dağılmayan) Y yükleri de prewash ister (1 Ocak 2021'den beri). İkisi de Bölüm 3'ün konusuydu.</p>
+<p><b>Prewash suyu (slop) hiçbir satırda denize gitmez.</b> Yeri alım tesisidir. Karıştırılan nokta budur: denize verilebilen, prewash'ın suyu değil, tank boşaldıktan <b>sonra</b> konan sudur.</p>
+<h3>İki tankın suyunu aynı slop tank'ta toplarsam?</h3>
+<p>Toplayabilirsin; Annex II ayrı slop tank zorunlu tutmaz ve yük tankı slop tank olarak kullanılabilir. Ama önce karışabileceklerini doğrula. TSG(C) 8.7.2, Annex I (petrol) ile Annex II suyunu ve birbiriyle uyumsuz (incompatible) yüklerin suyunu karıştırmamayı ister. Birkaç günden uzun beklerse tepkime ve yanıcı buhar için tankı izlersin.</p>
+<p class="logic"><b>Mantığı:</b> Karışımda en sıkı şart geçerli olur. Prewash suyunun alım tesisine verilmesi zorunludur. Slop tank'ta başka suya karışırsa onu artık ayıramazsın; bütün karışım alım tesisine gider.</p>
+<details><summary>Önce sen düşün: Tankı su yerine solvent ile yıkadım. Hangi kural geçerli?</summary><p>Yıkama sıvısının kendisi yük olsaydı hangi ek uygulanacaktıysa o ek geçerlidir: petrol esaslıysa Annex I, kimyasalsa Annex II. Bu usul Manual'da yazılı ve onaylı olmalıdır. Suya az miktarda deterjan katarsan önceki yükün şartları sürer; ama deterjanda Category X bileşen bulunamaz. Tek istisna, kolay biyobozunan ve toplamı %10'un altında olan bileşenlerdir.</p></details>
+<p class="next">Tabloda bir satır tuhaf duruyor: ballast için hız ve su altı çıkışı aranmıyor. <a href="#ppm">1 ppm'i gemide kimse ölçmezken bunu nasıl biliyoruz?</a></p>
+</section>
+
+<section id="ppm">
+<h2>1 ppm altını ölçmeden nasıl kanıtlarsın?</h2>
+<p><b>ppm</b> burada ml/m³ demektir: 1000 m³ suda 1 litre. Kural sonucu ölçmeni istemez, <b>usulü tamamlamanı</b> ister. Reg. 13.7.2.2'ye göre şu ikisi yapıldıysa gereken temizliğe ulaşılmıştır:</p>
+<ol><li>Appendix 6'ya uygun <b>prewash</b>,</li><li>ardından <b>ek yıkama</b>. 1 Temmuz 1994'te veya sonra yapılmış gemide su miktarı, prewash formülünde <b>k = 1,0</b> alınarak bulunandan az olamaz. Daha eski gemide makinenin tam bir çevrimi yeterlidir.</li></ol>
+<p>Prewash su formülünü ve k katsayısını <a href="bolum3.html#su">Bölüm 3</a>'te gördün.</p>
+<p>Bu tanka alınan ballast için debi, hız ve çıkış yeri aranmaz. <b>12 deniz mili ve 25 m ise kalır.</b> Segregated ballast (yükle hiç teması olmayan ayrı tankların suyu) ve clean ballast için Annex II hiç şart koymaz. Ballast suyunun canlı taşıma yönü ise BWM Sözleşmesi'nin işidir; onu Hafta 10'da göreceğiz.</p>
+<p class="logic"><b>Mantığı:</b> Gemi laboratuvar değildir. Suyun miktarı ve yıkama kaydı, numuneden daha kolay denetlenir. Bu yüzden Cargo Record Book kaydı burada kanıtın kendisidir.</p>
+<p class="next">Suyla temizlemenin yolunu bitirdik. <a href="#hava">Peki yük kendiliğinden uçuyorsa suya hiç gerek var mı?</a></p>
+</section>
+
+<section id="hava">
+<h2>Artığı suyla değil, havayla çıkarabilir miyim?</h2>
+<p>Evet, yük yeterince uçucuysa. <b>Appendix 7</b>: 20 °C'deki <b>buhar basıncı</b> (vapour pressure, sıvının buharlaşma eğilimi) <b>5 kPa'dan büyük</b> maddelerin artığı havalandırmayla çıkarılabilir. Usul İdare tarafından onaylı olmalı ve Manual'ın Addendum C'sinde yazmalıdır.</p>
+<p>Kazancı şudur: iş doğru bitince tanka konan su <b>temiz</b> sayılır ve deniz deşarjı şartlarına bağlı olmaz. Kaptanın isteğiyle liman devleti prewash muafiyeti de verebilir.</p>
+<ol><li>Hatları süzdür, kalan sıvıyı havalandırma donanımıyla çıkar.</li><li>List ve trim'i mümkün olan en aza indir. <span class="src">Sıvı bir köşede birikmesin, yayılıp buharlaşsın.</span></li><li>Hava jeti tank dibine ulaşan bir fan kullan. Yeterliliği Appendix 7'deki Figure 7-1 eğrisinden, tank yüksekliğiyle karşılaştırarak bulunur.</li><li>Fanı kuyuya (sump) veya emişe en yakın açıklığa koy.</li><li>Jeti kuyuya yönelt, tank içindeki yapı elemanlarına çarptırma.</li><li>Tankta gözle görülür sıvı kalmayana kadar sürdür ve bunu <b>doğrula</b>.</li></ol>
+<p>Stripping sırasında trim'i büyütüyorduk, burada küçültüyoruz. İkisi çelişmez: önce sıvıyı emişe toplarsın, sonra kalanı yayıp uçurursun.</p>
+<h3 id="hava-uygun">Uçucu her yükte havalandırma yeter mi?</h3>
+<p>Hayır. Tek maddeli yük uçup bitebilir, ama <b>karışım</b> (mixture) öyle davranmaz. Tuzlu suyu düşün: su uçar, tuz tabakta kalır. Yükte buhar basıncı farklı maddeler varsa hafif olan uçar, ağır olan tankta kalır ve daha zor çıkar. Tank temizliği kılavuzu bu yüzden karışımı havalandırmayla temizlemeyi önermez.</p>
+<p><b>Epoxy kaplı tankta sıra da önemlidir.</b> Epoxy, bazı solvent türü yükleri emip yumuşar. Bu yükü iyice havalandırmadan suyla, özellikle sıcak suyla yıkarsan kaplama ciddi zarar görebilir. Kaç saat havalandıracağını kaplama üreticisinin talimatından oku.</p>
+<p class="logic"><b>Mantığı:</b> Birinci durumda soru "yük tek madde mi?", ikincisinde "tankın duvarı ne?" olur. Fanı açmadan önce ikisine de bak.</p>
+<h3>Buhar nereye gidiyor?</h3>
+<p>Denize gitmeyen artık havaya gider ve güverteden geçer. TSG(C) 8.11.1'e göre çıkıştaki yanıcı buhar <b>LFL'nin %30'una</b> inmeden güverte seviyesinden çıkış açılmaz; zehirli yükte ayrıca sağlık açısından tehlikeli düzeyin altına inmelidir. <b>LFL</b> (lower flammable limit), havadaki buharın tutuşabileceği en düşük orandır. Elektrikli taşınabilir fan kullanılmaz, taşınabilir fan gemi gövdesine elektriksel olarak bağlanır. Rüzgâr buharı yaşam mahalline götürüyorsa iş durur. Gaz tahliyesinin ayrıntısı Hafta 7'dedir.</p>
+<p><b>Bir uyarı:</b> TSG(C) 8.10 bu usule örnek olarak toluene'ü verir. Oysa ABD Çevre Koruma Ajansı (EPA) toluene için 25 °C'de 28,4 mmHg, yani yaklaşık 3,8 kPa verir. 20 °C'de bu daha da düşüktür. Yani toluene 5 kPa eşiğinin altında kalır. Örneğe değil, yükün SDS'indeki (güvenlik bilgi formu) değere ve kendi Manual'ına bak.</p>
+<p class="next">Dört şart da, istisnalar da tamam. <a href="#yasak">Bütün kapılar uygunken bile basamayacağın bir yer var mı?</a></p>
+</section>
+
+<section id="yasak">
+<h2>Nerede hiç basamam, ne zaman şartlar aranmaz?</h2>
+<div class="two"><div class="tool"><h3 style="margin-top:0">Tam yasak: iki kutup</h3>
+<p><b>Antarctic area</b>, 60° güney enleminin güneyidir. NLS veya NLS içeren her karışım yasaktır.</p>
+<p><b>Arctic waters</b> için aynı yasak Polar Code'dan gelir (1 Ocak 2017'den beri). Sınırı tek bir enlem değildir, Reg. 21.2'deki noktalarla çizilir.</p>
+<p>Bu yüzden kutup seferinden önce slop kapasiteni hesaplarsın: su gemide kalacaktır.</p></div>
+<div class="tool"><h3 style="margin-top:0">Şart aranmaz: üç istisna</h3>
+<p><b>Reg. 3</b> yalnızca şunları ayırır:</p>
+<ul><li>Geminin emniyeti veya denizde can kurtarmak için <b>gerekli</b> deşarj.</li><li>Gemi veya donanım hasarından doğan deşarj. Hasardan sonra bütün makul önlemler alınmış olmalı; kasıt veya bilerek umursamazlık olmamalıdır.</li><li>Kirlilikle mücadele için İdarenin ve o sulardaki hükûmetin onayladığı deşarj.</li></ul>
+<p>Hepsi Cargo Record Book'a nedeniyle yazılır.</p></div></div>
+<details><summary>Önce sen düşün: Slop tank doldu, liman dört saat sonra. Bu bir emniyet istisnası mı?</summary><p>Hayır. Yer kalmaması bir planlama sorunudur. İstisna, gemiyi veya canı kurtarmak için deşarjın gerçekten gerekli olduğu durumdur.</p></details>
+<p><b>Z için dar bir kolaylık:</b> Gemi yalnızca kendi bayrak devletinin sularında çalışıyorsa, İdare Z yükünde 12 mil şartını kaldırabilir. Komşu bir devletin sularında ise iki devlet arasında yazılı anlaşma gerekir. Derinlik, hız ve çıkış şartı kalır. Elinde yazılı belge yoksa bu kolaylık senin için yoktur.</p>
+<p class="next">Nerede basabileceğini biliyorsun. <a href="#zaman">Ama gemi ilerliyor: sen bitirmeden uygun bölge biterse?</a></p>
+</section>
+
+<section id="zaman">
+<h2>Bölgeden çıkmadan bitirebilir miyim?</h2>
+<p>2. kaptanın asıl hesabı budur. İki bölme ve bir çarpma yeter:</p>
+<p><b>Süre (saat) = hacim (m³) ÷ debi (m³/h)</b><br><b>Yol (deniz mili) = süre (saat) × hız (knot)</b></p>
+<h3>Çözümlü örnek</h3>
+<p>240 m³ su var. Çıkışın en yüksek debisi 150 m³/h, sen 120 m³/h ile basacaksın. Hız 13 knot. Süre = 240 ÷ 120 = <b>2 saat</b>. Yol = 2 × 13 = <b>26 deniz mili</b>. Rotada dört şartın aralıksız sağlandığı en az 26 millik bir parça bulmalısın. Buna başlama, durdurma ve hattı süzdürme payını da ekle.</p>
+<h3>Şimdi sen çöz</h3>
+<div class="tool"><p id="ex"></p><label for="exa">Cevabın</label><input id="exa" type="text" inputmode="decimal" autocomplete="off" style="max-width:12em"><div class="btns"><button id="exc" class="main">Kontrol et</button><button id="exn">Yeni soru</button></div><p id="exr" aria-live="polite"></p></div>
+<p>Rota yetmiyorsa üç çaren var: debiyi izin verilen sınıra kadar artırmak, suyun bir kısmını slop tank'ta tutup sonraki uygun parçaya bırakmak veya kaptanla rotayı ya da hızı konuşmak. Hızı 7 knot'un altına indirmek çare değildir.</p>
+<p class="next">Kâğıt üzerinde plan hazır. <a href="#uygulama">Bunu gemide hangi sırayla yaparsın?</a></p>
+</section>
+
+<section id="uygulama">
+<h2>Gemide sıra nasıl yürür?</h2>
+<p>Buradan sonrası uygulamadır. Hangisinin kural, hangisinin öneri olduğu sondaki Kaynaklar listesinde yazar. Son söz kendi geminin P&amp;A Manual'ındadır.</p>
+<p><b>Aklında evin su saati gibi kalsın:</b> Tamirci önce nereye akacağına bakar, sonra valfi açar; giderken de valfi kapatıp saati yazar. Deşarj da böyledir: önce yer, sonra yol, sonra valf, en son kayıt.</p>
+<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 534" role="img" aria-label="Tanktan su altı çıkışına deşarj hattı"></svg></div>
+<div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<h3 id="valfler">Çizimdeki numaralar ne?</h3>
+<dl><dt>1. Pompa<span>Cargo pump</span></dt><dd>Suyu tanktan alıp hatta basar.</dd>
+<dt>2. Manifold valfi<span>Manifold valve</span></dt><dd>Manifold, sahil hortumunun bağlandığı yerdir. Bu valf denizde kapalı kalır; açık kalırsa su manifolda gider.</dd>
+<dt>3. Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi. Açılınca su denize gider. Kullanılmadığında kapalı ve kilitlidir.</dd>
+<dt>4. Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karinadaki delik. Valf değildir, açılıp kapanmaz; onu 3 numara kapatır.</dd></dl>
+<p>Kelebek biçimli işaret valftir: <b>içi dolu</b> olan açık, <b>içi boş</b> olan kapalıdır. Gerçek hatta tank valfi ve başka ayırma valfleri de bulunabilir; kendi geminin hat planına bak.</p>
+<p class="src">Şartlar ve kayıt maddeleri Annex II'den, altıya bölme ve sıra bizimdir. Çizim temsilîdir. Pompa ile valfin açılış sırası pompa tipine göre değişir; kendi geminin usulü geçerlidir.</p>
+<p class="next">Sırayı biliyorsun. Gerçek vardiyada ise durum her saat değişir ve cevap farklı bir belgede durur. <a href="#gorev">Bir seferi baştan sona sen yönet.</a></p>
+</section>
+
+<section id="gorev">
+<h2>Görev: 240 m³ su ve altı karar</h2>
+<p>2. kaptansın. Üç tanktan Category Y yük boşaldı, gemi kalkışa hazırlanıyor. Masanda altı belge var. Her durumda önce <b>doğru belgeyi aç</b>, sonra orada yazana göre <b>karar ver</b>.</p>
+<div class="tool"><p class="src" id="gn"></p><h3 id="gt" style="margin-top:0"></h3><p id="gs"></p>
+<p class="verdict" id="gq"></p><div class="docs" id="gd"></div>
+<div id="gp" class="page" hidden></div><div class="q" style="border:0;padding:0"><div class="ans" id="ga"></div></div><p id="gm" aria-live="polite"></p>
+<div class="btns"><button id="gx" class="main" hidden>Devam et</button><button id="gr">Baştan başla</button></div></div>
+<p class="src">Senaryo ve belge sayfalarındaki sayılar örnektir. Madde numaraları gerçektir.</p>
+<p class="next">Sefer bitti, ama bir kez durman gerekti. <a href="#ters">Başka ne ters gidebilir?</a></p>
+</section>
+
+<section id="ters">
+<h2>Bir şey ters giderse?</h2>
+<dl><dt>Hız 7 knot'un altına düşüyor</dt><dd>Pompayı durdur, overboard valfini kapat, saati yaz. Hız toplanınca yeni başlangıç olarak kaydet. Köprüye önceden söyle: "Yavaşlamadan önce beni ara."</dd>
+<dt>Bordada renk, köpük veya film görülüyor</dt><dd>Dur. Yanlış hat, yanlış tank veya yüzeye çıkan bir karışım olabilir. Nedeni bulmadan yeniden başlama. Kural dışı deşarj olduysa kaptana bildir; kayıt (I) kısmına yazılır, SMPEP'teki (deniz kirliliği acil durum planı) bildirim usulü işler.</dd>
+<dt>Debi Manual'daki sınırı geçiyor</dt><dd>Pompayı kıs. İki tankı birlikte basıyorsan toplam debiye bak: sınır tank başına değil, çıkış başınadır.</dd>
+<dt>Süre tutmadı, bölge bitiyor</dt><dd>Bitmeden dur, kalan suyu gemide tut. Kalan miktarı ve tankı yaz.</dd>
+<dt>Overboard valfi tam kapanmıyor</dt><dd>Hattı ikinci valfle ve varsa kör flençle ayır, kaptana bildir, limana girmeden arızayı kaydet. ISGOTT 23.7.3 kullanılmayan valflerin kapalı ve kilitli-etiketli tutulmasını ister.</dd>
+<dt>Tankın Manual'a uygun boşaldığından emin değilsin</dt><dd>Denize verme. Prewash gerekebilir ve bu, tahliye limanından ayrılmadan çözülür. Yolda fark ettiysen kaptana ve şirkete hemen söyle.</dd></dl>
+<h3 id="kaptan2">2. kaptan olarak sana ne kalır?</h3>
+<ul><li><b>Karar:</b> her tank için hangi CDP yolunun geçerli olduğunu yazmak.</li><li><b>Plan:</b> hacim, debi, süre ve yolu hesaplayıp uygun rota parçasını köprüyle birlikte seçmek. Köprü bilmiyorsa hız düşer, sen öğrenemezsin.</li><li><b>Dur emri:</b> vardiya zabitine hangi durumda sormadan duracağını önceden söylemek.</li><li><b>Slop yeri:</b> kutup, sığ deniz veya kısa seferde suyun gemide kalacağını hesaba katmak.</li></ul>
+<h3 id="denetci">Denetçi "bu suyu nerede bastın?" derse ne gösteririm?</h3>
+<p>Cargo Record Book'un <b>(F)</b> kısmı tankı, debiyi, başlama ve bitiş saatini ve hızı sorar (madde 17–19). Su slop tank'tan basılıyorsa miktarı da ister (17.2). <b>Mevki ve derinliği sormaz.</b> Bu yüzden saatleri köprü jurnali ve ECDIS iziyle eşleştirirsin: o saatlerde gemi nerede, harita derinliği kaç? Üç kayıt aynı hikâyeyi anlatmalıdır.</p>
+<p>Denetçi hesabı kendisi de yapabilir: hacmi süreye böler, çıkan debiyi Manual'daki sınırla karşılaştırır. Kaydettiğin sayılar bu hesaptan geçmelidir.</p>
+<h3 id="goster">Gemide yap ve göster</h3>
+<p>P&amp;A Manual'da su altı çıkışının en yüksek debisini ve yerini bul. Sonra haritada son seferinden bir rota parçası seç; 200 m³ su için süreyi ve yolu hesapla, o parçada dört şartın sağlanıp sağlanmadığını birine anlatarak göster.</p>
+<h3>Kendi pratik notun</h3>
+<label for="note">Kendi geminden not al: çıkışın en yüksek debisi, overboard valfinin yeri, köprüyle nasıl haberleştiğiniz.</label><textarea id="note"></textarea>
+<p class="next">Artığın yolculuğu denizde bitti. <a href="#sorular">Bakalım kapıları belgeye bakmadan sayabiliyor musun?</a></p>
+</section>
+
+<section id="sorular">
+<h2>Kontrol soruları</h2>
+<p>Şıklar kapalı gelir. Önce cevabı kafandan söyle, sonra şıkları aç. Her soru en fazla 2 puandır: ilk denemede doğru 2, ikincide 1, sonrası 0. Açık uçlu sorularda önce cevabını yaz, sonra ölçütlerle karşılaştırıp kendin işaretle.</p>
+<div class="num" id="score"></div><p id="scoret" aria-live="polite"></p>
+<div class="btns"><button id="again">Eksik kalanları yeniden sor</button></div>
+<div id="qs"></div>
+<div class="tool" id="plan" style="margin-top:24px"><h3 style="margin-top:0">Tekrar planı</h3><p id="plant" aria-live="polite"></p><div class="btns"><button id="fin" class="main">Turu bitir ve kaydet</button><button id="newr">Yeni tur başlat</button></div><p class="src" id="planh"></p></div>
+<p class="next">Soruları bitirdin mi? <a href="#ozet">Can alıcı cümleleri bir de ezberden söyle.</a></p>
+</section>
+
+
+<section id="ozet">
+<h2>Hızlı tekrar</h2>
+<p>Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<div class="cards">
+<details><summary>Deniz deşarjının dört şartı nedir?</summary><p><b class="k">En az 7 knot ve yol alırken, su altı çıkışından, 12 deniz mili, 25 m.</b> <span class="src">(Dördü aynı anda.)</span></p></details>
+<details><summary>En yakın kara nereden ölçülür?</summary><p><b class="k">Baseline'dan.</b></p></details>
+<details><summary>Hangi derinlik sayılır?</summary><p><b class="k">Haritada yazan derinlik.</b></p></details>
+<details><summary>Çıkışın en küçük çapı nasıl bulunur?</summary><p><b class="k">d = Qd / (5 × Ld).</b> <span class="src">(d ve Ld metre, Qd m³/h)</span></p></details>
+<details><summary>Denize asla verilmeyen su hangisidir?</summary><p><b class="k">Prewash suyu (slop).</b> <span class="src">(Alım tesisine gider.)</span></p></details>
+<details><summary>1 ppm altı ballast'ta hangi şartlar kalır?</summary><p><b class="k">12 deniz mili ve 25 m.</b></p></details>
+<details><summary>Havalandırma için buhar basıncı eşiği?</summary><p><b class="k">20 °C'de 5 kPa'dan büyük.</b></p></details>
+<details><summary>Nerede tam yasak var?</summary><p><b class="k">Antarctic area ve Arctic waters.</b></p></details>
+<details><summary>Uygun rota uzunluğu nasıl bulunur?</summary><p><b class="k">Hacim ÷ debi × hız.</b> <span class="src">(Sonuç deniz mili, üstüne pay ekle)</span></p></details>
+<details><summary>Deşarj, Cargo Record Book'ta nereye yazılır?</summary><p><b class="k">(F) kısmına.</b> <span class="src">(Tank, debi, saatler, hız. Mevki köprü kayıtlarındadır)</span></p></details>
+</div>
+<p class="next">Bir önceki konuya dönmek istersen: <a href="bolum3.html">Bölüm 3: Prewash</a>. Sırada Bölüm 5, Cargo Record Book var.</p>
+</section>
+
+<section id="terimler">
+<h2>Sözlük: bir terimi unutursan</h2>
+<dl>
+<dt>Deniz deşarjı<span>Discharge into the sea</span></dt><dd>Artık içeren suyu denize vermek.</dd>
+<dt>En route</dt><dd>Geminin seferde ve suyu mümkün olan en geniş alana yayacak rotada olması.</dd>
+<dt>Nearest land<span>En yakın kara</span></dt><dd>Kıyı değil, karasularının ölçüldüğü baseline.</dd>
+<dt>Charted depth</dt><dd>Haritada yazan derinlik.</dd>
+<dt>Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karışımın su hattının altından verildiği, karinadaki çıkış.</dd>
+<dt>Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi.</dd>
+<dt>Boundary layer<span>Sınır tabakası</span></dt><dd>Gövdenin yanında sürüklenen su tabakası. Karışım bunun içinde kalmalıdır.</dd>
+<dt>CDP<span>Cleaning and Disposal Procedure</span></dt><dd>Manual'daki temizlik ve bertaraf yolunun numarası.</dd>
+<dt>Normal tank yıkama suyu<span>Tank washings</span></dt><dd>Prewash dışındaki yıkamanın suyu. Şartlarla denize verilebilir.</dd>
+<dt>Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su. Alım tesisine verilir.</dd>
+<dt>Buhar basıncı<span>Vapour pressure</span></dt><dd>Sıvının buharlaşma eğilimi. Havalandırma için eşik 20 °C'de 5 kPa.</dd>
+<dt>Segregated ballast</dt><dd>Yükle teması olmayan ayrı tank ve hatlardaki ballast.</dd>
+<dt>Persistent floater</dt><dd>Yüzeyde kalıcı film oluşturan madde.</dd>
+<dt>P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
+</dl></section>
+
+<section id="kayit">
+<h2>İlerleme yedeği ve kaynaklar</h2>
+<div class="two"><div>
+<h3 style="margin-top:0">Yedek</h3>
+<p>Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
+<div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
+<p id="bk" aria-live="polite"></p>
+</div><div>
+<h3 style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg., App. ve IBC Code</b> kuraldır. <b>ISGOTT, TSG(C), Verwey, Framo ve MAIB</b> kılavuz veya rapordur, kural değildir. <b>Mantığı</b>, benzetme, uydurma örnek kaynakta yazmaz; sınavda kural diye yazma. Kılavuz ile kural çelişirse kural geçerlidir.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Deniz aracı</b></p>
+<ul><li>Normal tank yıkama suyu: <span class="src">Reg. 13.7.1.1</span></li><li>Prewash'tan sonra tanka konan su: <span class="src">Reg. 13.6.1.2, 13.7.1.3.3</span></li><li>1 ppm altı ballast: <span class="src">Reg. 13.7.2.2</span></li><li>Havalandırmadan sonra konan su: <span class="src">Reg. 13.3</span></li><li>Yasak alanlar: <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
+<p><b>Dört şart neyi koruyor?</b></p>
+<ul><li>Yol alırken, en az 7 knot: <span class="src">Reg. 13.2.1.1; Reg. 1.6</span></li><li>Su hattının altından, su altı çıkışından: <span class="src">Reg. 13.2.1.2</span></li><li>En yakın karadan en az 12 deniz mili: <span class="src">Reg. 13.2.1.3; Reg. 1.9</span></li><li>En az 25 m derinlik: <span class="src">Reg. 13.2.1.3; Reg. 1.5</span></li></ul>
+<p><b>Su altı çıkışı neden belirli bir çapta olmalı?</b></p>
+<ul><li><span class="src">Reg. 12.9; Reg. 12.10</span></li><li>Çıkış nerede durur, her gemide var mı? <span class="src">Reg. 12.8; Reg. 12.6; Reg. 12.7, 13.2.2</span></li></ul>
+<p><b>Hangi su, hangi şarta bağlı?</b></p>
+<ul><li><span class="src">Reg. 13.6.1.2; Reg. 13.7.1.3.3; Reg. 13.7.1.1; Reg. 13.3; Reg. 6.1.4; Reg. 13.7.1.2; Reg. 13.7.1.4, 1</span></li><li>İki tankın suyunu aynı slop tank'ta toplarsam? <span class="src">Reg. 12.11; Reg. 13.6.1.1, 13.7.1.3; Reg. 13.5.1; Reg. 13.5.2</span></li></ul>
+<p><b>1 ppm altını ölçmeden nasıl kanıtlarsın?</b></p>
+<ul><li><span class="src">Reg. 1.11; Reg. 13.7.2.3</span></li></ul>
+<p><b>Artığı suyla değil, havayla çıkarabilir miyim?</b></p>
+<ul><li><span class="src">Reg. 13.3; Reg. 13.4.3</span></li><li>Uçucu her yükte havalandırma yeter mi? <span class="src">Verwey s. 14; Verwey s. 25</span></li></ul>
+<p><b>Nerede hiç basamam, ne zaman şartlar aranmaz?</b></p>
+<ul><li>Tam yasak: iki kutup: <span class="src">Reg. 13.8; Part II-A, 2.1.1, Reg. 22</span></li><li>Şart aranmaz: üç istisna: <span class="src">Reg. 15.3; Reg. 13.2.3</span></li></ul>
+<p><b>Bir şey ters giderse?</b></p>
+<ul><li>Tankın Manual'a uygun boşaldığından emin değilsin: <span class="src">Reg. 13.7.1.2</span></li></ul>
+<p><b>Hızlı tekrar</b></p>
+<ul><li>Deniz deşarjının dört şartı nedir? <span class="src">Reg. 13.2.1</span></li><li>En yakın kara nereden ölçülür? <span class="src">Reg. 1.9</span></li><li>Hangi derinlik sayılır? <span class="src">Reg. 1.5</span></li><li>Çıkışın en küçük çapı nasıl bulunur? <span class="src">Reg. 12.9</span></li><li>Denize asla verilmeyen su hangisidir? <span class="src">Reg. 13.6, 13.7</span></li><li>1 ppm altı ballast'ta hangi şartlar kalır? <span class="src">Reg. 13.7.2.2</span></li><li>Havalandırma için buhar basıncı eşiği? <span class="src">Appendix 7</span></li><li>Nerede tam yasak var? <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
+<p><b>Sözlük: bir terimi unutursan</b></p>
+<ul><li>En route: <span class="src">Reg. 1.6</span></li><li>Nearest land: <span class="src">Reg. 1.9</span></li><li>Charted depth: <span class="src">Reg. 1.5</span></li><li>Su altı çıkışı: <span class="src">Reg. 12.6</span></li><li>Persistent floater: <span class="src">Reg. 1.23</span></li><li>P&amp;A Manual: <span class="src">Reg. 14</span></li></ul>
+<p><b>Denize basma sırası: altı adım</b></p>
+<ul><li>Hacmi, süreyi ve yolu hesapla: <span class="src">Reg. 13.1.2; P&amp;A Manual Section 4</span></li><li>Köprüden dört cevabı al: <span class="src">Reg. 13.2.1</span></li><li>Hattı tek yola kur: <span class="src">Gemi uygulaması</span></li><li>Başlat, saati yaz: <span class="src">Reg. 13.2.1.2; Cargo Record Book (F) 18</span></li><li>Denizi, debiyi ve köprüyü izle: <span class="src">Reg. 13.2.1</span></li><li>Durdur, valfi kapat ve kaydet: <span class="src">ISGOTT 23.7.3; Cargo Record Book (F) 17-19</span></li></ul>
+</details>
+<p>Reg. 1, 3, 12, 13, 15 ve Appendix 2, 4, 7 <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">Annex II'nin 14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> okundu; Reg. 12.9 formülü <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> ile karşılaştırıldı. Reg. 13.7.1.4, MEPC.315(74)'tendir.</p>
+<p>Arctic waters yasağı: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.264(68).pdf">Polar Code, MEPC.264(68)</a>, Part II-A bölüm 2. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3).</p>
+<p><b>Emniyet kılavuzları:</b> Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C), 4.3.2, 8.7, 8.10, 8.11; ISGOTT 6. baskı 23.7.3; Dr. Verwey's Tank Cleaning Guide 12. baskı (metinde "Verwey"), s. 14 ve 25. Kural değil, sektör kılavuzudurlar. Alıntı yapılmadı.</p>
+<p>"Mantığı" satırları, su saati benzetmesi, görevdeki sefer ve "Bir şey ters giderse" önerileri kaynakta yazmaz. Toluene'ün viskozitesi ve erime noktası Verwey s. 592'dendir. Buhar basıncı <a href="https://www.epa.gov/sites/default/files/2016-09/documents/toluene.pdf">EPA'nın toluene özetindendir</a> (1 mmHg = 0,1333 kPa).</p>
+</div></div>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i),KEY='zabit.h5b4';
+const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const f3=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:3,maximumFractionDigits:3});
+const DEF={v:1,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+let S=structuredClone(DEF);
+const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
+function merge(d){const r=structuredClone(DEF);if(!valid(d))return r;if(valid(d.q))r.q=d.q;if(valid(d.o))r.o=d.o;if(typeof d.note==='string')r.note=d.note;
+ const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};return r}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+/* deniz kesiti ve kapılar */
+const DP=[[0,0],[4,12],[9,19],[14,22],[17,40],[22,62],[26,19],[30,58],[40,90]];
+const dep=x=>{for(let i=1;i<DP.length;i++)if(x<=DP[i][0]){const [a,b]=DP[i-1],[c,d]=DP[i];return b+(d-b)*(x-a)/(c-a)}return 90};
+const WT=[["Normal tank yıkama suyu (Y veya Z, Manual'a uygun boşaltılmış)",[1,1,1,1],"Reg. 13.7.1.1"],["X veya prewash isteyen Y: prewash'tan sonra tanka konan su",[1,1,1,1],"Reg. 13.6.1.2, 13.7.1.3.3"],["Prewash suyu (slop)",null,""],["1 ppm altı ballast (prewash + ek yıkama yapılmış)",[0,0,1,1],"Reg. 13.7.2.2"],["Onaylı havalandırmadan sonra tanka konan su",[0,0,0,0],"Reg. 13.3"]];
+function sea(){if(!$('sw').options.length)$('sw').innerHTML=WT.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join('');
+ const x=+$('sx').value,v=+$('sv').value,w=WT[+$('sw').value],a=+$('sa').value,d=Math.round(dep(x)),X=n=>60+n*10,Y=m=>88+m*1.7;
+ $('sxo').textContent=fmt(x)+' deniz mili';$('svo').textContent=fmt(v)+' knot';
+ const n=w[1]||[1,1,1,1],ok=[v>=7,true,x>=12,d>=25],T=['Hız','Çıkış','Mesafe','Derinlik'],V=[fmt(v)+' knot','Su altı',fmt(x)+' mil',d+' m'],L=['en az 7 knot, yol alırken','su altı çıkışından, sınır debinin altında','baseline\'dan en az 12 deniz mili','haritada en az 25 m'];
+ const zone=a&&w[1]&&w[0][0]!=='O',dead=!w[1]||zone,bad=n.map((q,i)=>q&&!ok[i]);
+ $('gates').innerHTML=T.map((t,i)=>`<li class="${dead||!n[i]?'off':bad[i]?'on':'good'}"><b>${t}</b><span>${V[i]}</span><small>${dead?'sonucu değiştirmez':!n[i]?'bu suda aranmaz':(bad[i]?'Uygun değil: ':'Uygun: ')+L[i]}</small></li>`).join('');
+ const go=!dead&&!bad.some(Boolean);
+ $('dv').textContent=!w[1]?'Denize verilmez.':zone?'Bu bölgede tam yasak.':go?(n.some(Boolean)?'Basabilirsin.':'Annex II şart koymaz.'):'Şimdi basma.';
+ $('dw').textContent=!w[1]?'Prewash suyunun yeri alım tesisidir. Hız, mesafe ve derinlik bunu değiştirmez.':zone?(a===1?'Antarctic area: NLS içeren her karışım yasaktır. ':'Arctic waters: NLS içeren her karışım yasaktır. ')+'Suyu gemide tut.':go?(n.some(Boolean)?`Gereken şartların hepsi aynı anda sağlanıyor. Biri bozulursa durursun.`:'Tank onaylı usulle havalandırıldı; sonradan konan su temiz sayılır.'):'Eksik olan: '+T.filter((_,i)=>bad[i]).join(', ').toLocaleLowerCase('tr')+'. '+(bad[3]&&!bad[2]?'Karadan uzaklaşmak yetmedi, harita derinliği de gerekli.':'Tek eksik bile yasağı geri getirir.');
+ $('sea').innerHTML=`<rect x="0" y="88" width="480" height="182" fill="var(--water)" opacity=".45"/><path d="M0 60L34 66L60 88${DP.map(p=>`L${X(p[0])} ${Y(p[1])}`).join('')}L480 ${Y(94)}V270H0Z" fill="var(--steel)"/>
+ <path d="M60 ${Y(25)}H480" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><text x="474" y="${Y(25)-6}" text-anchor="end" style="font-size:19px">25 m</text>
+ <path d="M60 34V88" stroke="var(--ink)" stroke-width="2"/><text x="60" y="26" text-anchor="middle" style="font-size:19px">baseline</text>
+ <path d="M180 34V262" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><text x="180" y="26" text-anchor="middle" style="font-size:19px">12 deniz mili</text>
+ <path d="M${X(x)} 92V${Y(d)}" stroke="var(--${d>=25?'key':'res'})" stroke-width="4"/>
+ <path d="M${X(x)-24} 76H${X(x)+26}L${X(x)+20} 94H${X(x)-22}Z" fill="var(--res)"/><rect x="${X(x)-20}" y="62" width="11" height="14" fill="#fff"/>`}
+
+/* sınır tabakası */
+const nb=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:17px">${n}</text>`;
+function bl(){const q=+$('cq').value,l=+$('cl').value,d=+$('cd').value,m=q/(5*l),ok=d+1e-9>=m,x=112+(l-40)*2.1,t=y=>8+(y-75)*.13,h=ok?t(x)*.8*m/d:Math.min(118,t(x)+24+(m/d-1)*45),B=128,yy=B+h,ln=(a,c,e,f)=>`<path d="M${a} ${c}L${e} ${f}" stroke="var(--ink)" stroke-width="2"/>`;
+ $('cqo').textContent=q+' m³/h';$('clo').textContent=l+' m';$('cdo').textContent=fmt(d,2)+' m';
+ const n2=x-34,y3=Math.min(286,yy+34);
+ $('bl').innerHTML=`<rect y="70" width="480" height="232" fill="var(--water)" opacity=".22"/><path d="M75 ${B}L480 ${B+t(480)}V${B-22}H424V${B}Z" fill="var(--water)" opacity=".75"/>
+ <path d="M22 44H436L424 ${B}H84Q44 ${B-4} 22 44Z" fill="var(--steel)"/><rect x="372" y="10" width="46" height="34" fill="var(--steel)"/><text x="48" y="70" style="font-size:20px;fill:var(--bg)">Baş</text><text x="412" y="70" text-anchor="end" style="font-size:20px;fill:var(--bg)">Kıç</text>
+ <path d="M150 22H74M88 12L72 22L88 32" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="160" y="29" style="font-size:18px">geminin gidişi</text>
+ <path d="M${x-d*26} ${B}Q${x} ${yy} ${x+40} ${yy}L480 ${ok?B+t(480)*.85:Math.min(298,yy+10)}V${ok?B-8:Math.min(278,yy-16)}${ok?`L${Math.max(x+44,424)} ${B+3}L${x+d*26} ${B}Z`:`L${x+44} ${yy-22}Q${x+16} ${yy-26} ${x+d*26} ${B}Z`}" fill="var(--res)" opacity=".9"/>
+ <rect x="${x-d*26}" y="${B-7}" width="${d*52}" height="9" fill="var(--bg)"/><path d="M424 116H438" stroke="var(--ink)" stroke-width="5"/><ellipse cx="440" cy="104" rx="5" ry="13" fill="var(--ink)"/><ellipse cx="440" cy="128" rx="5" ry="13" fill="var(--ink)"/>
+ ${ln(x,B-8,x,B-22)}${nb(x,B-32,1)}${ln(n2,B+t(n2)*.6,n2,B+52)}${nb(n2,B+62,2)}${ln(x+56,yy-6,x+56,y3-10)}${nb(x+56,y3,3)}${ln(440,92,456,78)}${nb(462,68,4)}`;
+ $('cv').textContent=ok?`Uygun: karışım (3) tabakanın (2) içinde kalıyor ve pervaneye (4) gidiyor. Bu debi için en az ${fmt(m,2)} m çap gerekir, seninki ${fmt(d,2)} m.`:`Uygun değil: karışım (3) tabakayı (2) delip pervanenin (4) altından geçiyor. En az ${fmt(m,2)} m çap gerekir, seninki ${fmt(d,2)} m. Ya debiyi ${fmt(Math.floor(5*l*d+1e-6))} m³/h veya altına indir ya da çıkış daha geniş olmalı.`}
+
+/* altı adım */
+let U=0;const us=[
+["Hacmi, süreyi ve yolu hesapla","Hangi tank, kaç metreküp, hangi debi, kaç saat, kaç mil? Her tank için CDP yolunu Manual'dan doğrula.","Hesap yapmadan başlarsan uygun bölge bitince yarıda kalırsın.","Reg. 13.1.2; P&A Manual Section 4",{k:"PLANLA",e:"kaç saat, kaç mil?",b:0,o:0,r:0,l:.86,t:"240 m³, 120 m³/h, 2 saat, 26 mil",p:null}],
+["Köprüden dört cevabı al","Hız, baseline'dan mesafe, harita derinliği ve bölge. Bir de şunu iste: hız veya rota değişmeden önce haber verilsin.","Şartların üçünü yalnızca köprü görür. Güverte sormadan açarsa kural şansa kalır.","Reg. 13.2.1",{k:"KÖPRÜYE SOR",e:"yer ve hız uygun mu?",b:1,o:0,r:0,l:.86,t:"13 knot, 22 mil, 62 m, uygun",p:[32,28]}],
+["Hattı tek yola kur","Suyun yolu tank, pompa (1), overboard valfi (3) ve su altı çıkışıdır (4). Manifold valfini (2) ve diğer tanklara giden valfleri kapat. Overboard valfi de başlama anına kadar kapalı kalır. İkinci bir kişi kontrol etsin.","Yanlış açık kalan tek valf, suyu başka tanka veya güverteye gönderir.","Gemi uygulaması",{k:"HATTI KUR",e:"tek yol açık, gerisi kapalı",b:1,o:0,r:0,h:1,l:.86,t:"Hat: tank, pompa, overboard valfi, deniz",p:[240,150]}],
+["Başlat, saati yaz","Pompayı (1) çalıştır ve overboard valfini (3) aç; hangisinin önce olacağı geminin usulünde yazar. Debiyi Manual'daki sınırın altında tut. Başlama saatini yaz.","Saat şimdi yazılmazsa sonra tahmin edilir. Denetçi debiyi bu saatten hesaplar.","Reg. 13.2.1.2; Cargo Record Book (F) 18",{k:"BAŞLAT",e:"overboard valfi açık, saat yazıldı",b:1,o:1,r:1,h:1,l:.6,t:"Başlama: 10.00",p:[300,215]}],
+["Denizi, debiyi ve köprüyü izle","Bordada renk, köpük veya film var mı? Debi sınırın altında mı? Köprü hâlâ uygun diyor mu?","Şartlar başlarken değil, deşarj boyunca sağlanmalıdır.","Reg. 13.2.1",{k:"İZLE",e:"şartlar bitene kadar sürer",b:1,o:1,r:1,h:1,l:.3,t:"Debi 120 m³/h, hız 13 knot",p:[405,215]}],
+["Durdur, valfi kapat ve kaydet","Pompayı (1) durdur, overboard valfini (3) kapat ve kilitle-etiketle. Bitiş saatini, debiyi ve hızı Cargo Record Book'a yaz, imzala.","Açık unutulan overboard valfi, sonraki yük işleminde kirlilik demektir.","ISGOTT 23.7.3; Cargo Record Book (F) 17-19",{k:"KAPAT VE YAZ",e:"overboard valfi kilitli, kayıt imzalı",b:1,o:0,r:0,h:1,l:0,t:"Bitiş: 12.00, kayıt (F)",p:[300,215]}]];
+const START={k:"BAŞLA",e:"ilk ne yaparsın?",b:0,o:0,r:0,l:.86,t:"Henüz bir şey yazılmadı",p:null};let PR=null;const N=us.length;
+function pumpDraw(){const n=PR?PR.n-1:U,z=n<0?START:us[n][4],s='var(--steel)',w='var(--res)',W=$('wash'),vf=(x,y,o)=>`<path d="M${x-15} ${y-15}L${x+15} ${y+15}V${y-15}L${x-15} ${y+15}Z" fill="${o?'var(--key)':'var(--bg)'}" stroke="${o?'var(--key)':'var(--ink)'}" stroke-width="3"/>`;
+ if(!$('zw'))W.innerHTML=`<rect x="344" y="110" width="136" height="150" fill="var(--water)" opacity=".45"/><path d="M10 82V230H150V82" fill="var(--inside)" stroke="${s}" stroke-width="5"/><rect id="zw" class="lq" x="13" y="90" width="134" height="137" fill="${w}" style="transform-origin:0 227px"/><text x="80" y="74" text-anchor="middle">Tank</text><path d="M150 215H344M240 215V96" stroke="${s}" stroke-width="20"/><path d="M150 215H344M240 215V96" stroke="var(--inside)" stroke-width="12"/><path id="zf" d="M150 215H344" stroke="${w}" stroke-width="12"/><path id="zj" class="fl" d="M156 215H338"/><path d="M344 44V262" stroke="${s}" stroke-width="8"/><path d="M344 204V226" stroke="var(--inside)" stroke-width="9"/><path id="zp" d="M348 208Q380 205 392 230Q400 252 400 262H348Z" fill="${w}" opacity=".85"/><text x="430" y="136" text-anchor="middle">Deniz</text><text x="240" y="84" text-anchor="middle">Sahile giden hat</text><text x="354" y="60">Borda</text><g id="zv"></g><circle cx="196" cy="215" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M190 205L206 215L190 225Z" fill="var(--ink)"/>${nb(196,176,1)}${nb(287,150,2)}${nb(300,176,3)}${nb(372,186,4)}<circle id="zl" cx="32" cy="28" r="11" stroke="var(--ink)" stroke-width="3"/><text id="zb" x="66" y="34"></text>${[1,2,3,4].map(k=>nb(24,276+k*30,k)+`<text id="zs${k}" x="48" y="${282+k*30}"></text>`).join('')}<rect x="10" y="420" width="460" height="42" fill="var(--bg)" stroke="var(--key)" stroke-width="3"/><text id="zt" x="24" y="447"></text><circle cx="28" cy="502" r="19" fill="var(--key)"/><text id="zxn" x="28" y="509" text-anchor="middle" style="fill:var(--keyink);font-size:20px"></text><text id="zxk" class="w" x="58" y="500"></text><text id="zxe" x="58" y="524" style="font-size:17px"></text><circle id="zrg" class="rg" r="27"/>`;
+ $('zw').style.transform=`scaleY(${z.l})`;for(const i of['zf','zj','zp'])$(i).style.display=z.r?'':'none';$('zv').innerHTML=vf(240,150,!z.h)+vf(300,215,z.o);
+ $('zb').textContent='Köprü onayı: '+(z.b?'var':'yok');$('zl').setAttribute('fill',z.b?'var(--key)':'var(--bg)');
+ $('zs1').textContent='Pompa: '+(z.r?'dönüyor':'duruyor');$('zs2').textContent='Manifold valfi: '+(z.h?'kapalı':'açık');$('zs3').textContent='Overboard valfi: '+(z.o?'açık':'kapalı');$('zs4').textContent='Su altı çıkışı: '+(z.r?'su geçiyor':'su geçmiyor');$('zt').textContent=z.t;
+ $('zxn').textContent=n<0?'?':n+1;$('zxk').textContent=z.k;$('zxe').textContent=z.e;$('zrg').style.display=z.p?'':'none';if(z.p){$('zrg').setAttribute('cx',z.p[0]);$('zrg').setAttribute('cy',z.p[1])}
+ const done=PR&&PR.n===N,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
+ if(see){const [t,x,q,r]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=x;$('uw').innerHTML=`<b>Mantığı:</b> ${q}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='Tankta 240 m³ su var. Altı işi doğru sırayla seç; çizim yaptığını gösterecek.';$('uw').textContent=''}
+ $('ub').disabled=!U;$('uf').textContent=U===N-1?'Baştan başla':'Sonraki adım';
+ if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${us[i][4].k.toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))}</button>`).join('');
+ if(!PR)$('um').textContent=''}
+const UH=["Kaç saat süreceğini bilmeden köprüden ne isteyeceksin?","Planın var. Gemi şu an uygun yerde mi, kim biliyor?","Köprü uygun dedi. Su hangi yoldan gidecek?","Yol hazır ve diğerleri kapalı. Şimdi su harekete geçebilir.","Su akıyor. Şartlar hâlâ sağlanıyor mu?","Tank boşaldı. Geriye valf ve kayıt kaldı."];
+
+function pick(i){if(i===PR.n){PR.n++;$('um').textContent=PR.n===N?(PR.e?`Bitti, ${PR.e} yanlış seçim yaptın. Bir daha dene; hatasız olunca aklında kalmış demektir.`:'Hatasız! Bunu birkaç gün sonra bir daha dene.'):'Doğru.';pumpDraw();$('uo').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}else{PR.e++;$('um').textContent='Henüz değil. '+UH[PR.n]}}
+function practice(){if(PR&&PR.n<N)PR=null;else{const o=us.map((_,i)=>i);do{for(let i=N-1;i;i--){const j=rnd(0,i);[o[i],o[j]]=[o[j],o[i]]}}while(o.every((x,i)=>x===i));PR={n:0,e:0,o};$('um').textContent=''}pumpDraw()}
+
+/* görev */
+const DOC=["P&A Manual","Harita / ECDIS","Shipping document","Cargo Record Book","SDS","MARPOL Annex II"],
+DW=["P&A Manual geminin donanımını ve usullerini anlatır; aradığın bilgi onda yazmaz.","Harita yer ve derinlik verir; bu sorunun cevabı orada değil.","Shipping document yükü tanıtır: adı, viskozitesi, erime noktası. Bu soruya cevap vermez.","Cargo Record Book yapılmış işi yazar; ne yapman gerektiğini söylemez.","SDS insanı, yangını ve tepkimeyi anlatır. Yıkama ekibinin koruyucu donanımı için gerekir, bu soru için değil.","Annex II kuralı verir, ama senin geminin veya yükünün değerini yazmaz."];
+const G=[
+["Yük prewash istiyor muydu?","Kalkıştan önce son kontrol. Yük Toluene, Category Y. Üç tank da Manual'a uygun boşaltıldı. High-viscosity veya solidifying olup olmadığını anlaman gerekiyor.","Yükün viskozitesini ve erime noktasını hangi belgede ararsın?",2,"<b>Shipping document</b><br>Product name: Toluene<br>Viskozite, 20 °C: 0,6 mPa·s<br>Erime noktası: -95 °C",["Prewash gerekmez, suyu denizde dört şartla veririm","Her Y yükü gibi prewash yaparım","Suyu şartsız veririm, yük çok akışkan"],0,"Viskozite 50 mPa·s'nin çok altında, erime noktası da düşük. Tank Manual'a uygun boşaltıldığı için yol CDP 2(a)'dır: prewash yok, dört şart var."],
+["Pompa çok hızlı","Tanklar yıkandı, 240 m³ su var. Pompa saatte 200 m³ basabiliyor. Su altı çıkışının buna yetip yetmediğini bilmiyorsun.","Geminin çıkışına ait onaylı debiyi hangi belge verir?",0,"<b>P&A Manual</b><br>Su altı çıkışı: 1 adet, sancak, sintine dönümü<br>En yüksek debi: 150 m³/h",["200 m³/h ile basarım, iş çabuk biter","İki pompayla 100'er m³/h basarım","Pompayı kısar, 150 m³/h'nin altında basarım"],2,"Sınır çıkışındır, pompanın değil. İki pompa 100'er basarsa çıkıştan yine 200 geçer."],
+["Radar 14 mil diyor","Radarda en yakın kıyı 14 deniz mili. Ama kıyının önünde küçük adalar var.","Kuralın saydığı mesafeyi nereden ölçersin?",1,"<b>Harita / ECDIS</b><br>Baseline adaların dışından geçiyor<br>Baseline'a mesafe: 11 deniz mili<br>Harita derinliği: 31 m",["Başlarım, 14 mil 12'den büyük","Beklerim, baseline'dan 12 mil dolmadı","Debiyi yarıya indirip başlarım"],1,"En yakın kara, karasularının ölçüldüğü baseline'dır. Debiyi azaltmak mesafe şartının yerine geçmez."],
+["İskandil ve harita anlaşamıyor","Mesafe artık 13 mil. İskandilden hesaplanan su derinliği 27 m, harita 23 m gösteriyor. Gel-git yüksek.","Kural hangi derinliği sayar? Tanımı nerede yazar?",5,"<b>MARPOL Annex II, Reg. 1.5</b><br>Su derinliği, haritada gösterilen derinliktir.",["Daha derin suya kadar beklerim","İskandile güvenir, başlarım","İkisinin ortalaması 25, başlarım"],0,"Derinlik charted depth'tir. Harita 23 m diyorsa şart sağlanmaz."],
+["Köprü arıyor","Saat 10.00'da başladın. 10.50'de köprü arıyor: \"Önümüzde balıkçılar var, hız 5 knot'a düşecek.\" Belge açacak vaktin yok.","Ne yaparsın?",null,"",["Kalan az, hızla bitiririm","Köprüden 10 dakika beklemesini isterim, emniyet sonra gelir","Pompayı durdurur, overboard valfini kapatır, saati yazarım"],2,"Seyir emniyeti beklemez, deşarj bekler. 7 knot'un altında deşarj yasaktır. Hız toplanınca yeniden başlarsın."],
+["Tank boş","12.20'de yeniden başladın, 13.30'da bitti. Hız 13 knot, debi 120 m³/h. Kayıt zamanı.","Bunu hangi deftere yazarsın?",3,"<b>Cargo Record Book, (F)</b><br>17 Tanklar ve debi<br>18 Başlama ve bitiş saati<br>19 Deşarj sırasındaki hız",["Tek satır: 10.00-13.30","İki ayrı deşarj: 10.00-10.50 ve 12.20-13.30, debi ve hızla","Yalnızca toplam miktar"],1,"Tek satır yazarsan kayıt, gemi 5 knot'tayken de bastığını söyler. İki aralık 50 + 70 = 120 dakikadır; 120 m³/h ile tam 240 m³ eder. Denetçi de bu hesabı yapar."]];
+let GI=0,GP=0,GE=0,GF=false;
+function gorev(){const g=G[GI],end=GP===2;$('gn').textContent=`Karar ${GI+1}/6`;$('gt').textContent=g[0];$('gs').textContent=g[1];$('gq').textContent=GP?(g[3]===null?g[2]:'Bu bilgiyle ne yaparsın?'):g[2];
+ $('gd').innerHTML=GP||g[3]===null?'':DOC.map((d,i)=>`<button data-d="${i}">${d}</button>`).join('');$('gp').hidden=!GP||g[3]===null;$('gp').innerHTML=g[4];
+ $('ga').innerHTML=GP||g[3]===null?g[5].map((a,i)=>`<button data-g="${i}" class="${end&&i===g[6]?'ok':''}" ${end?'disabled':''}>${a}</button>`).join(''):'';
+ $('gx').hidden=!end;$('gx').textContent=GI===5?'Seferi bitir':'Devam et'}
+function gorevDoc(i){if(i===G[GI][3]){GP=1;$('gm').textContent='Doğru belge.';gorev();$('ga').querySelector('button').focus({preventScroll:true})}else{GE++;$('gm').textContent=DW[i]}}
+function gorevAns(i){const g=G[GI];if(i===g[6]){GP=2;$('gm').textContent='Doğru karar. '+g[7];gorev();$('gx').focus({preventScroll:true})}else{GE++;const b=$('ga').querySelector(`[data-g="${i}"]`);b.className='bad';b.disabled=true;$('gm').textContent=g[3]===null?'Bu değil. Hız 7 knot\'un altına inince hangi şart bozulur?':'Bu değil. Açtığın sayfadaki değere yeniden bak.'}}
+function gorevNext(){if(GI<5){GI++;GP=0;$('gm').textContent='';gorev();return}
+ $('gn').textContent='Sefer bitti';$('gt').textContent='240 m³ su kurala uygun verildi';$('gs').textContent=GE?`${GE} yanlış seçim yaptın. Baştan başla ve belgeleri aramadan seçmeyi dene.`:'Hiç yanlış yapmadın. Birkaç gün sonra bir daha dene.';$('gq').textContent='';$('gp').hidden=true;$('ga').innerHTML='';$('gx').hidden=true;$('gm').textContent='Beş belge kullandın: yük değeri shipping document\'tan, gemi değeri P&A Manual\'dan, yer haritadan, tanım Annex II\'den geldi; yapılan iş Cargo Record Book\'a gitti.'}
+function gorevStart(){GI=GP=GE=0;$('gm').textContent='';gorev()}
+
+/* sorular */
+const Q=[
+["Annex II'de deniz deşarjının başlangıç noktası nedir?",["Serbesttir, bazı yerlerde yasaktır","Yalnızca X için yasaktır","Yasaktır, bütün şartlara uyulursa verilebilir","Kaptanın iznine bağlıdır"],2,"Tek şart eksikse yasak geri gelir.","neden"],
+["Kendi makinesiyle giden gemide en az hız kaçtır?",["7 knot","4 knot","10 knot","12 knot"],0,"4 knot, kendi makinesi olmayan gemi içindir.","sartlar"],
+["12 deniz mili nereden ölçülür?",["Radarda görülen kıyıdan","En yakın limandan","25 m derinlik çizgisinden","Karasularının ölçüldüğü baseline'dan"],3,"Baseline adaların dışından geçebilir.","sartlar"],
+["İskandil 28 m, harita 22 m gösteriyor. Mesafe ve hız uygun. Basabilir misin?",["Evet, gerçek derinlik 28 m","Hayır, harita derinliği sayılır","Evet, ortalama 25 m","Yalnızca Category Z ise"],1,"Depth of water, charted depth demektir.","sartlar"],
+["Su altı çıkışındaki karışım neden sınır tabakasını delmemelidir?",["Gemi boyunca pervaneye gidip karışsın diye","Pompa zorlanmasın diye","Yüzeyde görünsün diye","Gövde boyası aşınmasın diye"],0,"Kural tabakanın delinmemesini ister; karışım pervanede dağılır.","cikis"],
+["Çıkış baştan 80 m geride ve çapı 0,25 m. En yüksek debi kaçtır?",["20 m³/h","64 m³/h","100 m³/h","400 m³/h"],2,"Qd = 5 × 80 × 0,25 = 100 m³/h.","cikis"],
+["Hangi su denize verilmez?",["Prewash sonrası tanka konan su","1 ppm altı ballast","Manual'a uygun boşaltılmış Z tankının yıkama suyu","Prewash suyu (slop)"],3,"Prewash suyu alım tesisine gider. Denize verilebilen, tank boşaldıktan sonra konan sudur.","hangisu"],
+["CDP 2(a) yolu ne demektir?",["Prewash, sonra şartsız deşarj","Prewash yok, dört şartla deniz deşarjı","Yalnızca havalandırma","Suyun tamamı alım tesisine"],1,"2(a), Manual'a uygun boşaltılmış ve prewash istemeyen Y ve Z içindir.","hangisu"],
+["1 ppm altı ballast için hangi şartlar kalır?",["7 knot ve su altı çıkışı","Hiçbiri","12 deniz mili ve 25 m","Yalnızca 25 m"],2,"Debi, hız ve çıkış yeri aranmaz; mesafe ve derinlik kalır.","ppm"],
+["1 ppm altına inildiği nasıl kabul edilir?",["Prewash ve ardından belirli miktarda ek yıkama yapılarak","Suyun rengine bakılarak","Kaptanın beyanıyla","Tank bir gün bekletilerek"],0,"1 Temmuz 1994 ve sonrası gemide ek yıkama suyu k = 1,0 ile hesaplanandan az olamaz.","ppm"],
+["Havalandırmayla temizleme hangi yüke uygulanabilir?",["Viskozitesi 50 mPa·s üstü olana","Her Category Z yüke","Erime noktası 0 °C üstü olana","20 °C'de buhar basıncı 5 kPa'dan büyük olana"],3,"Usul ayrıca İdare onaylı olmalıdır.","hava"],
+["Gemi 62° güneyde, 40 mil açıkta, 14 knot, derinlik 3000 m. Y tankının yıkama suyu ne olur?",["Dört şart da uygun, basılır","Gemide kalır","Debi yarıya indirilip basılır","Yalnızca gündüz basılır"],1,"60° güneyin güneyi Antarctic area'dır; her NLS karışımı yasaktır.","yasak"],
+["Slop tank dolmak üzere ve liman yakın. Reg. 3'teki emniyet istisnasını kullanabilir misin?",["Hayır, bu bir planlama sorunudur","Evet, yer kalmaması emniyet sorunudur","Evet, kaptan imzalarsa","Yalnızca Category Z için"],0,"İstisna, geminin emniyeti veya can kurtarmak için gerekli deşarj içindir.","yasak"],
+["300 m³ su, 100 m³/h debi, 12 knot hız. Kaç millik uygun rota gerekir?",["3 mil","25 mil","36 mil","120 mil"],2,"300 ÷ 100 = 3 saat; 3 × 12 = 36 deniz mili. Pay bunun üstüne eklenir.","zaman"]];
+const O=[
+["Yeni vardiya zabiti soruyor: \"Kıyı 15 mil, derinlik bol, hız 13. Neden hâlâ basmıyoruz?\" Hangi iki şeyi kontrol ettiğini ona anlat.",["Mesafenin baseline'dan ölçüldüğünü söyledim","Derinliğin haritadan okunduğunu söyledim","Su altı çıkışını ve sınır debiyi hatırlattım"],"Örnek cevap: 15 mil kıyıya olan mesafe, kural ise baseline'dan 12 mil ister. \"Bol\" derinliği de haritadan okuyoruz, en az 25 m. Üstelik üçü uygun olsa bile su altı çıkışından ve Manual'daki debinin altında basmamız gerekir."],
+["Denetçi (F) kaydına bakıyor: 240 m³, 09.00-10.00, hız 13 knot. Manual'da sınır 150 m³/h. Ne fark eder, sen bunu nasıl önlerdin?",["Debinin 240 m³/h çıktığını hesapladım","Bunun 150 sınırını aştığını söyledim","Saatlerin anında yazılması veya debinin izlenmesi gibi bir önlem yazdım"],"Örnek cevap: 240 m³ bir saatte basılmışsa debi 240 m³/h'dir ve sınırı aşar. Ya kural çiğnenmiştir ya da saat yanlış yazılmıştır; ikisi de kusurdur. Debiyi başta ayarlar, başlama ve bitiş saatini o anda yazar, imzalamadan önce bu bölmeyi kendim yaparım."],
+["Senaryo: 2. kaptansın. Bir X tankı ve iki akışkan Y tankı boşaldı; hepsi Manual'a uygun. Sefer bir gün, rotanın yalnızca 30 mili uygun. Planını yaz.",["X için limandan ayrılmadan prewash yapıp suyunu alım tesisine verdim","Y tanklarının suyunu dört şartla denize planladım","Hacim, debi ve hızla süreyi ve yolu 30 mille karşılaştırdım, sığmayanı slop tank'ta tuttum"],"Örnek cevap: X tankı kalkıştan önce prewash'tan geçer, suyu alım tesisine verilir. Y tankları CDP 2(a)'dır: denizde yıkanır, su dört şartla verilir. 13 knot'ta 30 mil yaklaşık 2,3 saattir; 120 m³/h ile en çok 276 m³ basabilirim, payla daha az. Fazlasını, X suyuyla karıştırmadan slop tank'ta tutarım. Köprüyle parçayı ve dur emrini konuşur, saatleri (F)'ye yazarım."]];
+const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
+const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
+const oq=i=>valid(S.o[i])?S.o[i]:{};
+const op=i=>{const o=oq(i);if(!o.done)return null;const c=[0,1,2].filter(k=>o.c?.[k]).length;return c===3?2:c?1:0};
+const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
+function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
+ $('score').textContent=`${s}/${m}`;plan();
+ $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Sıradaki konu Bölüm 5, Cargo Record Book.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
+const SEC=Q.map(q=>q[4]),open=new Set;
+function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
+function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
+const fillO=i=>{$('o'+i).value=typeof oq(i).t==='string'?oq(i).t:''};
+function quiz(){$('qs').innerHTML=Q.map((_,i)=>`<div class="q" id="q${i}">${qhtml(i)}</div>`).join('')+O.map((_,i)=>`<div class="q" id="oq${i}">${ohtml(i)}</div>`).join('');O.forEach((_,i)=>fillO(i));score()}
+/* aralıklı tekrar */
+const GAP=[1,3,7,21,60],iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tr=x=>x.split('-').reverse().join('.');
+const pts=()=>[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))];
+function plan(){const a=pts(),left=a.filter(x=>x===null).length,r=S.r,now=iso(new Date()),isDue=r.done&&r.due&&r.due<=now;
+ $('fin').hidden=r.done;$('fin').disabled=left>0;$('newr').hidden=!r.done;$('again').disabled=r.done||!a.some(x=>x!==null&&x<2);
+ $('plant').textContent=r.done?(isDue?'Bugün tekrar günü. Yeni tur başlat ve bölümü yeniden okumadan çöz.':`Tur kaydedildi. Sıradaki tekrar: ${tr(r.due)}. O gün bölümü yeniden okumadan önce soruları çöz; unuttuklarını böyle yakalarsın.`):left?`Turu kaydetmek için ${left} soru daha değerlendirilmeli. Kaydedince sana bir tekrar günü verilir.`:'Bütün soruları değerlendirdin. Turu kaydet, tekrar günün belli olsun.';
+ $('planh').textContent=r.hist.length?'Önceki turlar: '+r.hist.map(h=>`${tr(h.d)}: ${h.s}/${h.m}`).join(', '):'';
+ $('due').hidden=!isDue;$('due').innerHTML='Bugün bu bölümün tekrar günü. <a href="#sorular" style="color:inherit">Önce soruları çöz</a>, sonra eksik kalan yeri oku.'}
+/* alıştırma */
+let E;const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function exNew(){const h=rnd(3,8)/2,q=rnd(4,14)*10,v=rnd(9,15),V=h*q;let a,s,w,t;
+ if(rnd(0,1)){a=h*v;t=`Slop tank'ta ${fmt(V)} m³ su var. Debi ${q} m³/h, hız ${v} knot. Deşarj kaç deniz mili sürer?`;s=`${fmt(V)} ÷ ${q} = ${fmt(h)} saat; ${fmt(h)} × ${v} = ${fmt(a)} deniz mili.`;w=[[h,'Süreyi buldun. Şimdi hızla çarp. '],[V/v,'Hacmi hıza böldün; önce debiye böl. '],[q/v,'Debiyi hıza böldün; hacim hesaba girmedi. ']]}
+ else{const d=h*v;a=V;t=`Rotada uygun parça ${fmt(d)} deniz mili. Hız ${v} knot, debi ${q} m³/h. Pay bırakmadan en çok kaç m³ basabilirsin?`;s=`${fmt(d)} ÷ ${v} = ${fmt(h)} saat; ${fmt(h)} × ${q} = ${fmt(a)} m³.`;w=[[h,'Süreyi buldun. Şimdi debiyle çarp. '],[d*q,'Yolu doğrudan debiyle çarptın; önce hıza bölüp süreyi bul. '],[q*v,'Debiyle hızı çarptın; süre hesaba girmedi. ']]}
+ E={a,s,w};$('ex').textContent=t;$('exa').value='';$('exr').textContent=''}
+function exCheck(){let t=$('exa').value.trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'');const v=parseFloat(t.replace(',','.')),R=$('exr');if(!Number.isFinite(v)){R.textContent='Bir sayı yaz, örneğin 26 veya 32,5.';return}
+ const c=x=>Math.abs(v-x)<=Math.max(.06,x*.005),x=E.w.find(q=>c(q[0]));R.textContent=(c(E.a)?'Doğru. ':x?x[1]:'Bu değil. Önce süreyi (saat) bul. ')+'Çözüm: '+E.s}
+function all(){$('note').value=S.note;sea();bl();gorevStart();open.clear();quiz();exNew();pumpDraw()}
+document.addEventListener('input',e=>{const t=e.target,i=t.id;
+ if(['sx','sv','sw','sa'].includes(i)){sea();return}if(['cq','cl','cd'].includes(i)){bl();return}
+ if(i==='note')S.note=t.value;
+ else if(t.dataset.o){S.o[t.dataset.o]={...oq(t.dataset.o),t:t.value}}
+ else if(t.dataset.oc){const k=t.dataset.oc,o=oq(k);S.o[k]={...o,c:{...o.c,[t.dataset.k]:t.checked}};const p=$('oq'+k).querySelector('.pts');if(p)p.textContent=op(k)+'/2 puan';score()}
+ else return;save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+ else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
+ else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
+ else if(d.u)pick(+d.u);else if(d.d){gorevDoc(+d.d);return}else if(d.g){gorevAns(+d.g);return}else if(b.id==='gx'){gorevNext();return}else if(b.id==='blo'||b.id==='blx'){$('cq').value=150;$('cl').value=100;$('cd').value=b.id==='blo'?.36:.16;bl();return}else if(b.id==='gr'){gorevStart();return}else if(b.id==='up')practice();
+ else if(b.id==='uf'){U=(U+1)%N;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
+ else if(b.id==='exc')exCheck();else if(b.id==='exn')exNew();
+ else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
+ else if(b.id==='newr'){S.q={};S.o={};S.r.done=false;open.clear();quiz();$('sorular').scrollIntoView()}
+ else if(b.id==='again'){open.clear();Q.forEach((_,i)=>{if(qp(i)!==null&&qp(i)<2)delete S.q[i]});O.forEach((_,i)=>{if(op(i)!==null&&op(i)<2)S.o[i]={t:oq(i).t}});quiz()}
+ else if(b.id==='mk'){$('json').value=JSON.stringify({app:KEY,v:1,data:S});const m=x=>$('bk').textContent=x;$('json').select();navigator.clipboard?.writeText($('json').value).then(()=>m('Yedek panoya kopyalandı.'),()=>m('Yedek kutuda hazır; seçip elle kopyala.'))??m('Yedek kutuda hazır; seçip elle kopyala.')}
+ else if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,data:S})],{type:'application/json'}));a.download='hafta5-bolum4-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+ else if(b.id==='ld'){let j;try{j=JSON.parse($('json').value)}catch{}if(j?.app!==KEY||!valid(j.data)){$('bk').textContent='Bu metin bu bölümün yedeği değil. Mevcut ilerlemen değişmedi.';return}S=merge(j.data);all();$('bk').textContent='Yedek yüklendi.'}
+ else return;save()});
+
+function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
+if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}</script></body></html>
