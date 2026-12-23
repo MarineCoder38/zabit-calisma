@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kalkış hazırlığı ve denetim</title>
+<meta name="claude:search" content="Turkish interactive study chapter that combines MARPOL Annex II rules for chemical tankers in port-day scenarios. The reader decides which of six tanks needs a prewash, plans the sailing time, handles deck spills and samples, follows a port State control inspection and answers scored questions. Also: exam prep app, chief officer practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b45">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}b{font-weight:600}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+section:nth-of-type(even){background:var(--panel)}
+section:nth-of-type(even) .tool{background:var(--bg)}
+header{background:var(--band);color:#fff;color-scheme:dark}
+header p{color:#dcebed}
+.where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
+svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
+.tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
+label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:0 0 6px;accent-color:var(--key)}
+select,textarea,input[type=text]{font:16px Barlow,"Segoe UI",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:4px 0 12px}
+textarea{min-height:96px}
+button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border:1px solid var(--key);background:transparent;color:var(--key);border-radius:4px;cursor:pointer}
+button.main{background:var(--key);color:var(--keyink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--res);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:var(--key)}
+.num{font-size:clamp(46px,7vw,72px);line-height:1}
+.bar{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);margin:30px 0 10px}
+header .bar{background:#062229}
+.bar i{display:block;height:100%;background:var(--res);max-width:100%}.bar em{position:absolute;top:-24px;bottom:-5px;border-left:3px solid currentColor;padding-left:5px;font:600 14px/18px Barlow,sans-serif;white-space:nowrap}
+.bar em.l{border-left:0;border-right:3px solid;padding:0 5px 0 0;transform:translateX(-100%)}
+.verdict{font-weight:600}
+.src{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:600;padding-right:18px}dt span{display:block;font-weight:400;color:var(--soft);font-size:15px}dd{max-width:none}
+ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px}.when div{border-top:8px solid var(--line);padding:12px 12px 0 0}.when .on{border-color:var(--res)}.when b{display:block;font-size:20px}
+.cond{list-style:none;padding:0}.cond li{padding-left:92px;position:relative}.cond li::before{content:attr(data-s);position:absolute;left:0;font-weight:600}
+.cond li.no,.no{color:var(--res)}
+.q{border-top:1px solid var(--line);padding:22px 0;max-width:860px!important;margin:0!important}
+.q p{font-weight:600}.q .ans{display:grid;gap:8px}.q .ans button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);background:var(--bg)}
+.q .ans button.ok{border:3px solid var(--key);font-weight:600}.q .ans button.bad{text-decoration:line-through;color:var(--soft)}
+.q .fb{margin-top:12px}.q .fb p{font-weight:400}
+.next{border-top:3px solid var(--key);padding-top:14px;margin-top:32px!important;font-size:19px;max-width:none}.next a{font-weight:600}
+details{border:1px solid var(--line);border-radius:4px;margin:20px 0}summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:44px}details p{padding:0 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cards details{margin:0}.k{color:var(--res)}
+.logic{padding-left:18px;font-style:normal;color:var(--soft)}.logic b{color:var(--ink)}
+.chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:20px 0}.chain li{position:relative;background:var(--panel);padding:16px;margin:0;border-top:8px solid var(--res)}.chain li:nth-child(2){border-top-color:var(--water)}.chain li:nth-child(3){border-top-color:var(--key)}.chain b{display:block;font-size:19px}.chain li+li::before{content:"→";position:absolute;left:-22px;top:18px;font-weight:600}
+.pts{float:right;margin-left:12px;font-weight:600;color:var(--key)}
+a{color:var(--key)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.chain li+li::before{content:"↓";left:16px;top:-34px}.cond li{padding-left:0}.cond li::before{position:static;display:block}}
+#wash text{font-size:18px}#wash .w{font:600 32px BarlowC,"Arial Narrow",sans-serif}#wash .fl{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 15;stroke-linecap:round}#wash .rg{fill:none;stroke:var(--hi);stroke-width:5}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#wash .lq{transition:stroke-dashoffset 1.4s ease-in-out,transform 1.2s ease-in-out}#wash .fl{animation:fl .7s linear infinite}#wash .rg{animation:rg 1.2s ease-in-out infinite alternate}}
+@keyframes fl{to{stroke-dashoffset:-18}}@keyframes rg{to{stroke-width:2}}
+.row{grid-template-columns:9em minmax(0,1fr)}.row dt,.row dd{padding:8px 0!important;border-bottom:1px solid var(--line)!important}.gates{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 18px!important}
+.gates li{margin:0;border-top:8px solid var(--line);padding:12px 8px 0 0;max-width:none}.gates b{display:block}.gates span{display:block;font:600 24px/1.2 BarlowC,"Arial Narrow",sans-serif;margin:6px 0}.gates small{color:var(--soft);font-size:15px}
+.gates .on{border-color:var(--res)}.gates .on span{color:var(--res)}.gates .off{opacity:.55}.gates .off span{font-size:18px}
+.kb{margin:6px 0 18px}.kb div{display:grid;grid-template-columns:5em 1fr 3em;gap:10px;align-items:center;min-height:30px}.kb i{display:block;height:16px;background:var(--line)}.kb em{font-style:normal;text-align:right}.kb .on{font-weight:600}.kb .on i{background:var(--water)}
+sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top:18px}
+@media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
+@keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.gates .good{border-color:var(--key)}.gates .good span{color:var(--key)}#wash #zp{transition:none}
+.tw{overflow-x:auto;margin:14px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-weight:600}
+.leg{margin-top:12px;font-size:16px}.leg li{margin-bottom:4px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.docs button{min-height:64px;border-width:1px 1px 1px 8px}.page{border-left:8px solid var(--key);padding:10px 16px;margin:12px 0 16px;background:var(--panel)}
+#gorev .tool .q{max-width:none!important}#gm{margin-top:14px}
+@media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.docs button{padding:9px 10px}}
+.lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}.lets button{display:flex;gap:10px;align-items:center;text-align:left;font-weight:400;line-height:1.25;padding:6px 10px}.lets b{font:600 26px/1 BarlowC,"Arial Narrow",sans-serif;flex:none;width:18px}.lets button[aria-pressed=true]{background:var(--key);color:var(--keyink)}
+.lets.small{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.lets.small button{justify-content:center;font-weight:600;font-size:19px}
+.log{background:var(--bg);color:var(--ink)}.tw .log th,.tw .log td{padding:8px 12px;border:1px solid var(--line)}.log th{font-size:15px}.log td:last-child{width:70%}.log td b,.log td small{display:block}.log small{color:var(--soft);font-size:15px}
+.wh{margin:-6px 0 14px;font-size:16px;min-height:1.4em}#gemi{max-width:560px;margin:0 auto}
+@media(max-width:560px){.lets{grid-template-columns:repeat(2,minmax(0,1fr))}.lets.small{grid-template-columns:repeat(6,minmax(0,1fr))}.lets.small button{padding:6px 0}.tw .log th,.tw .log td{padding:7px 8px}}
+@media(prefers-reduced-motion:no-preference){#gemi .fl{animation:fl .7s linear infinite}}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:22px auto 0!important}.tabs button{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;color:var(--ink);background:transparent;font-weight:400}.tabs button[aria-selected=true]{background:var(--key);border-color:var(--key);color:var(--keyink);font-weight:600}
+.xp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:28px;border-top:4px solid var(--key);padding-top:20px;align-items:start}.xs{display:grid;gap:8px}.xs button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);line-height:1.3}.xs small{display:block;color:var(--soft);font-size:15px}.xs button[aria-pressed=true]{border:3px solid var(--key);font-weight:600}.xs button[aria-pressed=true] small{font-weight:400}.log .sg td{color:var(--soft);font-size:15px}
+@media(max-width:820px){.xp{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{border-radius:4px;border-bottom:1px solid var(--line)}#xh{scroll-margin-top:80px}}
+#gemi .fl,#wash .fl{stroke:var(--hi);stroke-width:6;stroke-dasharray:12 6;stroke-linecap:butt}
+#gk-m{margin-top:14px}#gorev .ans button.ok{opacity:1;color:var(--ink)}#gorev .tool+.src{margin-top:18px}
+#plan1,#fr-s{max-width:560px;margin:0 auto}.kyg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;align-items:end}#tk button span{overflow-wrap:anywhere}#gt-s{max-width:760px;margin:12px auto 0}#gt .two,#gt{align-items:start}#pe-i{max-width:12em;display:block}#xa{margin-top:16px}#ky-o{border-top:3px solid var(--key);padding-top:14px;margin-top:10px}
+@media(max-width:560px){.kyg{grid-template-columns:minmax(0,1fr)}}
+.rs{--kr:light-dark(#c62828,#ff7b70);--ys:light-dark(#1b7f3b,#6fd08a);max-width:560px}.rc{--kr:light-dark(#b71c1c,#ff8a80);--ys:light-dark(#176b32,#6fd08a);margin:6px 0 14px}#is-s{--kr:light-dark(#c62828,#ff7b70);--ys:light-dark(#1b7f3b,#6fd08a);max-width:560px;margin:0 auto}
+.ev{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#1f8ba0,#0b4a58);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0d5c6c,0 4px 10px #0006}.ev svg{width:28px;height:28px;margin-top:-1px}a:hover>.ev{background:linear-gradient(160deg,#28a3bb,#0d5c6c)}a:active>.ev{transform:scale(.93)}@media(prefers-reduced-motion:no-preference){.ev{transition:transform .15s}}.eve{flex:none;display:grid;place-items:center;width:66px}.evb{display:inline-flex;align-items:center;gap:13px;padding:4px 6px 4px 4px;color:inherit;font-size:16px;font-weight:600;text-decoration:none;border-radius:99px}.evb .ev{width:52px;height:52px}.evb svg{width:32px;height:32px}.eve:focus-visible{outline-offset:-3px}.evp{margin:0 auto 14px!important;max-width:1180px!important}
+.bul{background:light-dark(#ffe3a6,#5a4300);box-shadow:-8px 0 0 light-dark(#ffe3a6,#5a4300),8px 0 0 light-dark(#ffe3a6,#5a4300);border-radius:2px;scroll-margin-top:100px}
+/*buton*/button{min-height:46px;padding:9px 20px;border-width:1.5px;border-radius:24px}button:not(:disabled):hover{background-color:light-dark(#0d5c6c14,#7fd0dd1f)}button:not(:disabled):active{transform:scale(.98)}nav button:not(:disabled):hover{background:none}button.main,.lets button[aria-pressed=true],.tabs button[aria-selected=true]{background:linear-gradient(170deg,#17788b,#0b4a58);border-color:#0000;background-origin:border-box;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #0004}button.main:not(:disabled):hover{background:linear-gradient(170deg,#1c869b,#0d5c6c);background-origin:border-box}select{appearance:none;-webkit-appearance:none;min-height:50px;padding:8px 54px 8px 20px;border:1.5px solid light-dark(#6f979e,#4f7a83);border-radius:25px;font-weight:600;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2317788b'/%3E%3Cpath d='M10 13.500l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/32px,var(--bg);box-shadow:0 2px 6px #0002}select:hover{border-color:var(--key)}textarea,input[type=text]{border-radius:16px;padding:10px 16px}.q .ans button,.docs button,.xs button,.ans button{border-radius:16px;padding:11px 18px}.docs button{border-width:1.5px;padding:10px 16px}.lets button{border-radius:23px;padding:6px 16px}.lets.small button{padding:6px 0}.tabs{gap:8px;margin-bottom:16px!important}.tabs button{border:1.5px solid var(--line);border-radius:23px}details{border-radius:16px}.tool{border-radius:20px}@media(max-width:560px){.lets button{padding:6px 12px}.lets.small button{padding:6px 0}.docs button{padding:9px 12px}}@media(prefers-reduced-motion:no-preference){button{transition:transform .12s}}
+</style></head><body>
+
+<header>
+<p class="evp"><a class="evb" href="index.html"><i class="ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 3.6a1.7 1.7 0 0 1 2.2 0l7.6 6.5c.9.8.4 2.2-.8 2.2H19v5.9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.900h-.9c-1.200 0-1.700-1.400-.8-2.200z" fill="#fff"/><path d="M10 20.200v-4.400a2 2 0 0 1 4 0v4.400z" fill="#ff5400"/></svg></i>Ana sayfa</a></p>
+<p class="where">Hafta 5: Annex II artıkları &nbsp;/&nbsp; Kalkış hazırlığı ve denetim &nbsp;/&nbsp; Bölüm 6/6</p>
+<div class="two">
+<div><h1>Bu gemi limandan ne zaman kalkabilir?</h1>
+<p>Kuzeybatı Avrupa'da bir limandasın. Altı tank boşaldı, kaptan soruyor: "Hazır mıyız?" Cevabı veren, 2. kaptan olarak sensin.</p>
+<p>Bir tank seç, bilgisini oku ve karar ver: <b>bu tank prewash (zorunlu ön yıkama) ister mi?</b></p>
+<p id="due" class="verdict" hidden></p>
+<div class="lets" id="tk" role="group" aria-label="Tank seç"></div></div>
+<div><svg id="plan1" viewBox="0 0 480 300" role="img" aria-label="Gemiye üstten bakış: altı yük tankı, slop tank, manifold, yaşam mahalli ve su altı çıkışı"></svg></div>
+</div>
+<div class="tool" id="tkc" style="margin-top:18px"><h2 id="tkt" style="margin:0 0 8px;font-size:28px"></h2><p id="tkx"></p><div class="btns" id="tkb"></div><div id="tkr" aria-live="polite"></div></div>
+<p id="tks" class="verdict" style="margin-top:16px"></p>
+<p class="src" style="color:#a5babf">Gemiye üstten bakıyorsun, baş sağda, iskele (P, port) yukarıda. <b>1</b> yaşam mahalli, <b>2</b> slop tank (yıkama suyunun toplandığı tank), <b>3</b> manifold (sahil hortumunun bağlandığı yer), <b>4</b> su altı çıkışı, <b>5</b> baş taraf. Çizim temsilîdir; viskozite, sıcaklık ve miktarlar uydurmadır. Kategoriler gerçektir.</p>
+</header>
+
+<nav aria-label="Bölüm içi"><a class="eve" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><i class="ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 3.6a1.7 1.7 0 0 1 2.2 0l7.6 6.5c.9.8.4 2.2-.8 2.2H19v5.9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.900h-.9c-1.200 0-1.700-1.400-.8-2.200z" fill="#fff"/><path d="M10 20.200v-4.400a2 2 0 0 1 4 0v4.400z" fill="#ff5400"/></svg></i></a><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#soru5">Beş soru</a><a href="#bilgi">Bilmen gerekenler</a><a href="#kalkis">Kalkış planı</a><a href="#dokuntu">Döküntü</a><a href="#numune">Numuneler</a><a href="#denetim">Denetim sırası</a><a href="#durumlar">Plan şaşarsa</a><a href="#gorev">Görev: liman günü</a><a href="#kalan">Sana kalan</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+
+<section id="soru5">
+<h2>Boşalan bir tanka bakınca ne sorarım?</h2>
+<p id="a-b9f2f">Beş bölümde beş ayrı konu öğrendin. Gemide bunlar tek bir tankın başında, birkaç dakika içinde sorulur. Yukarıdaki altı tanka verdiğin kararların hepsi şu beş sorudan çıktı:</p>
+<div class="tw"><table><thead><tr><th>Soru</th><th>Neye bakarım?</th><th>Unuttuysan</th></tr></thead><tbody>
+<tr id="s-yuk"><td><b>1. Bu yük ne?</b></td><td>Shipping document ve IBC Code: resmî ad, kategori, viskozite, erime noktası</td><td><a href="bolum1.html#liste">Bölüm 1</a></td></tr>
+<tr id="s-bos"><td><b>2. Usulüne uygun boşaldı mı?</b></td><td>P&amp;A Manual (geminin onaylı Annex II usul kitabı): list, trim, stripping</td><td><a href="bolum2.html#gemide">Bölüm 2</a></td></tr>
+<tr id="s-pre"><td><b>3. Prewash ister mi?</b></td><td>Kategori, tahliye sıcaklığı, liman; varsa muafiyet</td><td><a href="bolum3.html#gerek">Bölüm 3</a></td></tr>
+<tr id="s-su"><td><b>4. Su nereye gider?</b></td><td>Prewash suyu alım tesisine, sonraki su dört şartla denize</td><td><a href="bolum4.html#hangisu">Bölüm 4</a></td></tr>
+<tr id="s-kay"><td><b>5. Nasıl kanıtlarım?</b></td><td>Cargo Record Book, makbuz, sörveyör onayı</td><td><a href="bolum5.html#harfler">Bölüm 5</a></td></tr></tbody></table></div>
+<p id="a-31195" class="logic"><b>Mantığı:</b> Sıra bozulursa cevap da bozulur. Yükün sıcaklığını bilmeden prewash'a, prewash'ı bilmeden suyun yerine karar veremezsin.</p>
+<h3 id="yuk-soguyor">Yük soğurken karar nasıl değişir?</h3>
+<p id="a-0b5bb">Bu soruların en kaypak olanı sıcaklıktır. Aynı yük, aynı tank, aynı gün; ama soğudukça koyulaşır. Sürgüyü sola çek ve <b>kırmızı çizgiyi</b> aklında tut.</p>
+<div class="two" id="isk"><div><svg id="is-s" viewBox="0 0 480 190" role="img" aria-label="Termometre, tank ve 50 mPa·s sınır çizgisi"></svg></div><div class="tool"><label for="is"><span class="r"><span>Tahliye sıcaklığı</span><output id="iso"></output></span></label><input type="range" id="is" min="30" max="55" step="1" value="45"><p class="verdict" id="is-v" aria-live="polite" style="font-size:22px"></p></div></div>
+<p class="src">Solda termometre, ortada tank var. Kesikli kırmızı çizgi, bu yükün viskozitesinin 50 mPa·s'ye ulaştığı sıcaklıktır. Nokta çizginin altına inince yük high-viscosity olur. Yük ve sayılar uydurmadır, 50 sınırı gerçektir.</p>
+<h3 id="karar-yolu">Kendi tankını dene</h3>
+<div class="tool" id="ky"><div class="kyg">
+<label for="ky-k">Kategori<select id="ky-k"><option value="X">X</option><option value="Y" selected>Y</option><option value="Z">Z</option><option value="OS">OS</option></select></label>
+<label for="ky-m">P&amp;A Manual'a uygun boşaldı mı?<select id="ky-m"><option value="1">Evet</option><option value="0">Hayır</option></select></label>
+<label for="ky-v">Tahliye sıcaklığında high-viscosity veya solidifying mi?<select id="ky-v"><option value="0">Hayır</option><option value="1">Evet</option></select></label>
+<label for="ky-f">IBC sütun o'da 16.2.7 var ve liman kuralın saydığı Avrupa sularında mı?<select id="ky-f"><option value="0">Hayır</option><option value="1">Evet</option></select></label>
+<label for="ky-e">Liman devleti prewash muafiyeti verdi mi?<select id="ky-e"><option value="0">Hayır</option><option value="1">Evet</option></select></label></div>
+<div id="ky-o" aria-live="polite"></div></div>
+<p id="a-bd829"><b>High-viscosity:</b> tahliye sıcaklığında viskozitesi 50 mPa·s veya üstünde olan X ya da Y maddesi. <b>Solidifying:</b> erime noktasına çok yakın boşaltılan madde. Erime noktası 15 °C'nin altındaysa fark 5 °C'den, 15 °C veya üstündeyse 10 °C'den azdır.</p>
+<details id="a-9ae45"><summary>Önce sen düşün: Kutuda Z'yi seç, sonra "high-viscosity" sorusuna Evet de. Sonuç neden değişmiyor?</summary><p>High-viscosity prewash'ı yalnızca Category Y için yazılmıştır, tanımı da yalnızca X ve Y'yi kapsar. Koyu bir Z yükü bu yüzden prewash istemez. Ama Z tankı Manual'a uygun boşaltılamadıysa prewash gerekir.</p></details>
+<p class="next">Soruları biliyorsun, tablo da nereye bakacağını söylüyor. <a href="#bilgi">Peki cevabı veren kurallar neler?</a></p>
+</section>
+
+<section id="bilgi">
+<h2>Kalkmadan önce hangi kuralları bilmeliyim?</h2>
+<p id="a-b8ddc">Resim, kuralı hatırlatır; kuralın kendisi burada yazılı. Beş bölümde ayrı ayrı gördüğün, kalkış kararını veren kurallar bunlardır.</p>
+<h3 id="dort-neden">Prewash hangi durumlarda zorunlu?</h3>
+<p id="a-6f9aa">Dört durumdan <b>biri bile</b> yeter:</p>
+<ol><li id="a-18ee9"><b>Yük Category X ise.</b> Tank, tahliye limanından ayrılmadan prewash edilir.</li>
+<li id="a-54269"><b>Y veya Z yükü, P&amp;A Manual'a uygun boşaltılamadıysa.</b> Kalan artık, sörveyörün kabul ettiği başka bir yolla kuraldaki miktara indirilirse prewash gerekmez.</li>
+<li id="a-cd690"><b>Y yükü high-viscosity veya solidifying ise.</b> Buna tahliye sıcaklığına bakarak karar verilir.</li>
+<li id="a-32e9e"><b>Y yükü persistent floater ise ve liman belirli Avrupa sularındaysa.</b> Bu sular Kuzeybatı Avrupa suları, Baltık Denizi, Batı Avrupa suları ve Norveç Denizi'dir. Yük, IBC Code'da 16.2.7 ile işaretlidir. Kural 1 Ocak 2021'den beri yürürlükte.</li></ol>
+<p id="a-606e6">Bunlardan önce gelen kural şudur: her prewash'tan ve her deşarjdan önce tank, Manual'daki usulle <b>olabildiğince boşaltılır</b>. Prewash, yarım bırakılmış bir stripping'in yerini tutmaz.</p>
+<h3 id="ne-zaman-biter">Prewash ne zaman bitmiş sayılır?</h3>
+<p id="a-ef914"><b>Category X:</b> Su, içindeki madde <b>ağırlıkça %0,1 veya altına</b> inene kadar alım tesisine verilir. Bunu sörveyörün aldığı numune gösterir. Sınıra inince iş bitmez; tankta kalan su da <b>tank boşalana kadar</b> aynı yere gider. Ölçüm gemiyi gereksiz bekletecekse liman devleti, Manual'daki onaylı prewash usulünü ölçümün yerine kabul edebilir.</p>
+<p id="a-7f71b"><b>Category Y (3. ve 4. durum):</b> Onaylı prewash usulü uygulanır, su tank boşalana kadar alım tesisine verilir. Persistent floater'da bu tesis <b>tahliye limanında</b> olmalıdır.</p>
+<h3 id="muafiyet-uc">Prewash yapmadan kalkabilir miyim?</h3>
+<p id="a-e91d0">Muafiyeti <b>kaptan ister, liman devleti verir</b>. Üç yolu vardır:</p>
+<ul><li id="a-18fde">Tanka aynı veya uyumlu bir yük yüklenecek ve tank yüklemeden önce yıkanmayacak, ballast alınmayacak.</li>
+<li id="a-126aa">Tank denizde yıkanmayacak, ballast alınmayacak; prewash başka limanda yapılacak. O limanda yeterli tesis olduğu <b>yazılı</b> doğrulanmış olacak.</li>
+<li id="a-14531">Artık, onaylı havalandırma usulüyle giderilecek.</li></ul>
+<h3 id="denize-dort">Hangi su, hangi şartla denize gider?</h3>
+<p id="a-525ad">Zorunlu prewash bitip tank boşaldıktan sonra konan su ile prewash istemeyen bir tankın yıkama suyu denize verilebilir. Dört şart <b>aynı anda</b> sağlanır: gemi yolda ve en az <b>7 knot</b>; çıkış su hattının altından ve onaylı en yüksek debiyi aşmadan; en yakın karadan en az <b>12 deniz mili</b>; derinlik en az <b>25 m</b>. 60° güney enleminin güneyinde, yani Antarktika bölgesinde hiçbir artık denize verilmez. Arktik sularda da yasaktır.</p>
+<h3 id="onay-kim">Sörveyör neyi onaylar?</h3>
+<ul><li id="a-246da">X tankının prewash'ı yapıldıysa veya bir muafiyet verildiyse: Cargo Record Book <b>(J)</b>.</li><li id="a-35a57">X'te konsantrasyon ölçülüp sınıra inildiyse: <b>(K)</b>.</li><li id="a-746af">Y veya Z'nin tahliyesine, stripping'ine ya da prewash'ına kendisi tanık olduysa: onu da onaylar.</li></ul>
+<details id="a-fb3c8"><summary>Önce sen düşün: X tankında ölçüm %0,08 çıktı, tankta hâlâ 3 m³ su var. Bu suyu denizde verebilir misin?</summary><p>Hayır. Sınıra inmek, kalan suyu serbest bırakmaz. O 3 m³ de alım tesisine gider ve tank boşalır. Denize gidebilecek olan, ondan sonra tanka koyacağın sudur.</p></details>
+<p class="next">Kuralları biliyorsun. Kaptan ise saat istiyor. <a href="#kalkis">Kalkış saatini nasıl söylersin?</a></p>
+</section>
+
+<section id="kalkis">
+<h2>Kalkış saatini hangi iş belirler?</h2>
+<p id="a-fb4f2"><b>Aklında çamaşırhane gibi kalsın:</b> Tek makinen varsa dört sepet arka arkaya girer. Makine gelmeden de hiçbiri başlamaz. Limanda sepet prewash isteyen tank, makine ise prewash suyunu alan alım aracıdır.</p>
+<p id="a-ee9b7">Üç şeyi üst üste koyarsın: işin <b>başlayabildiği</b> saat, prewash'ların <b>toplam süresi</b> ve sörveyörün <b>kontrolü</b>.</p>
+<div class="tool" id="gt"><div class="two"><div><label for="gt-a"><span class="r"><span>Alım aracının geliş saati</span><output id="gt-ao"></output></span></label><input type="range" id="gt-a" min="10" max="18" step="0.5" value="13">
+<p class="src" style="margin-bottom:6px">Aynı anda kaç tankta prewash?</p><div class="btns" style="margin-top:0"><button id="gt-1" data-gt="1">Tek tank</button><button id="gt-2" data-gt="2">İki tank</button></div>
+<label class="check"><input type="checkbox" id="gt-g" checked> 3S'nin stripping pompası bozuldu, o da prewash istiyor</label></div>
+<div><p class="verdict" id="gt-t" style="font-size:22px"></p><p id="gt-w"></p></div></div>
+<svg id="gt-s" viewBox="0 0 480 312" role="img" aria-label="Zaman çizelgesi: tahliye, prewash ve sörveyör kontrolü"></svg></div>
+<p class="src">Tahliye 12.00'de biter. Prewash süreleri suyun sahile basılmasını da içerir. Bütün süreler uydurmadır. Aynı anda iki tank, ancak Manual izin veriyor, makinelere basınç yetiyor ve alım tesisi o debiyi alabiliyorsa olur.</p>
+<h3 id="plan-ornek">Çözümlü örnek</h3>
+<p id="a-3cf86">Tahliye 12.00'de bitti, araç 13.00'te geldi. Üç tank sırayla 90, 60 ve 60 dakika sürüyor. Sörveyör kontrolü 30 dakika.</p>
+<p id="a-f0e64"><b>Başlangıç</b> = geç olan saat = 13.00. <b>Prewash</b> = 90 + 60 + 60 = 210 dakika = 3 saat 30 dakika. <b>En erken kalkış</b> = 13.00 + 3.30 + 0.30 = <b>17.00</b>.</p>
+<h3 id="plan-sen">Şimdi sen çöz</h3>
+<div class="tool"><p id="pe-t"></p><label for="pe-i">En erken kalkış saati (örnek: 16.30)</label><input type="text" id="pe-i" inputmode="decimal" autocomplete="off"><div class="btns"><button id="pe-c" class="main">Kontrol et</button><button id="pe-n">Yeni soru</button></div><p id="pe-m" aria-live="polite"></p></div>
+<h3 id="plan-sira">Hangi tanktan başlarım?</h3>
+<p id="a-9ddb4" class="logic"><b>Mantığı:</b> Kural sıra vermez. Isıtılan ve koyu yükü bekletme; soğudukça zor akar. Category X tankını sona bırakma; sörveyörün onayı olmadan o iş kapanmaz. Kolay ve kısa tank, araya sıkıştırılabilecek olandır.</p>
+<p class="next">Plan tıkır tıkır işliyor. Tam o sırada biri "Döküldü!" diye bağırıyor. <a href="#dokuntu">İlk dakikada ne yaparsın?</a></p>
+</section>
+
+<section id="dokuntu">
+<h2>Güverteye yük dökülürse ilk ne yaparım?</h2>
+<p id="a-26f23">Dökülme en çok yük elleçlenirken, yani limanda olur. İlk üç iş her büyüklükte bellidir: <b>alarm ver</b>; <b>bütün yük işlemlerini durdur, valfleri ve kapakları kapat</b>; <b>gemi acil durum planını başlat</b>. Önce insan, sonra gemi ve deniz gelir.</p>
+<div class="two" id="fr"><div><svg id="fr-s" viewBox="0 0 480 300" role="img" aria-label="Güvertenin kıçtan kesiti: manifold, damla tavası, frengi ve deniz"></svg></div>
+<div class="tool"><p id="a-c6f4f"><b>Aklında küvet gibi kalsın:</b> tıpa takılıysa su içeride kalır. Güvertenin tıpası <b>frengi tıpasıdır</b> (scupper plug); frengi, güvertedeki suyu denize akıtan deliktir.</p><div class="btns"><button data-fr="1">Frengi kapalı</button><button data-fr="0">Frengi açık</button></div><p class="verdict" id="fr-v" aria-live="polite"></p></div></div>
+<ol class="leg"><li id="a-c3423"><b>Manifold:</b> sahil hortumunun gemiye bağlandığı yer. Sızıntı en çok burada beklenir.</li><li id="a-44d41"><b>Damla tavası</b> (drip tray): bağlantının altında durur, damlayan yükü tutar.</li><li id="a-5648c"><b>Dökülen yük.</b></li><li id="a-9fb00"><b>Frengi:</b> yük işlemi başlamadan etkili biçimde tıpalanır.</li><li><b>Deniz.</b></li></ol>
+<p class="src">Kıçtan bakıyorsun, sancak bordayı görüyorsun. Çizim temsilîdir.</p>
+<h3 id="dok-kucuk">Küçük döküntü ile büyüğü nasıl ayırırım?</h3>
+<div class="tw"><table><thead><tr><th></th><th>Küçük, yerinde kalmış</th><th>Yayılan veya buharı insana gelen</th></tr></thead><tbody>
+<tr id="dok-insan"><td><b>İnsan</b></td><td>Yükün SDS'ine (güvenlik bilgi formu) uygun koruyucu donanım</td><td>Ekip tam donanım ve solunum cihazıyla girer, diğerleri uzaklaşır</td></tr>
+<tr id="dok-gemi"><td><b>Gemi</b></td><td>İş durur, kaynağı bulunur</td><td>Yaşam mahalli kapıları kapanır, kapalı devre olmayan havalandırma durur, terminale haber verilir</td></tr>
+<tr id="dok-sivi"><td><b>Sıvı</b></td><td>Yüke uygun emici malzemeyle toplanır</td><td>Emniyetliyse slop tank'a veya başka bir kaba alınır</td></tr>
+<tr id="dok-kayit"><td><b>Kayıt</b></td><td>Denize gitmediyse jurnale yaz ve kaptana bildir</td><td>Denize gittiyse yetkililere bildirim ve Cargo Record Book (I)</td></tr></tbody></table></div>
+<p id="a-6c913">Can tehlikesi varsa ve sıvı emniyetle toplanamıyorsa denize yıkanabilir. Bu karar <b>kaptanındır</b>. O zaman bol su, uzaktan ve <b>püskürterek</b> verilir; doğrudan jet tutulmaz. Rüzgâr üstünden yaklaşılır, kenardan ortaya gidilir.</p>
+<p id="a-f9833" class="logic"><b>Mantığı:</b> Jet, sıvıyı sıçratır ve yayar. Kenardan başlamak döküntüyü ortada tutar.</p>
+<details id="a-e48b9"><summary>Önce sen düşün: Yağmur yağdı, güvertede su birikti. Frengi tıpasını açıp gidebilir misin?</summary><p>Hayır. Temiz yağmur suyunu akıtmak için geçici olarak açılan frenginin başında durulur. Dökülme olursa hemen kapatılır. Suda yük veya yağ izi varsa denize akıtılmaz, slop tank'a alınır.</p></details>
+<h3 id="smpep-icerik">SMPEP'te ne bulurum?</h3>
+<p id="a-d2107">SMPEP, 150 groston ve üzeri her NLS (zararlı sıvı madde) gemisinde bulunması gereken, onaylı acil durum planıdır. Kaptanın ve zabitlerin anladığı dilde yazılır. İçinde en az dört şey vardır:</p>
+<ol><li id="a-16c7a">Olayı <b>bildirme</b> usulü.</li><li id="a-81830">Aranacak yetkililerin ve kişilerin <b>listesi</b>.</li><li id="a-daa6b">Deşarjı azaltmak veya durdurmak için gemide <b>hemen</b> yapılacaklar.</li><li id="a-e616a">Kirlilikle mücadelede kıyı yetkilileriyle <b>birlikte çalışma</b> usulü ve gemideki irtibat noktası.</li></ol>
+<h3 id="bildirim">Ne zaman ve kime bildirmek zorundayım?</h3>
+<p id="a-04b89">Rapor, <b>gecikmeden</b> en yakın kıyı devletine gider. Bu görev kaptanındır; bilgiyi hazırlayan çoğu zaman sensin. Limandaysan aranacak yer SMPEP'teki listede yazar. Şu durumlarda rapor zorunludur:</p>
+<ul><li id="a-46d39">Yük denize gitti ya da gitme <b>olasılığı</b> var. Nedeni ne olursa olsun, can veya gemi emniyeti için bile bile verilmiş olsa da.</li>
+<li id="a-ada12">Denize su verirken izin verilen <b>miktarı veya debiyi</b> aştın.</li>
+<li id="a-342b4">15 m ve üzeri gemide geminin emniyetini bozan bir hasar oldu: çatma, karaya oturma, yangın, patlama, su alma.</li>
+<li id="a-6f482">Seyir emniyetini bozan bir arıza oldu: dümen, ana makine, elektrik üretimi.</li></ul>
+<p id="a-4e902" class="logic"><b>Mantığı:</b> Kıyı devleti dökülmeyi bekleyemez; bariyeri ve tekneyi hazırlamak zaman alır. Bu yüzden "henüz dökülmedi" raporu geciktirmez.</p>
+<h3 id="rapor-icerik">Raporda ne yazar?</h3>
+<p id="a-30bac">Dört bilgi yeter: <b>hangi gemi</b>; olayın <b>zamanı, türü ve yeri</b>; maddenin <b>adı ve miktarı</b>; yaptıkların ve istediğin <b>yardım</b>. Bilgin eksikse beklemezsin; ilk raporu verir, kalanını ek raporla tamamlarsın. Raporlama usulü SMPEP'te yazar.</p>
+<p class="next">Her dökülen, tanktan gelmez. Dolapta duran küçük şişeler de yüktür. <a href="#numune">Eski numuneleri ne yaparsın?</a></p>
+</section>
+
+<section id="numune">
+<h2>Numune dolabındaki eski şişeler kimin sorunu?</h2>
+<p id="a-98580">Numune (cargo sample), yükten alınan küçük örnektir. Yükün gemiye nasıl geldiğini kanıtlar. Ama şişedeki de Annex II maddesidir; miktarın azlığı onu denize dökülebilir yapmaz.</p>
+<dl>
+<dt id="num-yer">Nerede durur?</dt><dd>Yük bölgesindeki ayrılmış yerde: şişeler kaymasın diye <b>bölmeli</b>, yüklere dayanıklı malzemeden, <b>havalandırılan</b> bir dolap. Birbiriyle tehlikeli tepkiyen numuneler yan yana konmaz.</dd>
+<dt id="num-etiket">Üstünde ne yazar?</dt><dd>Tarih ve saat, liman, yük, tank ve manifold numarası, numunenin türü, alan kişi ve <b>MARPOL kategorisi</b>. Mühür numarası ayrı bir listede tutulur.</dd>
+<dt id="num-sure">Ne kadar saklanır?</dt><dd><b>Gerekenden uzun değil.</b> Süreyi şirket belirler. Kılavuzun önerisi, şirket veya kiracı başka istemedikçe tahliyeden sonra <b>en çok üç aydır</b>. İnhibitörlü (polimerleşmesi geciktirilmiş) numune, inhibitörün süresinden uzun tutulmaz.</dd>
+<dt id="num-son">Sonunda nereye gider?</dt><dd>Şirketin emniyet yönetim sistemindeki (SMS) usulle gemide uygun bir yük veya slop tank'ına ya da sahile. Sahile verilirse tarih, yer, adet, miktar ve teslim makbuzu kaydedilir.</dd></dl>
+<p id="a-6edce" class="logic"><b>Mantığı:</b> Slop tank'a boşalttığın numune, oradaki suya karışır. Önce uyumlu mu ve o suyu sonra nereye vereceksin, onu düşün. Bir şişe Category X, denize verilecek temiz bir planı bozar.</p>
+<p class="next">Tanklar, güverte ve dolap düzenli. Rampadan bir yabancı çıkıyor. <a href="#denetim">Liman devleti denetçisi nereden başlar?</a></p>
+</section>
+
+<section id="denetim">
+<h2>Denetçi gemide hangi sırayla ilerler?</h2>
+<p id="a-5e449"><b>Aklında doktor gibi kalsın:</b> Önce dosyana bakar, sonra yüzüne. İkisi de iyiyse film istemez. Liman devleti denetçisi (PSCO, port State control officer) de her gemiyi baştan sona incelemez; şüphe buldukça derine iner.</p>
+<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 372" role="img" aria-label="Geminin sancak bordadan görünüşü ve denetçinin her adımda bulunduğu yer"></svg></div>
+<div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<h3 id="numaralar">Çizimdeki numaralar ne?</h3>
+<ol class="leg"><li id="a-c41cd"><b>Gemi ofisi:</b> belgelerin durduğu yer.</li><li id="a-1fb19"><b>Güverte:</b> bakım durumunun ilk görüldüğü yer.</li><li id="a-e9aad"><b>Manifold:</b> hortum bağlantıları ve damla tavaları.</li><li id="a-c5894"><b>Yük tankları:</b> pompa ve stripping düzeni.</li><li id="a-54826"><b>Su altı çıkışı:</b> suyun denize verildiği yer.</li><li><b>Denetçi.</b></li></ol>
+<p class="src">Sancak bordadan bakıyorsun, baş sağda. Sıra IMO denetim kılavuzundan, altıya bölme bizimdir. Çizim temsilîdir.</p>
+<h3 id="tahliyede-denetim">Tahliye ve prewash sırasında neye bakar?</h3>
+<p id="a-08420">Denetçi veya sörveyör, iş sürerken de gelebilir. Senden şu dört bilgiyi ister:</p>
+<ul><li id="a-445a2">Geminin yükleme ve tahliye programı.</li><li id="a-0331d">Tahliye ve stripping Manual'a uygun yapılabiliyor mu? Yapılamıyorsa neden?</li><li id="a-560e6">Stripping'i zorlaştıran ne var: karşı basınç, soğuk hava, arıza?</li><li id="a-03165">Prewash için muafiyet istiyor musun?</li></ul>
+<p id="a-90545">Prewash için Manual'da şunları arar: yıkama makinelerinin <b>basıncı</b>, bir <b>çevrimin</b> süresi ve su miktarı, yükün yıkama <b>programı</b>, suyun <b>sıcaklığı</b> ve varsa özel usuller. Sen de işe başlamadan bu beş bilgiyi bulup yaz.</p>
+<h3 id="suphe">Kaçak deşarjdan şüphelenirse ne ister?</h3>
+<p id="a-e34fe">Cargo Record Book'tan yükleme, tahliye, ballast ve tank temizliğini kapsayan tam bir çevrimin kopyasını ve tank planını alabilir. Deşarj saatlerini jurnaldeki <b>karaya uzaklık, hız ve derinlikle</b> karşılaştırır. Tahliye sıcaklığının kayıtlarını da isteyebilir. Defterin ile köprü jurnalinin aynı hikâyeyi anlatması bu yüzden önemlidir.</p>
+<h3 id="alikoyma">Hangi eksik gemiyi tutturabilir?</h3>
+<p id="a-9e027">Kılavuz, Annex II için alıkoymayı (detention) gerektirebilecek dört eksik sayar:</p>
+<ul><li id="a-fa47e">P&amp;A Manual gemide yok.</li><li id="a-c65b0">Yükün kategorisi belirlenmemiş.</li><li id="a-a6a83">Cargo Record Book yok.</li><li id="a-2f6bf">Suyu izinsiz denize veren bir <b>bypass</b> (kaçak hat) takılmış.</li></ul>
+<h3 id="usul-bilgisi">Belgeler tamamsa iş biter mi?</h3>
+<p id="a-feeb7">Her zaman değil. Kaptanın veya mürettebatın kirliliği önleme usullerini bilmediğine dair <b>açık belirti</b> (clear grounds) varsa denetçi usulleri de denetler. Durum düzelene kadar gemi kalkamaz. Kusursuz bir Manual, onu açmamış bir zabiti kurtarmaz.</p>
+<p class="next">Sıra belli. Ama gemide işler hep kitaptaki gibi gelmez. <a href="#durumlar">Plan şaşınca ne yaparsın?</a></p>
+</section>
+
+<section id="durumlar">
+<h2>Plan şaşarsa ne yaparım?</h2>
+<p id="a-d1cc3">Önce konuyu, sonra durumu seç. Resme bak, olayı oku ve <b>kararını kendi kendine söyle</b>, sonra cevabı aç. Resim o zaman yeşile döner, kuralı ve nedeni altında yazar.</p>
+<div class="tabs" id="xt" role="tablist" aria-label="Konular"></div>
+<div class="xp" id="xp" role="tabpanel"><div id="xs" class="xs" role="group" aria-label="Durumlar"></div>
+<div><h3 id="xh" style="margin-top:0"></h3><svg id="xr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="xrc" class="rc" aria-live="polite"></p><p id="xd"></p><button id="xo" class="main">Kararımı verdim, göster</button><div id="xa"></div></div></div>
+<p class="src">Olaylar ve sayılar uydurmadır. Kendi geminde P&amp;A Manual ve şirket usulü geçerlidir.</p>
+<p class="next">Tek tek olayları çözdün. <a href="#gorev">Hepsi aynı gün başına gelirse?</a></p>
+</section>
+
+<section id="gorev">
+<h2>Görev: bir liman günü, yedi karar</h2>
+<p>Yeni sefer, yeni yükler. Liman yine Kuzeybatı Avrupa'da. <b>1P Toluene</b> (Y), <b>2P Palm oil</b> (Y), <b>3P Ethylene glycol</b> (Z). Her kararda önce <b>doğru belgeyi aç</b>, sonra <b>karar ver</b>.</p>
+<div class="tool"><p class="src" id="gk-n"></p><h3 id="gk-t" style="margin-top:0"></h3><div id="gk-s"></div>
+<p class="verdict" id="gk-q"></p><div class="docs" id="gk-d"></div>
+<div id="gk-p" class="page" hidden></div><div class="q" style="border:0;padding:0"><div class="ans" id="gk-a"></div></div><p id="gk-m" aria-live="polite"></p>
+<div class="btns"><button id="gk-x" class="main" hidden>Devam et</button><button id="gk-r">Baştan başla</button></div></div>
+<p class="src">Gemi, saatler, sıcaklıklar ve miktarlar uydurmadır. Kategoriler ve IBC Code satırı gerçektir.</p>
+<p class="next">Bir günü baştan sona yönettin. <a href="#kalan">Bunların hangisi her gün senin işin?</a></p>
+</section>
+
+<section id="kalan">
+<h2>2. kaptan olarak sana ne kalır?</h2>
+<ul><li id="a-19bd0"><b>Varıştan önce:</b> her tank için beş soruyu cevaplayıp prewash listesini çıkarmak, alım tesisini ve sörveyörü acenteyle ayarlamak.</li><li id="a-68aaa"><b>Tahliye sırasında:</b> yükün sıcaklığını ve stripping'i izlemek. İkisi de prewash kararını değiştirebilir.</li><li id="a-861c2"><b>Kalkıştan önce:</b> prewash, makbuz ve sörveyör onayı bitmeden "hazırız" dememek.</li><li id="a-0d2bb"><b>Denizde:</b> hangi suyun denize gidebileceğini, hangisinin gemide kalacağını yazılı bildirmek.</li><li id="a-0a875"><b>Her gün:</b> frengileri, damla tavalarını, döküntü malzemesini ve numune dolabını gözden geçirtmek.</li></ul>
+<h3 id="denetci">Denetçi sorarsa ne gösteririm?</h3>
+<p id="a-275f9">Uygunluk sertifikasını (Certificate of Fitness), Cargo Record Book'u, P&amp;A Manual'ı, yük planını, shipping document'ı, alım tesisi makbuzlarını ve SMPEP'i (deniz kirliliği acil durum planı). Defterde eksik varsa bekleyen prewash veya artık işini sen söylersin; onun bulmasını beklemezsin.</p>
+<h3 id="goster">Gemide yap ve göster</h3>
+<p id="a-c7113">Bir sonraki tahliye için altı sütunlu bir tablo yap: tank, yük ve kategori, tahliye sıcaklığındaki viskozite, prewash gerekir mi, su nereye gider, hangi harfler yazılır. Tabloyu kaptana anlat ve kalkış saatini gerekçesiyle söyle.</p>
+<h3 id="not-baslik">Kendi pratik notun</h3>
+<label for="note">Kendi geminden not al: döküntü malzemesi nerede, numune dolabının anahtarı kimde, prewash isteyen yükler hangileri?</label><textarea id="note"></textarea>
+<p class="next">Haftanın sonuna geldin. <a href="#sorular">Bakalım beş bölümü bir arada kullanabiliyor musun?</a></p>
+</section>
+
+<section id="sorular">
+<h2>Kontrol soruları</h2>
+<p>Şıklar kapalı gelir. Önce cevabı kafandan söyle, sonra şıkları aç. Her soru en fazla 2 puandır: ilk denemede doğru 2, ikincide 1, sonrası 0. Açık uçlu sorularda önce cevabını yaz, sonra ölçütlerle karşılaştırıp kendin işaretle.</p>
+<div class="num" id="score"></div><p id="scoret" aria-live="polite"></p>
+<div class="btns"><button id="again">Eksik kalanları yeniden sor</button></div>
+<div id="qs"></div>
+<div class="tool" id="plan" style="margin-top:24px"><h3 style="margin-top:0">Tekrar planı</h3><p id="plant" aria-live="polite"></p><div class="btns"><button id="fin" class="main">Turu bitir ve kaydet</button><button id="newr">Yeni tur başlat</button></div><p class="src" id="planh"></p></div>
+<p class="next">Soruları bitirdin mi? <a href="#ozet">Can alıcı cümleleri bir de ezberden söyle.</a></p>
+</section>
+
+<section id="ozet">
+<h2>Hızlı tekrar</h2>
+<p id="a-00930">Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<div class="cards">
+<details id="a-0cb2d"><summary>Boşalan tanka sorulan beş soru?</summary><p><b class="k">Yük ne, usulüne uygun boşaldı mı, prewash ister mi, su nereye, nasıl kanıtlarım?</b></p></details>
+<details id="a-b9228"><summary>Hangi yük her zaman prewash ister?</summary><p><b class="k">Category X.</b> <span class="src">Ancak liman devleti muaf tutabilir.</span></p></details>
+<details id="a-487b9"><summary>Bir Z tankı ne zaman prewash ister?</summary><p><b class="k">Manual'a uygun boşaltılamadığında.</b></p></details>
+<details id="a-301a0"><summary>En erken kalkış nasıl bulunur?</summary><p><b class="k">Tahliye bitişi ile alım aracının gelişinden geç olanı + prewash + sörveyör kontrolü.</b></p></details>
+<details id="a-77544"><summary>Prewash suyu slop tank'taki suya karıştı. Ne olur?</summary><p><b class="k">Hepsi alım tesisine gider.</b></p></details>
+<details id="a-3a7dd"><summary>Dökülmede ilk üç iş?</summary><p><b class="k">Alarm, işlemleri durdur ve valfleri kapat, acil durum planı.</b></p></details>
+<details id="a-ff599"><summary>Eski numune denize dökülür mü?</summary><p><b class="k">Hayır.</b> <span class="src">SMS usulüyle uygun tanka veya sahile.</span></p></details>
+<details id="a-91b4d"><summary>Denetçi ilk neyi ister?</summary><p><b class="k">Sertifikayı ve Cargo Record Book'u.</b></p></details>
+<details id="a-9a0aa"><summary>Alıkoyma nedeni olabilen dört eksik?</summary><p><b class="k">Manual yok, kategori yok, defter yok, izinsiz bypass var.</b></p></details>
+<details id="a-7e0ec"><summary>Zabit usulü bilmiyorsa ne olabilir?</summary><p><b class="k">Durum düzelene kadar gemi kalkamaz.</b></p></details>
+</div>
+<h3 id="resim-tekrar">Resimden hatırla</h3>
+<p id="a-3bfaa">Yanlış resme bak ve sor: <b>nesi yanlış, ben ne yaparım?</b> Sonra yeşil resmi aç.</p>
+<div class="tool" id="rk"><h3 id="rr-t" style="margin-top:0"></h3><svg id="rr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="rrc" class="rc" aria-live="polite"></p><div id="rr-a"></div><div class="btns"><button id="rr-o" class="main">Yeşil resmi göster</button><button id="rr-n">Başka resim</button></div></div>
+<p class="next">Bir önceki konuya dönmek istersen: <a href="bolum5.html">Bölüm 5: Cargo Record Book</a>. Hafta 5 burada bitti. Sırada Hafta 9, stabilite var.</p>
+</section>
+
+<section id="terimler">
+<h2>Sözlük: bir terimi unutursan</h2>
+<dl>
+<dt id="a-4f164">Prewash<span>Zorunlu ön yıkama</span></dt><dd>Annex II'nin bazı tanklar için istediği yıkama. Suyu alım tesisine verilir.</dd>
+<dt id="a-85c61">Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su.</dd>
+<dt id="a-5ae2d">Normal tank yıkama</dt><dd>Zorunlu prewash dışındaki yıkama. Suyu, şartları sağlanırsa denize verilebilir.</dd>
+<dt id="a-6b8e3">Alım tesisi<span>Reception facility</span></dt><dd>Gemi artığını alan sahil tesisi, barge (duba) veya kamyon.</dd>
+<dt id="a-69c35">Sörveyör<span>Authorized surveyor</span></dt><dd>Liman devletinin Annex II denetimi için yetkilendirdiği kişi.</dd>
+<dt id="a-4551e">PSCO<span>Port State control officer</span></dt><dd>Liman devleti denetçisi.</dd>
+<dt id="a-706aa">Clear grounds<span>Açık belirti</span></dt><dd>Denetçinin daha ayrıntılı incelemeye geçmesini haklı kılan gözlem.</dd>
+<dt id="a-5e8f0">Detention<span>Alıkoyma</span></dt><dd>Eksik giderilene kadar geminin limanda tutulması.</dd>
+<dt id="a-4c305">Persistent floater</dt><dd>Suda erimeden ve buharlaşmadan yüzeyde kalan yük. IBC Code'da 16.2.7 ile işaretlidir.</dd>
+<dt id="a-b327d">Frengi<span>Scupper</span></dt><dd>Güvertedeki suyu denize akıtan delik.</dd>
+<dt id="a-7297f">Damla tavası<span>Drip tray</span></dt><dd>Manifold bağlantısının altındaki toplama kabı.</dd>
+<dt id="a-34bc0">Bypass</dt><dd>Suyu izin verilen yolun dışından denize götüren kaçak hat.</dd>
+<dt id="a-5b23f">Certificate of Fitness (CoF)</dt><dd>Geminin hangi kimyasalları hangi tankta taşıyabileceğini gösteren uygunluk sertifikası.</dd>
+<dt id="a-20f62">P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
+<dt id="a-0c2ea">SMPEP</dt><dd>Zararlı sıvı maddeler için gemideki deniz kirliliği acil durum planı.</dd>
+<dt id="a-040bd">SDS<span>Safety data sheet</span></dt><dd>Yükün insana, yangına ve tepkimeye karşı tehlikesini anlatan güvenlik bilgi formu.</dd>
+</dl></section>
+
+<section id="kayit">
+<h2>İlerleme yedeği ve kaynaklar</h2>
+<div class="two"><div><h3 id="a-9c574" style="margin-top:0">Yedek</h3>
+<p id="a-258ac">Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
+<div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
+<p id="bk" aria-live="polite"></p>
+</div><div>
+<h3 id="a-a4d35" style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg. ve App.</b> Annex II kuralıdır, <b>IBC Code</b> da kuraldır. <b>A.1206(34)</b> IMO'nun liman devleti denetimi kılavuzudur; <b>ISGOTT</b> petrol, <b>TSG(C)</b> kimyasal tankerler için emniyet kılavuzudur. Kılavuz öneri verir. <b>Mantığı</b>, benzetmeler, süreler ve örnek olaylar kaynakta yazmaz; sınavda kural diye yazma.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Altı tank, beş soru ve yazılı kurallar</b></p>
+<ul><li id="a-68873">Kategoriler: <span class="src">IBC Code Ch. 17, MEPC.318(74). Dibutyl phthalate X; Toluene, Castor oil, Palm oil, Methyl alcohol Y; Ethylene glycol Z</span></li><li id="a-2271d">Castor oil ve Palm oil'de 16.2.6, 16.2.7, 16.2.9: <span class="src">aynı tablo, sütun o</span></li><li id="a-07649">X yükünde prewash: <span class="src">Reg. 13.6.1.1, 13.6.1.3</span></li><li id="a-848c1">Manual'a uygun boşaltılamayan Y veya Z: <span class="src">Reg. 13.7.1.2, 16.8</span></li><li id="a-0e5a4">High-viscosity ve solidifying Y: <span class="src">Reg. 1.15.1, 1.17.1, 13.7.1.3</span></li><li id="a-ca33c">Persistent floater ve alanlar: <span class="src">Reg. 13.7.1.4, 13.9; IBC Code 16.2.7. 1 Ocak 2021'den beri</span></li><li id="a-ec46c">Muafiyet: <span class="src">Reg. 13.4, 16.6, 16.7</span></li><li id="a-c0f4e">Havalandırma: <span class="src">Reg. 13.3; App. 7</span></li><li id="a-61759">Denize verme şartları: <span class="src">Reg. 13.2.1, 13.6.1.2, 13.7.1.1</span></li><li id="a-64cec">Sıcak su, 60 °C: <span class="src">App. 6</span></li><li id="a-8ef49">Önce tankı olabildiğince boşaltma: <span class="src">Reg. 13.1.2</span></li><li id="a-0d0f3">X'te %0,1 ve ölçümün yerine onaylı usul: <span class="src">Reg. 13.6.1.1, 13.6.1.3</span></li><li id="a-d9a17">Antarktika bölgesi: <span class="src">Reg. 13.8</span></li><li id="a-0fb4a">(J) ve (K) onayları, tanıklık: <span class="src">A.1206(34) App. 4, Part 4, 5.7–5.9</span></li></ul>
+<p><b>Kalkış saatini hangi iş belirler?</b></p>
+<ul><li id="a-01544">Prewash'ın varıştan önce planlanması: <span class="src">TSG(C) 6.7, "Cargoes requiring prewash"</span></li><li id="a-2235b">Sörveyör onayı: <span class="src">Reg. 13.6, 16.2, 16.4–16.7</span></li></ul>
+<p><b>Güverteye yük dökülürse ilk ne yaparım?</b></p>
+<ul><li id="a-0f29f">İlk üç iş, rıhtımdaki işler, küçük döküntü, denize yıkama: <span class="src">TSG(C) 10.5.1</span></li><li id="a-42776">SMPEP'in içeriği: <span class="src">Reg. 17.1, 17.2</span></li><li id="a-810c8">Rapor ne zaman, kime: <span class="src">MARPOL Protocol I, Art. I(1), II(1) (MEPC.68(38)), V(1); A.851(20), 3.2</span></li><li id="a-966a8">Raporun içeriği: <span class="src">Protocol I, Art. III; A.851(20) App. 3.2, 3.4</span></li><li id="a-00c4a">Yetkililere bildirim ve jurnal: <span class="src">TSG(C) 10.5.1, 10.6; Reg. 17</span></li><li id="a-09308">Denize giden miktarın kaydı: <span class="src">Reg. 15.3; App. 2 (I)</span></li><li id="a-4fe35">Can ve gemi emniyeti istisnası: <span class="src">Reg. 3.1.1</span></li><li id="a-b3471">Frengi tıpaları ve damla tavası: <span class="src">ISGOTT 23.7.4, 23.7.5; TSG(C) 6.6, "Scupper management"</span></li></ul>
+<p><b>Numune dolabındaki eski şişeler kimin sorunu?</b></p>
+<ul><li id="a-fb802">Dolap ve gerekenden uzun tutmama: <span class="src">IBC Code 16.5.1–16.5.4; TSG(C) 6.7.14</span></li><li id="a-3a2b3">Etiket, kayıt, inhibitörlü numune, sahile verme: <span class="src">TSG(C) 6.7.12</span></li><li id="a-be606">Üç ay önerisi, uygun tanka boşaltma, makbuz: <span class="src">ISGOTT 13.3, 13.3.1</span></li><li id="a-073b6">Artığın denize verilmesi yasağı: <span class="src">Reg. 1.12, 13.1.1</span></li></ul>
+<p><b>Denetçi gemide hangi sırayla ilerler?</b></p>
+<ul><li id="a-128a1">Sertifika, defter, önceki limanın şartları: <span class="src">A.1206(34) App. 4, Part 1, 1.1–1.4</span></li><li id="a-fc242">İncelemenin kısa kalması: <span class="src">aynı yer 1.5</span></li><li id="a-aacfd">Manual, yük ve pompa dairesi, onaysız değişiklik, deneme: <span class="src">aynı yer 1.6</span></li><li id="a-4bab8">Karar: <span class="src">aynı yer 3</span></li><li id="a-da044">Dört eksik: <span class="src">A.1206(34) App. 2, Areas under MARPOL Annex II</span></li><li id="a-f6971">Tahliye ve prewash'ta istenen bilgiler: <span class="src">A.1206(34) App. 4, Part 4, 3.1, 5.3</span></li><li id="a-7c431">Şüphede istenen kopyalar ve karşılaştırma: <span class="src">aynı yer Part 3, 2.3–2.5</span></li><li id="a-e3177">Usul bilgisi: <span class="src">Reg. 16.9.1, 16.9.2</span></li></ul>
+<p><b>Plan şaşarsa ne yaparım?</b></p>
+<ul><li id="a-2bfd5">Sıcaklık kaydının denetimde istenebilmesi: <span class="src">A.1206(34) App. 4, Part 3, 2.5</span></li><li id="a-d5fe2">Karşı basınç ve stripping engelleri: <span class="src">A.1206(34) App. 4, Part 4, 3.1, 4 ve 5.4</span></li><li id="a-567c1">Alım tesisinin yetersizliği: <span class="src">Reg. 18.1, 18.5; A.1206(34), 1.6.4 (bildirim bayrak devletine, MEPC.1/Circ.834/Rev.1 biçiminde)</span></li><li id="a-88106">Artıkla kalkışta sonraki limanın haberi: <span class="src">A.1206(34), 1.6.6</span></li><li id="a-e5045">Hortumun gemiye süzülmemesi: <span class="src">Reg. 18.4; A.1206(34) App. 4, Part 4, 5.5</span></li><li id="a-11312">Çevrim ve makine bilgisi: <span class="src">aynı yer 5.3</span></li><li id="a-fa12b">Slop tank'ta karışım ve bekletme: <span class="src">TSG(C) 8.7.2</span></li><li id="a-5fe61">Annex I ve Annex II slop: <span class="src">TSG(C) 8.7.2; Reg. 2.2</span></li><li id="a-652fc">Belgesi eksik yük: <span class="src">IBC Code 16.2.2–16.2.4; Reg. 13.1.3</span></li><li id="a-715c1">Hortum patlaması: <span class="src">TSG(C) 10.5.2</span></li><li id="a-d76b6">Güncel olmayan defter: <span class="src">A.1206(34) App. 4, Part 4, 3.3</span></li></ul>
+</details>
+<p id="a-65695">Annex II metni: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> ve <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyası</a>. Persistent floater kuralı MEPC.315(74), yük tablosu MEPC.318(74). Denetim: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.1206(34).pdf">IMO Resolution A.1206(34), 2025</a>. Kılavuzlar: ISGOTT 6. baskı, Tanker Safety Guide (Chemicals) 5. baskı.</p>
+<p id="a-48e97">Beş soruluk sıra, tank önceliği, küçük döküntüyü jurnale yazma, "Plan şaşarsa" kısmındaki haberleşme adımları ve 2. kaptan listesi gemi uygulaması için önerimizdir. Şirketinin yazılı usulü varsa o geçerlidir.</p>
+</div></div>
+</section>
+
+
+<script>{
+const $=i=>document.getElementById(i),KEY='zabit.h5b6';
+const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const f3=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:3,maximumFractionDigits:3});
+const DEF={v:1,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+let S=structuredClone(DEF);
+const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
+function merge(d){const r=structuredClone(DEF);if(!valid(d))return r;if(valid(d.q))r.q=d.q;if(valid(d.o))r.o=d.o;if(typeof d.note==='string')r.note=d.note;
+ const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};return r}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+const nb=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:17px">${n}</text>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const saat=t=>{const m=Math.round(t*60),h=Math.floor(m/60);return `${String(h%24).padStart(2,'0')}.${String(m%60).padStart(2,'0')}`},sure=m=>`${m>=60?Math.floor(m/60)+' saat':''}${m%60?(m>=60?' ':'')+m%60+' dakika':''}`;
+
+/* altı tank */
+const TT=[
+['1P','Dibutyl phthalate','X','Manual\'a uygun boşaldı, tankta gözle görülür yük kalmadı.',1,'Category X her zaman prewash ister. Tankın ne kadar iyi boşaldığı bunu değiştirmez.','Prewash suyu alım tesisine. Tank boşaldıktan sonra konan su, dört şartla denize.','(C), (D) ve sörveyörün (J) onayı'],
+['1S','Toluene','Y','Manual\'a uygun boşaldı. Tahliye sıcaklığında viskozite 0,6 mPa·s, erime noktası -95 °C.',0,'Akışkan, erime noktasından uzak ve usulüne uygun boşalmış bir Y yükü. IBC satırında 16.2.7 de yok.','Normal tank yıkama suyu, dört şartla denize.','(C), sonra (E) ve (F)'],
+['2P','Castor oil','Y','Manual\'a uygun boşaldı. 35 °C\'de boşaltıldı, bu sıcaklıkta viskozite 400 mPa·s.',1,'Tahliye sıcaklığında 50 mPa·s\'nin üstünde: high-viscosity. Ayrıca IBC satırında 16.2.7 var ve liman Kuzeybatı Avrupa\'da. İki nedenden biri bile yeter.','Prewash suyu bu limandaki alım tesisine, tank boşalana kadar.','(C) ve (D)'],
+['2S','Palm oil','Y','Manual\'a uygun boşaldı. 55 °C\'de viskozite 25 mPa·s, erime noktası 36 °C. IBC satırında 16.2.6, 16.2.7 ve 16.2.9 yazıyor.',1,'High-viscosity değil, solidifying de değil: 55 ile 36 arasında 19 °C var. Ama 16.2.7 onu persistent floater (suyun yüzünde kalan madde) yapar ve bu liman kuralın saydığı sulardadır.','Prewash suyu bu limandaki alım tesisine, tank boşalana kadar.','(C) ve (D)'],
+['3P','Methyl alcohol','Y','Manual\'a uygun boşaldı. 20 °C\'de buhar basıncı yaklaşık 12 kPa, viskozite 0,6 mPa·s.',0,'Prewash\'ın dört nedeninden hiçbiri yok. Buhar basıncı 5 kPa\'nın üstünde olduğu için artık, Manual\'da onaylı havalandırma usulüyle de giderilebilir.','Onaylı havalandırmadan sonra tanka konan su temiz sayılır. Suyla yıkarsan dört şart geçerlidir.','(C) ve (E)'],
+['3S','Ethylene glycol','Z','Stripping pompası bozuldu, tankta yaklaşık 1,2 m³ kaldı.',1,'Yük Z, ama tank Manual\'a uygun boşaltılamadı. Kalan artık sörveyörü tatmin eden başka bir yolla kuraldaki miktara indirilemezse prewash gerekir.','Prewash suyu alım tesisine: bu limanda ya da tesisi yazılı doğrulanmış başka bir limanda.','(C) 9.2 ve 11, sonra (D)']];
+let TI=0;const TA={};
+function plan1(){const s='var(--steel)',P=[[312,72],[312,154],[214,72],[214,154],[116,72],[116,154]];
+ $('plan1').innerHTML=`<rect width="480" height="300" fill="var(--water)" opacity=".4"/><path d="M34 56Q22 150 34 240H392Q452 212 470 148Q452 84 392 56Z" fill="${s}"/><rect x="42" y="66" width="44" height="164" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ ${TT.map((t,i)=>{const [x,y]=P[i],a=TA[t[0]],on=i===TI;return `<g data-tk="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="90" height="70" rx="4" fill="${a===undefined?'var(--inside)':t[4]?'var(--res)':'var(--key)'}" fill-opacity="${a===undefined?1:.55}" stroke="${on?'var(--hi)':'var(--ink)'}" stroke-width="${on?6:2}"/><text x="${x+45}" y="${y+31}" text-anchor="middle" style="font-size:22px">${t[0]}</text><text x="${x+45}" y="${y+55}" text-anchor="middle" style="font-size:16px">${a===undefined?'?':t[4]?'prewash':'istemez'}</text></g>`}).join('')}
+ <rect x="92" y="96" width="18" height="104" fill="var(--water)" stroke="var(--ink)" stroke-width="2"/><path d="M258 56V30M270 56V30M282 56V30" stroke="var(--ink)" stroke-width="6"/><path d="M150 240V262" stroke="var(--inside)" stroke-width="12"/>
+ ${nb(64,148,1)}<path d="M101 200V256" stroke="var(--ink)" stroke-width="2"/>${nb(101,268,2)}${nb(306,34,3)}${nb(176,268,4)}${nb(440,148,5)}<text x="460" y="24" text-anchor="end" style="font-size:16px">İskele</text><text x="460" y="286" text-anchor="end" style="font-size:16px">Sancak</text>`}
+function tank(i){if(i!==undefined)TI=i;const t=TT[TI],a=TA[t[0]],n=Object.keys(TA).length;plan1();
+ $('tk').innerHTML=TT.map((x,k)=>`<button data-tk="${k}" aria-pressed="${k===TI}"><b style="width:auto">${x[0]}</b><span>${x[1]}</span></button>`).join('');
+ $('tkt').textContent=`${t[0]}: ${t[1]}, Category ${t[2]}`;$('tkx').textContent=t[3];
+ $('tkb').innerHTML=a===undefined?'<button data-ta="1">Prewash ister</button><button data-ta="0">Prewash istemez</button>':n<6?'<button data-tn="1" class="main">Sıradaki tank</button>':'<button data-tr="1">Baştan dene</button>';
+ $('tkr').innerHTML=a===undefined?'':`<p class="verdict">${a?'Doğru.':'Bu değil.'} ${t[0]} prewash ${t[4]?'ister':'istemez'}.</p><p>${t[5]}</p><p><b>Su nereye?</b> ${t[6]}</p><p><b>Deftere:</b> ${t[7]}.</p>`;
+ $('tks').textContent=n<6?`${n}/6 tank için karar verdin.`:`Altı kararın ${Object.values(TA).filter(x=>x).length} tanesi doğru. Dört tank prewash istiyor, her biri başka bir nedenle: kategori, viskozite, yüzen yük, bozulan stripping.`}
+
+/* karar yolu */
+function yol(){const v=i=>$('ky-'+i).value,k=v('k'),m=v('m')==='1',hv=v('v')==='1',f=v('f')==='1',ex=v('e')==='1';let R=[];
+ if(k==='X')R.push('yük Category X');if((k==='Y'||k==='Z')&&!m)R.push('tank Manual\'a uygun boşaltılamadı');if(k==='Y'&&hv)R.push('Y yükü high-viscosity veya solidifying');if(k==='Y'&&f)R.push('Y yükü persistent floater ve liman kuralın saydığı sularda');
+ let h,s,d;if(k==='OS'){h='Prewash yok.';s='Annex II, OS (other substances) yükünün suyuna şart koymaz. Başka bir kural veya yerel yasak olup olmadığına yine de bakarsın.';d='Cargo Record Book zararlı sıvı maddeler (X, Y, Z) içindir.'}
+ else if(!R.length){h='Prewash gerekmez.';s='Normal tank yıkama suyu dört şartla denize verilebilir: en az 7 knot, su altı çıkışından ve onaylı debiyle, karadan en az 12 deniz mili, en az 25 m derinlik.';if(k==='Z')s+=' 1 Ocak 2007\'den önce yapılmış gemide Z için su altı çıkışı aranmaz.';d='(C), yıkayınca (E), denize verince (F).'}
+ else if(ex){h=`Prewash gerekirdi (${R.join('; ')}), ama muafsın.`;s='Muafiyetin koşuluna uyarsın. Aynı veya uyumlu yük alacaksan ya da prewash başka limanda yapılacaksa tankı yıkamaz ve ballast almazsın.';d='Muafiyeti sörveyör (J)\'ye nedeniyle yazar. Bu onay olmadan muafiyetin yoktur.'}
+ else{h=`Prewash gerekir: ${R.join('; ')}.`;s='Prewash suyu alım tesisine gider, denize gitmez. Tank boşaldıktan sonra konan su, dört şartla denize verilebilir.';d=k==='X'?'(C) 10 "Yes", (D) ve sörveyörün zorunlu (J) onayı. Konsantrasyon ölçüldüyse onay (K)\'dedir.':!m?'(C) 9.2 kalan miktar, 11 arıza varsa, sonra (D).':'(C) 10 "Yes", sonra (D). Sörveyör işe tanık olduysa o da onaylar.'}
+ $('ky-o').innerHTML=`<p class="verdict" style="font-size:21px">${h}</p><p><b>Su:</b> ${s}</p><p style="margin:0"><b>Defter:</b> ${d}</p>`}
+
+/* kalkış planı */
+const GT=[['1P',90],['2P',120],['2S',100],['3S',60]];let GN=1;
+function gant(){const a=+$('gt-a').value,g=$('gt-g').checked,st=Math.max(12,a),L=Array(GN).fill(st),B=GT.filter(x=>x[0]!=='3S'||g).map(([n,m])=>{const k=L.indexOf(Math.min(...L)),s=L[k];L[k]=s+m/60;return[n,s,L[k],m]}),e=Math.max(...L),z=e+.75,X=t=>84+(t-10)*24,row=(i,n,s,f,c)=>`<text x="4" y="${64+i*40}" style="font-size:17px">${n}</text><rect x="${X(s)}" y="${44+i*40}" width="${(f-s)*24}" height="28" rx="4" fill="${c}"/>`,H=B.length;
+ $('gt-ao').textContent=saat(a);for(const b of document.querySelectorAll('[data-gt]')){const o=+b.dataset.gt===GN;b.className=o?'main':'';b.setAttribute('aria-pressed',o)}
+ $('gt-s').setAttribute('viewBox',`0 0 480 ${H*40+152}`);
+ $('gt-s').innerHTML=[10,14,18,22,26].map(t=>`<path d="M${X(t)} 32V${H*40+122}" stroke="var(--line)" stroke-width="1.5"/><text x="${X(t)}" y="22" text-anchor="middle" style="font-size:16px">${saat(t).slice(0,2)}</text>`).join('')+row(0,'Tahliye',10,12,'var(--steel)')+B.map((b,i)=>row(i+1,b[0],b[1],b[2],'var(--res)')).join('')+row(H+1,'Kontrol',e,z,'var(--key)')+`<path d="M${X(a)} 34V${H*40+84}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5"/><path d="M${X(z)} 34V${H*40+122}" stroke="var(--hi)" stroke-width="4"/><text x="${X(a)}" y="${H*40+142}" text-anchor="middle" style="font-size:16px">${z-a<5?'':'Araç'}</text><text x="${Math.min(X(z),428)}" y="${H*40+142}" text-anchor="middle" style="font-size:17px">Kalkış ${saat(z)}</text>`;
+ $('gt-t').textContent=`En erken kalkış: ${z>=24?'ertesi gün ':''}${saat(z)}`;
+ $('gt-w').textContent=(a>12?`Tahliye bittikten sonra gemi ${sure(Math.round((a-12)*60))} aracı bekledi. Aracı erken çağırmak, prewash'ı hızlandırmaktan daha çok kazandırabilir.`:'Araç hazır olduğu için prewash tahliye biter bitmez başladı. Artık kalkışı prewash\'ın kendisi belirliyor.')+(g?' 3S\'nin arızası listeye bir prewash daha ekledi.':'')}
+let PE;
+function peNew(){const D=[60,90,120],n=rnd(2,3),w=Array.from({length:n},()=>D[rnd(0,2)]),t=rnd(20,28)/2,a=t+rnd(1,5)/2,k=[30,45][rnd(0,1)];PE={t,a,w,k,z:a+(w.reduce((x,y)=>x+y,0)+k)/60};$('pe-t').textContent=`Tahliye ${saat(t)}'da bitiyor, alım aracı ${saat(a)}'da geliyor. ${n} tank arka arkaya prewash istiyor: ${w.join(', ')} dakika. Sörveyör kontrolü ${k} dakika.`;$('pe-i').value='';$('pe-m').textContent=''}
+function peChk(){const m=$('pe-i').value.trim().match(/^(\d{1,2})[.:,](\d\d)$/),o=x=>saat(x)===saat(PE.z);if(!m||+m[1]>23||+m[2]>59){$('pe-m').textContent='Saati 16.30 gibi yaz.';return}const v=+m[1]+m[2]/60,S=PE.w.reduce((x,y)=>x+y,0),q=x=>saat(v)===saat(x);
+ $('pe-m').textContent=o(v)?`Doğru. ${saat(PE.a)} + ${sure(S)} + ${PE.k} dakika = ${saat(PE.z)}.`:q(PE.a+S/60)?'Sörveyör kontrolünü eklemeyi unuttun.':q(PE.t+(S+PE.k)/60)?'Tahliye bitişinden başladın. Araç o saatte henüz yoktu.':q(PE.a+(Math.max(...PE.w)+PE.k)/60)?'Yalnızca en uzun prewash\'ı saydın. Tanklar arka arkaya, süreler toplanır.':'Henüz değil. Önce hangi saatte başlayabildiğini bul, sonra bütün dakikaları topla.'}
+
+/* frengi */
+let FR=1;
+function fren(){$('fr-s').innerHTML=`<rect x="330" y="200" width="150" height="100" fill="var(--water)" opacity=".55"/><path d="M0 170H318V300H0Z" fill="var(--steel)"/><path d="M318 170V134" stroke="var(--steel)" stroke-width="12"/><rect x="304" y="150" width="28" height="16" fill="${FR?'var(--key)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2.5"/>
+ <path d="M0 70H176Q196 70 196 90" stroke="var(--ink)" stroke-width="16" fill="none"/><path d="M182 88H210" stroke="var(--ink)" stroke-width="7"/><path d="M196 92Q198 116 240 112H360Q420 112 430 70V0" fill="none" stroke="var(--soft)" stroke-width="13"/><path d="M118 142V164H230V142" fill="none" stroke="var(--key)" stroke-width="6"/>
+ <path d="M196 102V146" stroke="var(--res)" stroke-width="5" stroke-dasharray="6 6"/><rect x="122" y="150" width="105" height="12" fill="var(--res)"/><path d="M236 170Q246 ${FR?150:160} 262 ${FR?150:160}H${FR?304:312}V170Z" fill="var(--res)"/>${FR?'':'<path d="M306 160H336Q344 164 344 206" fill="none" stroke="var(--res)" stroke-width="10"/><ellipse cx="362" cy="208" rx="32" ry="9" fill="var(--res)"/>'}
+ ${nb(150,40,1)}${nb(100,136,2)}${nb(272,138,3)}${nb(350,152,4)}${nb(420,254,5)}<text x="60" y="244" style="font-size:18px;fill:var(--bg)">Güverte</text>`;
+ for(const b of document.querySelectorAll('[data-fr]')){const o=+b.dataset.fr===FR;b.className=o?'main':'';b.setAttribute('aria-pressed',o)}
+ $('fr-v').textContent=FR?'Uygun. Tava (2) taşsa da yük (3) güvertede kaldı, frengi (4) kapalı. Toplayıp emniyetle bertaraf edebilirsin.':'Uygun değil. Yük (3) frengiden (4) denize (5) aktı. Artık yalnızca temizlik değil, bildirim ve Cargo Record Book (I) kaydı da var.'}
+
+/* denetim: altı adım */
+let U=0;const us=[
+["Belgeleri gösterirsin","Denetçi kendini tanıtır ve ilk olarak uygunluk sertifikasını ve Cargo Record Book'u ister. Defter elektronikse İdarenin beyan belgesini (declaration) de gösterirsin.","Belgeler hazır ve bir aradaysa ziyaret düzenli başlar. Aranan her kâğıt, denetçiye yeni bir soru verir.",{p:0,k:'BELGE',e:'sertifika ve defter',d:'CoF + Cargo Record Book'}],
+["Defteri okur","Kayıtlar güncel mi? Gemi önceki limandan denize veremeyeceği bir artıkla mı ayrıldı? Orada bir şart konduysa yerine getirildi mi?","Önceki limanın notu burada karşına çıkar. Şartı ve yaptığını sen önceden bilmelisin.",{p:0,k:'DEFTER',e:'önceki limandan ne kaldı?',d:'Cargo Record Book'}],
+["Gemiye göz gezdirir","Bakım durumuna ve genel görünüme bakar. Belgeler geçerli, defter temiz ve gemi bakımlıysa inceleme bildirilen eksiklerle sınırlı kalır.","Damlayan bir flanş ve paslı bir valf, belgelerin anlattığını yalanlar. Güverte de bir belgedir.",{p:1,k:'İZLENİM',e:'iyiyse burada biter',d:'Genel görünüm'}],
+["P&A Manual'ı açar","Gemi veya yük işlemleri sertifikaya uymuyor görünüyorsa ayrıntılı incelemeye geçer. İlk baktığı, onaylı Manual'dır.","Manual, geminin nasıl olması gerektiğini söyler. Denetçi sahaya bu resimle çıkar.",{p:0,k:'MANUAL',e:'açık belirti varsa',d:'P&A Manual'}],
+["Sahada karşılaştırır","Yük ve pompa bölgesine gider: tankların düzeni, taşınan yükler, pompalama ve stripping. Donanımın Manual'dakiyle aynı olduğunu ve onaysız değişiklik yapılmadığını kontrol eder, gerekirse denettirir.","Yerinden oynatılmış bir hat, iyi niyetle yapılmış olsa da onaysız değişikliktir.",{p:2,k:'SAHA',e:'kâğıt ile çelik aynı mı?',d:'Donanım, Manual\'la'}],
+["Karar verir","Eksik giderilene kadar gemiyi tutabilir ya da çevre için makul olmayan bir tehdit oluşturmayan eksikle kalkmasına izin verebilir.","Aynı eksik, kendin söyleyip düzeltmeye başladıysan başka, onun bulmasını beklediysen başka görünür.",{p:0,k:'KARAR',e:'kalkabilir mi?',d:'Rapor'}]];
+let PR=null;const N=us.length,UB=['Belgeleri göster','Defteri okur','Gemiye göz gezdirir',"Manual'ı açar",'Sahada karşılaştırır','Karar verir'];
+const kisi=(x,y)=>`<g stroke="var(--hi)" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y-36}" r="7" fill="var(--hi)" stroke="none"/><path d="M${x} ${y-28}V${y-13}L${x-7} ${y}M${x} ${y-13}L${x+7} ${y}M${x-10} ${y-20}H${x+10}"/></g>`;
+function pumpDraw(){const n=PR?PR.n-1:U,z=n<0?{p:3,k:'BAŞLA',e:'denetçi ilk neyi ister?',d:'Rampada'}:us[n][3],[x,y]=[[74,96],[196,152],[282,152],[128,152]][z.p];
+ $('wash').innerHTML=`<rect y="196" width="480" height="62" fill="var(--water)" opacity=".5"/><path d="M22 152H410L458 140L436 226Q432 236 418 236H48Q34 236 32 222Z" fill="var(--steel)"/><path d="M34 152V60H104V152Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M46 60V32H70V60" fill="var(--steel)"/><path d="M42 76H96" stroke="var(--water)" stroke-width="9"/><path d="M116 142H402M150 142V152M240 142V152M330 142V152" stroke="var(--ink)" stroke-width="4"/><path d="M250 142V122M262 142V122M274 142V122" stroke="var(--ink)" stroke-width="6"/>
+ <g fill="var(--inside)" stroke="var(--ink)" stroke-width="2"><rect x="122" y="166" width="78" height="50"/><rect x="208" y="166" width="78" height="50"/><rect x="294" y="166" width="78" height="50"/></g><circle cx="100" cy="222" r="6" fill="var(--inside)" stroke="var(--ink)" stroke-width="2"/>
+ ${kisi(x,y)}${nb(46,124,1)}${nb(346,120,2)}${nb(262,104,3)}${nb(333,191,4)}${nb(74,216,5)}${nb(x+(z.p===2?24:z.p===0?18:24),y-34,6)}
+ <rect x="150" y="14" width="318" height="38" fill="var(--bg)" stroke="var(--key)" stroke-width="3"/><text x="164" y="39" style="font-size:17px">Elinde: ${z.d.replace('&','&amp;')}</text>
+ <circle cx="28" cy="314" r="19" fill="var(--key)"/><text x="28" y="321" text-anchor="middle" style="fill:var(--keyink);font-size:20px">${n<0?'?':n+1}</text><text class="w" x="58" y="312">${z.k}</text><text x="58" y="338" style="font-size:17px">${z.e}</text>`;
+ const done=PR&&PR.n===N,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
+ if(see){const [t,a,q]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=a;$('uw').innerHTML=`<b>Mantığı:</b> ${q}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='Denetimin altı adımını doğru sırayla seç; çizimdeki denetçi seni izleyecek.';$('uw').textContent=''}
+ $('ub').disabled=!U;$('uf').textContent=U===N-1?'Baştan başla':'Sonraki adım';
+ if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${UB[i]}</button>`).join('');
+ if(!PR)$('um').textContent=''}
+const UH=["Denetçi gemiye yeni çıktı. Eline ilk ne verirsin?","Defter elinde. Onunla ne yapar?","Kâğıtlar bitti, ama daha güverteyi görmedi.","İzlenim kötü. Geminin nasıl olması gerektiğini nereden öğrenir?","Olması gerekeni biliyor. Şimdi olanı görmeli.","Her şeyi gördü. Geriye ne kaldı?"];
+function pick(i){if(i===PR.n){PR.n++;$('um').textContent=PR.n===N?(PR.e?`Bitti, ${PR.e} yanlış seçim yaptın. Bir daha dene; hatasız olunca aklında kalmış demektir.`:'Hatasız! Bunu birkaç gün sonra bir daha dene.'):'Doğru.';pumpDraw();$('uo').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}else{PR.e++;$('um').textContent='Henüz değil. '+UH[PR.n]}}
+function practice(){if(PR&&PR.n<N)PR=null;else{let o;do o=sh(us.map((_,i)=>i));while(o.every((x,i)=>x===i));PR={n:0,e:0,o};$('um').textContent=''}pumpDraw()}
+
+/* durumlar: konu > olay */
+const L=(b,i,t)=>`<a href="bolum${b}.html#${i}">${t}</a>`;
+const EX=[
+["Tahliyeden önce",[
+["Yük soğudu","Y yükü 45 °C'de 38 mPa·s. Isıtma aksadı, tahliye 32 °C'de yapılıyor. Bu sıcaklıkta 64 mPa·s.","Isıtmayı düzeltebiliyorsan düzeltirsin. Olmuyorsa tankı prewash listesine ekler, alım aracını ve sörveyörü hemen haber verirsin.","Sınır, tahliye sıcaklığındaki 50 mPa·s'dir. Aynı yük soğuyunca high-viscosity oldu. Sıcaklık kaydını sakla; bir soruşturmada istenebilir.","(C) 10: Yes, prewash'tan sonra (D)",L(3,'gerek','Prewash hangi tankta zorunlu?')],
+["Karşı basınç yüksek","Son metreküplerde sahil hattının karşı basıncı (back pressure) yükseldi. Stripping hattı süzülmüyor.","Terminale hemen söylersin: basıncı düşürebilirler mi, başka hat var mı? Düzelmezse sörveyörle artığı azaltacak başka bir yol ararsın. O da olmazsa prewash.","Terminal, gemiye getirdiği basınç sınırını bildirmelidir. Denetçi de stripping'i engelleyen koşulları sorar. Boşalmayan tank Manual'a uygun boşalmamış sayılır.","(C) 9.2: kalan miktar",L(2,'gemide','Test bitti, gemide ne zaman kullanırım?')],
+["Alım tesisi yok","X yükü boşalıyor. Acente yazıyor: \"Bugün prewash suyunu alacak araç yok.\"","\"Kalkarız\" demezsin. Acenteden barge, kamyon veya başka tesis istersin. Olmuyorsa kaptan liman devletinden, prewash'ın başka limanda yapılması için muafiyet ister. O limanda yeterli tesis olduğu yazılı doğrulanmalıdır.","Liman tesisi sağlamakla yükümlüdür, ama tesisin olmaması prewash'ı kendiliğinden kaldırmaz. Kaptan yetersizliği bayrak devletine de bildirir.","Muafiyet verilirse sörveyör (J) 34 ve 35",L(3,'muaf','Prewash\'tan ne zaman muaf olunur?')]]],
+["Prewash günü",[
+["Sonraki yük aynı","X tankına ertesi gün aynı yük yüklenecek. Şirket \"boşuna yıkamayın\" diyor.","Kaptan liman devletinden muafiyet ister. Onay ve (J) kaydı gelmeden prewash'ı iptal etmezsin. Muafiyet gelince tankı yıkamaz, ballast almazsın.","Tanka su girmezse denize verilecek kirli su da oluşmaz. Ama buna şirket veya gemi değil, liman devleti karar verir.","(J) 34: Yes, 35: neden",L(3,'muaf','Prewash\'tan ne zaman muaf olunur?')],
+["Muafiyetten sonra yük değişti","Aynı yük için muafiyet aldın ve kalktın. Yolda mesaj geldi: sonraki yük başka, tank temiz istiyor.","Tankı yıkamazsın. Kaptana söyler, şirket ve acenteyle muafiyeti veren yetkiliye durumu bildirirsiniz. Prewash'ı, tesisi yazılı doğrulanan bir limanda planlarsınız.","Muafiyet, tankın yıkanmaması koşuluyla verildi. Koşul bozulursa dayanağı da kalmaz. X yükünün prewash'ı yapılmadan çıkan yıkama suyu denize verilemez.","Prewash başka limanda yapılınca (D) 14.2",L(5,'harfler','14.1 ile 14.2 farkı')],
+["Makinelerden biri dönmüyor","Manual tank için iki makine yazıyor. Biri dönmüyor. Bir çevrim bitti, araç sabırsız.","Durursun. Makineyi onarır veya Manual'ın izin verdiği başka düzenle eksik kalan yeri tamamlarsın. Sörveyöre olanı söylersin.","Prewash bir süre değil, bir usuldür. Ölü makinenin karşısındaki duvar hiç yıkanmadı.","(D) 13.1 ve 13.2: gerçekte olan makine ve süre",L(3,'yikama','Prewash nasıl yapılır?')],
+["Terminal hortumu gemiye süzmek istiyor","Tahliye bitti. Terminal görevlisi hortumda kalan yükü geminin tankına boşaltmak istiyor.","Kabul etmez, hattı sahile doğru boşaltmalarını istersin. Israr ederlerse kaptana ve acenteye iletirsin.","Kural, terminalin hortum ve hattındaki yükün gemiye geri süzülmesini yasaklar. Senin 75 litrelik sınırın, onun hortumundan gelen yükle dolar.","Yük geri geldiyse kaptana bildir, kalan miktarı düzelt",L(2,'sinirlar','Tankta en fazla ne kadar artık kalabilir?')]]],
+["Denizde",[
+["Prewash suyu slop tank'a karıştı","Slop tank'ta 120 m³ normal yıkama suyu var. Gemici, X yükünün prewash hattında kalan 200 litreyi de oraya süzmüş.","Denize verme planını iptal edersin. Tankın tamamını alım tesisine vermek için kaptanla liman ayarlarsın. Overboard valfini kapalı tutar, nöbetçilere yazılı bildirirsin.","Prewash suyunun yeri alım tesisidir. Karıştıktan sonra ayıramazsın; seyreltmek onu başka bir su yapmaz.","(D) 14 ve (K)'ye not: nereye, ne kadar",L(4,'hangisu','Hangi su, hangi şarta bağlı?')],
+["Sonraki liman çok yakın","200 m³ su, en yüksek debi 100 m³/h, hız 12 knot. Dört şartın birlikte sağlandığı rota yalnızca 15 deniz mili.","Uygun parçada en çok 15 ÷ 12 = 1,25 saat basarsın: 125 m³. Kalan 75 m³ gemide kalır.","Sığmayan su, kuralı esnetmez. Başlama, durdurma ve süzdürme payını düşersen gerçek miktar daha da azdır.","(F) 17.2, 18, 19; kalan su slop tank'ta",L(4,'zaman','Bölgeden çıkmadan bitirebilir miyim?')],
+["Hava bozdu, hız 6 knot","Deşarjın ortasındasın. Kötü hava yüzünden köprü hızı 6 knot'a indirdi.","Pompayı durdurur, overboard valfini kapatır, saati yazarsın. Hız yeniden 7 knot ve üstüne çıkınca yeni bir deşarj olarak başlarsın.","Hız şartı, suyun pervane izinde dağılması içindir. Kötü hava bir emniyet istisnası değildir; deşarj beklerse gemiye bir şey olmaz.","(F) 18: iki ayrı başlama ve bitiş saati",L(4,'sartlar','Dört şart neyi koruyor?')],
+["Slop tank günlerdir dolu","Karışık yıkama suyu bir haftadır slop tank'ta bekliyor.","Sıcaklığı, basıncı ve buharı izletir, değişikliği kaptana bildirirsin. İçindeki yüklerin listesini tankın başında bulundurursun.","Karışan yükler zamanla tepkimeye girebilir veya yanıcı buhar biriktirebilir. Bu yüzden karıştırmadan önce uyumuna bakılır.","Değişiklik yoksa defter kaydı gerekmez",L(4,'hangisu','İki tankın suyunu toplarsam?')],
+["Çatma oldu, dökülme yok","Gece bir balıkçı teknesi 4S'nin bordasına çarptı. Sacda göçük var, denize giden yük yok. Köprü soruyor: \"Dökülmedi, rapor gerekir mi?\"","Evet. Kaptanla en yakın kıyı devletine raporu hemen verirsiniz. Sen 4S'nin ullage'ını izletir, yükü aktarabileceğin tankı belirler ve bu bilgiyi rapora eklersin.","Çatma, geminin emniyetini etkileyen bir hasardır. Dökülme olasılığı da raporu zorunlu kılar.","denize yük gitmediyse (I) yazılmaz; jurnale ve rapora yaz",'<a href="#bildirim">Ne zaman ve kime bildiririm?</a>'],
+["Slop tank'ta petrol suyu var","Gemi önceki seferde Annex I yükü taşımış. Slop tank'ta 30 m³ petrollü yıkama suyu duruyor. Gemici, kimyasal yıkama suyunu da oraya basmak istiyor.","Karıştırtmazsın. Kimyasal suyu ayrı bir tanka alır, iki tankın başına ne olduğunu yazdırırsın.","Kılavuz, petrol ve kimyasal slop'un karıştırılmamasını söyler. Kural da petrol yükü için Annex I'i ayrıca uygular: iki suyun şartı ve defteri farklıdır.","petrol tarafı Oil Record Book'a, kimyasal taraf Cargo Record Book'a",L(4,'hangisu','İki tankın suyunu toplarsam?')]]],
+["Güvertede",[
+["Numune şişesi kırıldı","Yarım litre yük güverteye döküldü. Frengiler kapalı, denize giden yok.","Çevreyi boşaltır, SDS'e uygun donanımla ve yüke uygun emiciyle toplatırsın. Kirli malzemeyi kapalı kapta, şirketin usulüyle bertaraf edersin.","Az miktar zehirli de olabilir. Hortumla yıkamak döküntüyü frengiye götürür.","Denize gitmedi: (I) yazılmaz. Jurnale yaz, kaptana bildir",'<a href="#dokuntu">Güverteye yük dökülürse</a>'],
+["Yağmur suyu birikti","Yükleme sürüyor. Gemici frengi tıpasını açtı ve başka işe gitti.","Tıpayı hemen kapattırır veya başına adam koyarsın. Suda yük izi varsa slop tank'a aldırırsın.","Açık frengi, bir sonraki dökülmenin kapısıdır.","Kayıt gerekmez; denize yük gittiyse (I)",'<a href="#dokuntu">Güverteye yük dökülürse</a>'],
+["Hortum patladı","Tahliye sırasında sahil hortumu yarıldı. Yük güverteye yayılıyor, bir kısmı denizde.","Alarm verir, bütün yük ve yakıt işlemlerini durdurur, valfleri kapatırsın. Acil durum planı başlar; terminal ve liman yetkilisi haberdar edilir. Neden bulunup giderilmeden iş başlamaz.","Önce insan: buhar yaşam mahalline giriyorsa kapılar ve havalandırma ilk dakikada kapanır.","(I) 26, 27, 28",L(5,'kaza','Birkaç litre döküldü, yazmalı mıyım?')]]],
+["Belge ve denetim",[
+["Defter geride kalmış","Denetçi rampada. Dünkü prewash henüz deftere yazılmamış.","Açıkça söylersin: kayıt güncel değil. Bekleyen prewash ve artık işlerini kendin anlatır, makbuzu ve yük jurnalini gösterirsin. Kaydı, geç girildiğini belirterek tamamlarsın.","Kılavuz, defter güncel değilse bekleyen işlerin bilgisini gemiden ister. Aceleyle uydurulan saat, eksik kayıttan kötüdür.","Geç kayıt: bugünün tarihi ve dayanağı",L(5,'hata','Yanlış yazdım, nasıl düzeltirim?')],
+["Zabit usulü anlatamadı","Denetçi vardiya zabitine prewash'ın nasıl yapıldığını sordu. Zabit dondu.","Onun yerine ezberden cevap vermezsin. Manual'ı açtırır, sayfayı bulmasını ve kendi ağzıyla anlatmasını sağlarsın.","Denetçi usulün bilinip bilinmediğine bakar. Manual'da yerini bulan zabit, usulü kullanıyor demektir. Bunu denetimden önce çalıştırmak senin işin.","Kayıt gerekmez; eğitimi kendi kaydına işle",'<a href="#denetim">Denetçi hangi sırayla ilerler?</a>'],
+["Önceki limandan şart var","Gemi önceki limandan bir tankın artığıyla ve \"prewash sonraki limanda\" şartıyla ayrılmış.","Varıştan önce acenteye yazar, alım tesisini ve sörveyörü hazırlatırsın. Denetçiye yazılı doğrulamayı ve (J) kaydını kendin gösterirsin.","Denetçi defterde önce bunu arar ve şartın yerine getirildiğini görmek ister.","(D) 14.2, makbuz",L(5,'sorveyor','Deftere benden başka kim yazar?')],
+["Yük belgesi eksik","Yükleme bir saat sonra. Shipping document'ta ürünün IBC adı yok, yalnızca ticari adı var. İnhibitör sertifikası da gelmemiş.","Yüklemeye başlatmazsın. Kaptana bildirir, acenteden ve yükleyiciden IBC adını ve sertifikayı istersin. Gelmezse yük reddedilir.","Emniyetli taşıma için yeterli bilgi yoksa kural yükün reddedilmesini ister. Kategorisi belli olmayan yük de taşınamaz.","kayıt gerekmez; yazışmayı sakla",L(1,'liste','Yük listede hangi satırda?')]]]];
+let XT=0,XS=0,XO=false;
+function durum(){const t=EX[XT],s=t[1][XS];$('xt').innerHTML=EX.map((e,i)=>`<button role="tab" id="xt${i}" data-xt="${i}" aria-controls="xp" aria-selected="${i===XT}" tabindex="${i===XT?0:-1}">${e[0]}</button>`).join('');$('xp').setAttribute('aria-labelledby','xt'+XT);
+ $('xs').innerHTML=t[1].map((x,i)=>`<button data-xs="${i}" aria-pressed="${i===XS}">${x[0]}</button>`).join('');$('xh').textContent=s[0];$('xd').textContent=s[1];$('xo').hidden=XO;ciz('xr',XT,XS,XO);
+ $('xa').innerHTML=XO?`<p><b>Ne yaparım?</b> ${s[2]}</p><p class="logic"><b>Neden?</b> ${s[3]}</p><p class="verdict">Kayıt: ${s[4]}.</p><p>${s[5]}</p>`:''}
+/* durumların resimleri: kırmızı = sorun, yeşil = çözüm */
+const KR='var(--kr)',YS='var(--ys)',IK='var(--ink)',SU='var(--water)',CE='var(--steel)',IC='var(--inside)';
+const T=(x,y,s,z=17,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:${z}px">${s}</text>`;
+const A=(x,y,u,v,c)=>{const g=Math.atan2(v-y,u-x),p=d=>`${(u-15*Math.cos(g+d)).toFixed(1)} ${(v-15*Math.sin(g+d)).toFixed(1)}`;return `<path d="M${x} ${y}L${u} ${v}M${p(.5)}L${u} ${v}L${p(-.5)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`};
+const X=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="${KR}"/><path d="M${x-7} ${y-7}l14 14m0-14l-14 14" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>`;
+const V=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="${YS}"/><path d="M${x-8} ${y}l6 7 11-13" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const TA_=(x,w,l,c,t,y=46,h=104)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${IC}"/><rect x="${x}" y="${y+h*(1-l)}" width="${w}" height="${h*l}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${CE}" stroke-width="6"/>${T(x+w/2,y+h+24,t)}`;
+const SH=(x,w=150)=>`<path d="M${x} 118H${x+w-22}L${x+w} 110L${x+w-14} 156H${x+8}Z" fill="${CE}"/><path d="M${x+6} 118V84H${x+34}V118" fill="${IC}" stroke="${CE}" stroke-width="5"/>`;
+const DZ=(x,w)=>`<rect x="${x}" y="140" width="${w}" height="32" fill="${SU}" opacity=".6"/>`;
+const TS=x=>`<path d="M${x} 150V92L${x+28} 74V92L${x+56} 74V92L${x+84} 74V150Z" fill="${IC}" stroke="${CE}" stroke-width="5"/>${T(x+42,174,'Alım tesisi')}`;
+const TE=(x,o)=>`<rect x="${x-9}" y="24" width="18" height="110" rx="9" fill="${IC}" stroke="${CE}" stroke-width="4"/><rect x="${x-5}" y="${128-o*100}" width="10" height="${o*100}" fill="${KR}"/><circle cx="${x}" cy="142" r="15" fill="${KR}" stroke="${CE}" stroke-width="4"/>`;
+const VF=(x,y,a)=>`<path d="M${x-15} ${y-11}V${y+11}L${x+15} ${y-11}V${y+11}Z" fill="${a?KR:YS}" stroke="${IK}" stroke-width="2.5"/>`;
+const KI=(x,y,c)=>`<g stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y-62}" r="11" fill="${c}" stroke="none"/><path d="M${x} ${y-48}V${y-22}L${x-11} ${y}M${x} ${y-22}L${x+11} ${y}M${x-16} ${y-36}H${x+16}"/></g>`;
+const GV=`<path d="M0 142H400V186H0Z" fill="${CE}"/><rect x="432" y="158" width="48" height="28" fill="${SU}" opacity=".6"/>`;
+const FT=(k)=>`<rect x="392" y="${k?118:104}" width="26" height="16" fill="${k?YS:KR}" stroke="${IK}" stroke-width="2.5"/>`+T(424,94,'frengi',16);
+const IB=(x,y,d,c)=>`<path d="M${x-52} ${y}A52 52 0 0 1 ${x+52} ${y}" fill="none" stroke="${CE}" stroke-width="10"/><path d="M${x} ${y}L${(x+44*Math.cos(Math.PI*(1-d))).toFixed(1)} ${(y-44*Math.sin(Math.PI*(1-d))).toFixed(1)}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`;
+const HV=[[130,30],[180,26],[232,32],[284,28]].map(([x,y])=>`<path d="M${x} ${y+16}q-12-10 0-18t0-18" fill="none" stroke="${KR}" stroke-width="5" stroke-linecap="round"/>`).join('');
+const RS=[
+[[o=>TE(50,.42)+T(50,176,'32 °C')+TA_(100,130,.5,KR,'64 mPa·s')+(o?`<path d="M165 50L112 118M165 50L218 118M165 50V130" stroke="${SU}" stroke-width="6" stroke-dasharray="9 7"/>`+A(244,110,330,110,YS)+TS(350)+V(288,72):A(288,60,288,128,KR)+T(306,70,'45 °C: 38',17,'start')+T(306,100,'sınır: 50',17,'start')+T(306,130,'32 °C: 64',17,'start')+X(440,94)),'Yük soğudu ve 50 çizgisini geçti. Tank kırmızı.','Tank prewash listesine girdi, suyu alım tesisine gidiyor.'],
+[o=>TA_(20,120,o?.05:.22,KR,'Gemi tankı')+TA_(350,110,.6,CE,'Sahil tankı')+`<path d="M140 128H350" stroke="${IK}" stroke-width="5"/>`+IB(245,86,o?.25:.9,o?YS:KR)+T(245,110,'karşı basınç',16)+(o?A(200,152,290,152,YS)+V(80,84):A(290,152,200,152,KR)+X(80,72)),'Sahil geri itiyor, yük tankta kalıyor.','Basınç düştü, stripping hattı sahile süzüldü.'],
+[o=>DZ(0,480)+SH(40)+(o?`<path d="M250 128H400L388 158H262Z" fill="${YS}"/>${T(325,118,'Alım aracı')}`+V(440,100)+A(192,100,250,122,YS):`<path d="M250 128H330L322 158H258Z" fill="none" stroke="${KR}" stroke-width="5" stroke-dasharray="8 7"/>${T(290,116,'araç yok')}`+A(350,100,440,100,KR)+T(395,82,'kalkış')+X(440,130)),'Araç yok diye kalkarsan prewash suyu gemide, sorun yolda.','Araç bulundu. Bulunmazsa çıkış yolu yazılı muafiyettir.']],
+[[o=>TA_(20,110,.04,KR,'X artığı')+A(142,98,196,98,CE)+TA_(208,110,.6,KR,'aynı yük')+`<rect x="350" y="40" width="112" height="100" fill="${IC}" stroke="${o?YS:KR}" stroke-width="5" ${o?'':'stroke-dasharray="9 7"'}/>`+T(406,66,'Defter (J)')+(o?T(406,90,'34: Yes',16)+V(406,116):T(406,112,'?',34)+X(460,26)),'Aynı yük gelecek, ama (J) kutusu boş. Henüz muaf değilsin.','Sörveyör yazdı. Şimdi muafsın: tanka su girmez.'],
+[o=>TA_(30,140,o?.04:.45,o?KR:SU,'X artığı')+`<path d="M100 14V40" stroke="${IK}" stroke-width="9"/>`+VF(100,22,!o)+(o?'':`<path d="M100 44V100" stroke="${SU}" stroke-width="8" stroke-dasharray="9 7"/>`)+T(150,28,o?'su kapalı':'su açık',17,'start')+A(186,98,250,98,CE)+TA_(264,110,.6,CE,'başka yük')+(o?V(430,96):X(430,96)),'Yük değişti diye tankı yıkarsan muafiyetin koşulu bozulur.','Su kapalı kaldı. Önce yetkiliye haber, sonra prewash planı.'],
+[o=>TA_(60,340,.08,SU,'Bir tank, iki makine')+[150,310].map((x,i)=>`<path d="M${x} 46V72" stroke="${IK}" stroke-width="7"/><circle cx="${x}" cy="78" r="10" fill="${i&&!o?KR:YS}"/>`+(i&&!o?'':`<path d="M${x-12} 82L${x-68} 116M${x+12} 82L${x+68} 116M${x} 90V130" stroke="${SU}" stroke-width="6" stroke-dasharray="9 7"/>`)).join('')+(o?V(440,96):`<path d="M394 60V136M392 138H290" stroke="${KR}" stroke-width="10"/>`+X(440,96)),'Sağdaki makine durdu. Kırmızı duvar hiç yıkanmadı.','İki makine de döndü. Kör köşe kalmadı.'],
+[o=>TA_(20,120,o?.05:.25,KR,'Gemi tankı')+`<rect x="360" y="60" width="100" height="90" fill="${CE}"/>${T(410,174,'Terminal')}<path d="M140 74Q250 ${o?150:20} 360 90" fill="none" stroke="${IK}" stroke-width="14"/>`+(o?A(205,152,300,152,YS)+V(80,84):A(300,130,205,130,KR)+T(252,160,'geri süzme')+X(80,78)),'Terminalin hortumundaki yük senin tankına iniyor.','Hortum sahile süzülüyor. Tankın boş kalıyor.']],
+[[o=>TA_(40,170,.68,o?KR:SU,'Slop tank, 120 m³')+(o?A(222,110,320,110,YS)+TS(344)+V(270,72):`<path d="M120 10V28" stroke="${IK}" stroke-width="9"/><path d="M120 50q-12 18 0 22t0-22" fill="${KR}" stroke="${KR}" stroke-width="7"/>`+T(140,28,'200 L prewash suyu',17,'start')+A(222,130,300,130,KR)+DZ(312,168)+T(396,132,'deniz')+X(350,96)),'Bir damla kırmızı düştü. Tankın tamamı kırmızı sayılır.','Bütün tank kırmızı. Yolu tek: alım tesisi.'],
+[o=>DZ(0,480)+`<rect x="110" y="140" width="210" height="32" fill="${YS}" opacity=".75"/><path d="M110 64V172M320 64V172" stroke="${IK}" stroke-width="3" stroke-dasharray="7 6"/>`+T(215,187,'uygun yol: 15 deniz mili',16)+SH(o?166:330,o?150:140)+(o?T(215,34,'125 m³ denize')+T(400,34,'75 m³ gemide')+V(440,70):`<path d="M334 150H206" stroke="${KR}" stroke-width="7" stroke-dasharray="9 7"/>`+T(400,34,'hâlâ basıyor')+X(290,76)),'Uygun yol bitti, pompa hâlâ çalışıyor.','Çizgide durdu. Sığmayan 75 m³ gemide bekliyor.'],
+[o=>IB(110,110,.4,KR)+T(110,140,'6 knot')+T(110,168,'sınır 7 knot',16)+`<path d="M138 72L146 52" stroke="${YS}" stroke-width="6"/>`+DZ(210,270)+SH(250,190)+VF(350,130,!o)+T(350,102,'overboard valfi',16)+(o?V(440,80):`<path d="M350 152V172M334 154L322 172M366 154L378 172" stroke="${KR}" stroke-width="6"/>`+X(440,80)),'İbre 7\'nin altında, valf açık.','İbre 7\'ye gelene kadar valf kapalı.'],
+[o=>TA_(100,220,.6,KR,'Slop tank, 7. gün')+HV+(o?['sıcaklık','basınç','buhar'].map((t,i)=>V(356,48+i*44)+T(384,54+i*44,t,18,'start')).join(''):T(396,106,'?',60)+X(440,52)),'Tank bekliyor, içinde ne olduğuna kimse bakmıyor.','Üç şeyi izletiyorsun: sıcaklık, basınç, buhar.'],
+[o=>DZ(0,480)+SH(60,200)+`<path d="M170 116l10 14-12 10 12 14" fill="none" stroke="${KR}" stroke-width="6"/>`+T(180,102,'göçük',16)+(o?`<path d="M94 74q10-12 20 0M86 64q18-22 36 0M78 54q26-32 52 0" fill="none" stroke="${YS}" stroke-width="5" stroke-linecap="round"/>`+A(150,52,350,52,YS)+`<path d="M380 140V50L396 34L412 50V140Z" fill="${CE}"/>`+T(396,166,'kıyı devleti')+V(250,28):T(360,70,'"dökülmedi,',18)+T(360,94,'rapora gerek yok"',18)+X(440,120)),'Deniz temiz diye susuyorsun. Kıyı devleti habersiz.','Dökülmeden haber verdin. Kıyı devleti hazırlanıyor.'],
+[o=>o?TA_(60,140,.5,IK,'petrollü su')+TA_(260,140,.5,SU,'kimyasal su')+T(130,34,'Annex I')+T(330,34,'Annex II')+V(440,96):TA_(150,180,.6,IK,'Slop tank')+`<path d="M190 10V60" stroke="${SU}" stroke-width="9" stroke-dasharray="10 7"/>`+T(206,30,'kimyasal su',17,'start')+`<text x="240" y="124" text-anchor="middle" style="font-size:17px;fill:var(--bg)">petrollü su</text>`+X(400,96),'Kimyasal su, petrollü suyun içine akıyor.','İki su, iki tank, iki ek.']],
+[[o=>GV+FT(1)+`<ellipse cx="190" cy="142" rx="76" ry="10" fill="${KR}"/><path d="M164 132l10-34 8 8 8-10 6 12 8-6-2 30Z" fill="${IC}" stroke="${IK}" stroke-width="3"/>`+T(186,82,'numune')+(o?`<path d="M96 134Q190 104 284 134V150H96Z" fill="${YS}" opacity=".8"/>`+T(330,92,'emici')+V(400,50):`<path d="M20 60L96 124" stroke="${SU}" stroke-width="10" stroke-dasharray="12 8"/>`+T(48,46,'hortum')+A(280,128,372,128,KR)+X(400,50)),'Hortum, döküntüyü denize doğru iter.','Emici malzeme döküntüyü yerinde tutar.'],
+[o=>GV+FT(o)+`<path d="M60 20v20m60-14v20m60-26v20m60-6v20m60-26v20" stroke="${SU}" stroke-width="5" stroke-linecap="round"/><rect x="0" y="134" width="400" height="9" fill="${SU}"/>`+(o?KI(350,142,YS)+V(450,40):`<path d="M400 140H426V160" fill="none" stroke="${SU}" stroke-width="8"/>`+T(270,112,'başında kimse yok')+X(450,40)),'Tıpa açık, başında kimse yok. Deniz yolu açık.','Tıpa kapalı, başında adam var.'],
+[o=>GV+FT(1)+`<path d="M60 142V96H130" fill="none" stroke="${IK}" stroke-width="14"/>`+VF(100,96,!o)+`<path d="M130 96Q210 40 300 60T470 30" fill="none" stroke="var(--soft)" stroke-width="14"/><ellipse cx="230" cy="142" rx="${o?70:130}" ry="10" fill="${KR}"/>`+(o?T(60,72,'valf kapalı')+T(330,120,'iş durdu')+V(30,28):[210,236,262].map(x=>`<path d="M${x} 66V126" stroke="${KR}" stroke-width="7" stroke-dasharray="8 7"/>`).join('')+T(60,72,'valf açık')+X(30,28)),'Valf açık kaldıkça yarık beslenir.','Önce kaynak kesildi. Yayılma durdu.']],
+[[o=>`<rect x="90" y="24" width="300" height="146" fill="${IC}" stroke="${CE}" stroke-width="6"/><path d="M90 60H390M150 24V170" stroke="${CE}" stroke-width="3"/>`+T(270,48,'Cargo Record Book')+T(120,90,'(C)')+T(270,90,'yazılmış')+T(120,146,'(D)')+(o?T(270,136,'bugünün tarihi')+T(270,158,'"geç kayıt"')+V(424,96):`<rect x="156" y="112" width="228" height="50" fill="${KR}" opacity=".35"/>`+T(270,146,'boş satır')+X(424,96)),'Dünkü prewash\'ın satırı boş.','Satır doldu; geç girildiği de yazıyor.'],
+[o=>KI(110,168,CE)+T(110,90,'denetçi',16)+KI(330,168,o?YS:KR)+T(330,90,'zabit',16)+T(180,48,'"Prewash nasıl yapılır?"')+(o?`<path d="M350 118H410V152H350ZM380 118V152" fill="${IC}" stroke="${YS}" stroke-width="5"/>`+T(400,176,'Manual')+V(440,90):T(390,130,'?',52)+X(440,90)),'Zabit dondu, Manual kapalı.','Manual açık, zabit kendi gösteriyor.'],
+[o=>DZ(110,250)+SH(150,130)+`<rect x="0" y="126" width="110" height="46" fill="${CE}"/><rect x="360" y="126" width="120" height="46" fill="${CE}"/>`+T(55,112,'önceki liman',16)+T(424,112,'bu liman',16)+T(60,50,'"prewash orada"',16)+A(130,64,340,64,CE)+(o?V(400,76)+T(420,36,'araç hazır',16):X(400,76)+T(420,36,'haber yok',16)),'Şart gemiyle geldi, ama yeni limanın haberi yok.','Varmadan haber verdin, araç rıhtımda bekliyor.'],
+[o=>`<rect x="40" y="20" width="190" height="150" fill="${IC}" stroke="${CE}" stroke-width="6"/>`+T(135,46,'Shipping document',16)+(o?T(135,88,'IBC adı: tamam',16)+T(135,122,'sertifika: tamam',16):`<rect x="60" y="66" width="150" height="30" fill="${KR}" opacity=".35"/><rect x="60" y="106" width="150" height="30" fill="${KR}" opacity=".35"/>`+T(135,87,'IBC adı: ?',16)+T(135,127,'sertifika: ?',16))+`<path d="M340 14V44" stroke="${IK}" stroke-width="9"/>`+VF(340,26,!o)+TA_(280,120,o?.04:.4,o?YS:KR,o?'yük bekliyor':'yükleniyor')+(o?V(440,96):X(440,96)),'Ne olduğu belli olmayan yük tanka giriyor.','Belge tamamlanana kadar valf kapalı.']]];
+const ciz=(id,i,j,o)=>{const r=RS[i][j];$(id).innerHTML=r[0](o?1:0);$(id).setAttribute('aria-label',r[o?2:1]);$(id+'c').innerHTML=`<b style="color:var(${o?'--ys':'--kr'})">${o?'Doğru resim:':'Yanlış resim:'}</b> ${r[o?2:1]}`};
+
+/* sıcaklık sürgüsü: 45 °C'de 38, 32 °C'de 64 mPa·s */
+function isi(){const t=+$('is').value,v=38*Math.exp(Math.log(64/38)/13*(45-t)),k=v>=50,c=k?KR:YS,y=q=>44+(55-q)*4.4;$('iso').textContent=t+' °C';
+ $('is-s').innerHTML=TE(60,0).replace(/<rect x="55".*?\/>/,'')+`<rect x="55" y="${y(t)}" width="10" height="${134-y(t)}" fill="${c}"/><circle cx="60" cy="142" r="15" fill="${c}" stroke="${CE}" stroke-width="4"/><path d="M40 ${y(38.16).toFixed(1)}H420" stroke="${KR}" stroke-width="4" stroke-dasharray="9 6"/>${T(426,y(38.16)+6,'50',18,'start')}${TA_(130,170,.62,c,'Y yükü, '+t+' °C')}<text x="215" y="124" text-anchor="middle" style="font-size:24px;fill:var(--bg)">${Math.round(v)} mPa·s</text><circle cx="360" cy="${y(t)}" r="11" fill="${c}"/>${T(360,176,k?'çizginin altı':'çizginin üstü',16)}`;
+ $('is-v').textContent=k?`High-viscosity: ${Math.round(v)} mPa·s. Tank kırmızı, prewash gerekir.`:`Akışkan: ${Math.round(v)} mPa·s. Tank yeşil; viskozite yüzünden prewash gerekmez.`}
+
+/* resimden hatırla */
+let RI=0,RJ=0,RO=false;
+function rNew(){const i0=RI,j0=RJ;do{RI=rnd(0,RS.length-1);RJ=rnd(0,RS[RI].length-1)}while(RI===i0&&RJ===j0);RO=false;rCiz()}
+function rCiz(){ciz('rr',RI,RJ,RO);const s=EX[RI][1][RJ];$('rr-t').textContent=s[0];$('rr-a').innerHTML=RO?`<p>${s[2]}</p><p class="verdict">Kayıt: ${s[4]}.</p>`:'';$('rr-o').hidden=RO;$('rr-n').className=RO?'main':''}
+
+/* sorular */
+const Q=[
+["Bir tank boşaldı. Prewash kararından önce hangi iki şeyi bilmelisin?",["Yükün fiyatı ve alıcısı","Yükün kategorisi ve Manual'a uygun boşalıp boşalmadığı","Bir sonraki limanın adı ve hava durumu","Tankın boyası ve yaşı"],1,"Ardından tahliye sıcaklığı ve liman gelir.","soru5"],
+["Dört tanktan hangisi, Manual'a uygun boşaltıldığı hâlde her limanda prewash ister?",["Akışkan bir Y yükü","Koyu bir Z yükü","Bir OS yükü","Bir X yükü"],3,"Category X her zaman prewash ister. High-viscosity prewash'ı yalnızca Y içindir.","soru5"],
+["Y yükünün erime noktası 36 °C, tahliye sıcaklığı 44 °C. Yük hangi gruptadır?",["Solidifying","Solidifying değil","OS","Karar için yoğunluk gerekir"],0,"Erime noktası 15 °C veya üstünde; fark 8 °C, yani 10'dan az.","soru5"],
+["IBC satırında 16.2.7 yazan akışkan bir Y yükünü Rotterdam'da ve Singapur'da boşaltıyorsun. İki tank da Manual'a uygun boşaldı. Hangisi prewash ister?",["Yalnızca Singapur","İkisi de","Yalnızca Rotterdam","Hiçbiri"],2,"Kural belirli Avrupa sularında uygulanır; Rotterdam Kuzeybatı Avrupa'dadır.","soru5"],
+["Tahliye 14.00'te bitiyor, alım aracı 15.30'da geliyor. İki tankın prewash'ı arka arkaya 90 ve 60 dakika, sörveyör kontrolü 30 dakika. En erken kalkış?",["17.00","18.00","18.30","19.30"],2,"15.30 + 150 dakika + 30 dakika = 18.30.","kalkis"],
+["Aynı limanda iki tankı birden prewash etmek istiyorsun. Hangisi buna engel değildir?",["Makinelere yeterli basınç gelmemesi","Alım tesisinin debiyi karşılayamaması","Manual'ın izin vermemesi","İki yükün farklı renkte olması"],3,"Suların karışabilirliğini yine kontrol edersin, ama renk ölçüt değildir.","kalkis"],
+["Güverteye yük döküldü. İlk hangisini yaparsın?",["Alarm verir, işlemleri durdurur, valfleri kapatırım","Güverteyi denize yıkarım","Defteri doldururum","Fotoğraf çekerim"],0,"Önce insan korunur ve kaynak kesilir. Kayıt sonra gelir.","dokuntu"],
+["Kaptan, can güvenliği için döküntüyü denize yıkamaya karar verdi. Su nasıl verilir?",["Tam ortasına güçlü jetle","Az suyla, yakından","Bol suyla, püskürterek, rüzgâr üstünden, kenardan ortaya","Yalnızca sıcak suyla"],2,"Doğrudan jet sıvıyı sıçratır ve yayar.","dokuntu"],
+["Süresi dolmuş numuneler için hangisi doğrudur?",["Az olduğu için denize dökülür","SMS usulüyle uygun bir tanka veya sahile verilir","Süresiz saklanır","Lavaboya boşaltılır"],1,"Şişedeki de Annex II maddesidir. Sahile verilirse kaydı ve makbuzu tutulur.","numune"],
+["Numune dolabında birbiriyle tehlikeli tepkiyen iki yük var. Ne yaparsın?",["Birbirinden ayrı yere koyarım","Aynı bölmeye koyar, üstünü örterim","İkisini tek şişede birleştiririm","Yaşam mahalline taşırım"],0,"IBC Code yakın konmalarını yasaklar.","numune"],
+["Liman devleti denetçisi önce hangi iki belgeye bakar?",["Yük faturası ve sigorta","Mürettebat listesi ve menü","Uygunluk sertifikası ve Cargo Record Book","P&A Manual ve SDS"],2,"Manual, ayrıntılı incelemeye geçilince açılır.","denetim"],
+["Hangisi, kılavuzun Annex II için alıkoyma nedeni olabilecek eksikler listesinde yer almaz?",["Cargo Record Book'un olmaması","İzinsiz bypass takılmış olması","P&A Manual'ın olmaması","Bir kayıtta düzeltme çizgisi bulunması"],3,"Dördüncü eksik, yükün kategorisinin belirlenmemiş olmasıdır.","denetim"],
+["X yükü için alım tesisi bulunamadı. Hangisi kurala uyar?",["Denizde bol suyla yıkamak","Liman devletinden muafiyet alıp prewash'ı, tesisi yazılı doğrulanan başka limanda yapmak","Kaptan onayıyla kalkmak","Prewash suyunu dört şartla denize vermek"],1,"Bu sürede tank denizde yıkanmaz ve ballast alınmaz.","durumlar"],
+["Slop tank'taki 100 m³ normal yıkama suyuna 0,3 m³ prewash suyu karıştı. Ne kadarı alım tesisine gider?",["0,3 m³","Hiçbiri","Tamamı","Yarısı"],2,"Karışan su ayrılamaz, seyreltmek de yerini değiştirmez.","durumlar"],
+["200 m³ su var, debi 100 m³/h, hız 12 knot. Şartların sağlandığı rota 18 deniz mili. En çok ne kadar su verebilirsin?",["150 m³","200 m³","100 m³","180 m³"],0,"18 ÷ 12 = 1,5 saat; 1,5 × 100 = 150 m³. Başlama ve durdurma payı bunu biraz daha azaltır.","durumlar"],
+["X tankında sörveyörün ölçümü ağırlıkça %0,08 çıktı. Tankta hâlâ su var. Bu su nereye gider?",["Dört şartla denize","Tank boşalana kadar alım tesisine","Ballast olarak tankta kalır","Yarısı denize, yarısı tesise"],1,"%0,1'e inmek yetmez, kalan su da aynı tesise verilir. Sonradan konan su denize gidebilir.","bilgi"],
+["Gemi karaya oturdu. Tanklar sağlam görünüyor, denize yük gitmedi. Kıyı devletine rapor verilir mi?",["Hayır, dökülme yok","Yalnızca liman isterse","Dalgıç raporu gelince","Evet, gecikmeden"],3,"Geminin emniyetini bozan hasar ve dökülme olasılığı raporu zorunlu kılar. Eksik bilgi ek raporla tamamlanır.","dokuntu"]];
+const O=[
+["Senaryo: Kaptan soruyor: \"Üç tank boş, neden kalkmıyoruz?\" 1P Category X, 2P akışkan Y ve usulüne uygun boşalmış, 3P stripping'i bozulmuş Z. Kaptana açıkla.",["1P'nin X olduğu için prewash ve sörveyör onayı istediğini söyledim","2P'nin bizi bekletmediğini söyledim","3P'nin Manual'a uygun boşalmadığını ve çözümünü (artığı azaltmak veya prewash) söyledim"],"Örnek cevap: 1P X taşıdı; prewash yapılıp suyu alım tesisine verilmeden ve sörveyör deftere işlemeden limandan ayrılamayız. 2P hazır, yıkama suyunu denizde dört şartla veririz. 3P Z, ama stripping bozulduğu için Manual'a uygun boşalmadı. Sörveyörün kabul edeceği bir yolla artığı azaltacağız; olmazsa ona da prewash yapacağız. En erken kalkış saatini araç gelince hesaplayıp bildiririm."],
+["Senaryo: Yeni katıldığın gemiye yarın liman devleti denetçisi gelecek. Bugün Annex II için neleri kontrol edersin?",["Sertifika, Cargo Record Book ve P&A Manual'ı kontrol ettim","Önceki limandan kalan artık veya şart olup olmadığına baktım","Güverteyi ve donanımı Manual'la karşılaştırdım, zabitlere usulü anlattırdım"],"Örnek cevap: Önce sertifikanın ve sörveylerin geçerli olduğunu, defterin güncel ve imzalı olduğunu, Manual'ın onaylı ve gemide olduğunu görürüm. Defterde önceki limandan kalan artık veya şart var mı bakar, varsa belgelerini hazırlarım. Sonra güverteyi, manifoldu, frengileri ve hatları gezer, Manual'dan farklı bir değişiklik ararım. Vardiya zabitlerine prewash ve stripping usulünü Manual'dan gösterterek anlattırırım. Bulduğum eksiği kaptana bugün söylerim."]];
+const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
+const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
+const oq=i=>valid(S.o[i])?S.o[i]:{};
+const op=i=>{const o=oq(i);if(!o.done)return null;const c=[0,1,2].filter(k=>o.c?.[k]).length;return c===3?2:c?1:0};
+const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
+function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
+ $('score').textContent=`${s}/${m}`;plan();
+ $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Hafta 5 bitti. Sırada Hafta 9, stabilite var.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
+const SEC=Q.map(q=>q[4]),open=new Set;
+function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
+function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
+const fillO=i=>{$('o'+i).value=typeof oq(i).t==='string'?oq(i).t:''};
+function quiz(){$('qs').innerHTML=Q.map((_,i)=>`<div class="q" id="q${i}">${qhtml(i)}</div>`).join('')+O.map((_,i)=>`<div class="q" id="oq${i}">${ohtml(i)}</div>`).join('');O.forEach((_,i)=>fillO(i));score()}
+/* aralıklı tekrar */
+const GAP=[1,3,7,21,60],iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tr=x=>x.split('-').reverse().join('.');
+const pts=()=>[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))];
+function plan(){const a=pts(),left=a.filter(x=>x===null).length,r=S.r,now=iso(new Date()),isDue=r.done&&r.due&&r.due<=now;
+ $('fin').hidden=r.done;$('fin').disabled=left>0;$('newr').hidden=!r.done;$('again').disabled=r.done||!a.some(x=>x!==null&&x<2);
+ $('plant').textContent=r.done?(isDue?'Bugün tekrar günü. Yeni tur başlat ve bölümü yeniden okumadan çöz.':`Tur kaydedildi. Sıradaki tekrar: ${tr(r.due)}. O gün bölümü yeniden okumadan önce soruları çöz; unuttuklarını böyle yakalarsın.`):left?`Turu kaydetmek için ${left} soru daha değerlendirilmeli. Kaydedince sana bir tekrar günü verilir.`:'Bütün soruları değerlendirdin. Turu kaydet, tekrar günün belli olsun.';
+ $('planh').textContent=r.hist.length?'Önceki turlar: '+r.hist.map(h=>`${tr(h.d)}: ${h.s}/${h.m}`).join(', '):'';
+ $('due').hidden=!isDue;$('due').innerHTML='Bugün bu bölümün tekrar günü. <a href="#sorular" style="color:inherit">Önce soruları çöz</a>, sonra eksik kalan yeri oku.'}
+$('xt').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();XT=(XT+k+EX.length)%EX.length;XS=0;XO=false;durum();$('xt'+XT).focus()});
+function all(){$('note').value=S.note;tank();yol();gant();peNew();fren();isi();durum();rNew();open.clear();quiz();pumpDraw()}
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i.startsWith('ky-')){yol();return}if(i==='is'){isi();return}if(i==='gt-a'||i==='gt-g'){gant();return} 
+ if(i==='note')S.note=t.value;
+ else if(t.dataset.o){S.o[t.dataset.o]={...oq(t.dataset.o),t:t.value}}
+ else if(t.dataset.oc){const k=t.dataset.oc,o=oq(k);S.o[k]={...o,c:{...o.c,[t.dataset.k]:t.checked}};const p=$('oq'+k).querySelector('.pts');if(p)p.textContent=op(k)+'/2 puan';score()}
+ else return;save()});
+document.addEventListener('click',e=>{const g=e.target.closest('g[data-tk]');if(g){tank(+g.dataset.tk);return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+ else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
+ else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
+ else if(d.u)pick(+d.u);else if(d.tk){tank(+d.tk);$('tk').children[TI].focus({preventScroll:true});return}else if(d.ta){TA[TT[TI][0]]=+d.ta===TT[TI][4];tank();$('tkb').querySelector('button').focus({preventScroll:true});return}
+ else if(d.tn){do TI=(TI+1)%6;while(TA[TT[TI][0]]!==undefined);tank();$('tkb').querySelector('button').focus({preventScroll:true});return}else if(d.tr){for(const k in TA)delete TA[k];tank(0);return}
+ else if(d.gt){GN=+d.gt;gant();return}else if(d.fr){FR=+d.fr;fren();return}else if(b.id==='pe-c'){peChk();return}else if(b.id==='pe-n'){peNew();return}
+ else if(d.xt){XT=+d.xt;XS=0;XO=false;durum();$('xt'+XT).focus({preventScroll:true});return}else if(d.xs){XS=+d.xs;XO=false;durum();$('xs').children[XS].focus({preventScroll:true});if(innerWidth<821)$('xh').scrollIntoView({block:'start'});return}else if(b.id==='xo'){XO=true;durum();return}else if(b.id==='rr-o'){RO=true;rCiz();$('rr-n').focus({preventScroll:true});return}else if(b.id==='rr-n'){rNew();$('rr-o').focus({preventScroll:true});return}else if(b.id==='up')practice();
+ else if(b.id==='uf'){U=(U+1)%N;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
+ 
+ else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
+ else if(b.id==='newr'){S.q={};S.o={};S.r.done=false;open.clear();quiz();$('sorular').scrollIntoView()}
+ else if(b.id==='again'){open.clear();Q.forEach((_,i)=>{if(qp(i)!==null&&qp(i)<2)delete S.q[i]});O.forEach((_,i)=>{if(op(i)!==null&&op(i)<2)S.o[i]={t:oq(i).t}});quiz()}
+ else if(b.id==='mk'){$('json').value=JSON.stringify({app:KEY,v:1,data:S});const m=x=>$('bk').textContent=x;$('json').select();navigator.clipboard?.writeText($('json').value).then(()=>m('Yedek panoya kopyalandı.'),()=>m('Yedek kutuda hazır; seçip elle kopyala.'))??m('Yedek kutuda hazır; seçip elle kopyala.')}
+ else if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,data:S})],{type:'application/json'}));a.download='hafta5-bolum6-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+ else if(b.id==='ld'){let j;try{j=JSON.parse($('json').value)}catch{}if(j?.app!==KEY||!valid(j.data)){$('bk').textContent='Bu metin bu bölümün yedeği değil. Mevcut ilerlemen değişmedi.';return}S=merge(j.data);all();$('bk').textContent='Yedek yüklendi.'}
+ else return;save()});
+
+function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+/* görev: önce belge, sonra karar */
+(()=>{const DOC=["Shipping document","IBC Code bölüm 17","P&A Manual","SDS","Cargo Record Book","SMPEP"],DW=["Shipping document bu yükün adını, viskozitesini ve erime noktasını verir. Aradığın orada değil.","Bölüm 17 yükün kategorisini ve özel şartlarını verir. Bu soruya orada cevap yok.","P&A Manual geminin boşaltma, stripping ve prewash usullerini verir. Bu karar için oraya bakılmaz.","SDS yükün insana, yangına ve tepkimeye karşı tehlikesini anlatır. Bu kararı o vermez.","Cargo Record Book yapılmış işi gösterir. Aradığın bilgi orada değil.","SMPEP bir kirlilik olayında ne yapılacağını ve kime haber verileceğini söyler. Burada olay yok."],G=[
+["Acente soruyor: kaç tank?","Varıştan bir gün önce. Acentenin mesajı: \"Prewash isteyen tankları bildirin, aracı ona göre ayarlayayım.\" Üç yük de tahliye sıcaklığında akışkan. Hiçbiri Category X değil.","Palm oil için başka bir özel prewash şartı olup olmadığını nerede ararsın?",1,"<b>IBC Code bölüm 17</b><br>Palm oil: Y<br>Sütun o: 15.19.6, 16.2.6, <b>16.2.7</b>, 16.2.9",["Hiçbiri, üç yük de akışkan","Yalnızca 2P","Üçü de, işi garantiye alırım"],1,"16.2.7, Palm oil'i Kuzeybatı Avrupa sularında prewash'a sokar. Toluene ve Ethylene glycol usulüne uygun boşalırsa prewash istemez; gereksiz prewash boşuna atık üretir."],
+["Yük soğuyor","Tahliye sabahı. 2P'nin ısıtması aksadı, Palm oil 55 °C yerine 44 °C'de boşalacak.","Yükün erime noktasına ne kadar yaklaştığını hangi belge gösterir?",0,"<b>Shipping document</b><br>Palm oil, Category Y<br>Erime noktası: 36 °C<br>Viskozite, 20 °C: 50 mPa·s'nin üstünde",["Zaten prewash var, hiçbir şey değişmez","Isıtmayı düzeltmeye çalışır, prewash'ı solidifying'e göre yeniden hesaplarım","Prewash'ı iptal ederim, yük katılaşınca denize gitmez"],1,"44 ile 36 arasında 8 °C var, 10'dan az: yük artık solidifying'dir. Solidifying Y yükünde su katsayısı k 0,5 değil 1,0'dır; yani en az su miktarı iki katına çıkar. Araç ve süre de değişir."],
+["Stripping durdu","14.00. 3P'nin stripping pompası bozuldu. Tankta yaklaşık 1,5 m³ Ethylene glycol kaldı.","Pompa bozulunca ne yapılacağını hangi belge yazar?",2,"<b>P&A Manual, Section 3.5</b><br>Stripping veya boşaltma sistemi arızalanırsa izlenecek usul",["Yük Z, kalanı denizde yıkarım","Kalanı slop tank'a alır, yolda veririm","Onarmaya veya artığı sörveyörün kabul edeceği yolla azaltmaya çalışırım, olmazsa prewash"],2,"Z olması yetmez; tank Manual'a uygun boşalmadı. Kalan yükü slop tank'a taşımak da bunu değiştirmez. Arızanın saatini ve nedenini (C) 11'e yazarsın."],
+["Araç gecikiyor","16.00. Alım aracı üç saat geç kalacak. Terminal ise rıhtımı bir saat içinde boş istiyor. Prewash henüz başlamadı.","Ne yaparsın?",null,"",["Kaptan ve acenteyle liman içinde başka bir bekleme yeri, orada da aracı ayarlarım","Kalkar, prewash'ı açık denizde yaparım","Prewash'ı yapar, suyu slop tank'ta tutup yolda veririm"],0,"Rıhtımı boşaltmak limandan ayrılmak değildir. Persistent floater yükün prewash suyu tahliye limanındaki alım tesisine verilmelidir. Yeni kalkış saatini hesaplayıp kaptana yazılı verirsin."],
+["Hortum sökülürken","19.00. Sahil hortumu sökülürken damla tavasından taşan birkaç litre Ethylene glycol denize gitti.","Kime, nasıl haber vereceğini hangi belgede bulursun?",5,"<b>SMPEP</b><br>Bildirim usulü<br>Aranacak yetkililer listesi<br>Deşarjı azaltmak için hemen yapılacaklar",["Birkaç litre, yazmaya değmez","İşi durdurur, sızıntıyı keser, bildirimi yapar, (I)'ya yazarım","Yalnızca güverteyi yıkatırım"],1,"Bildirimin de kaydın da alt sınırı yoktur. Güverteyi yıkamak tavada kalanı da denize gönderirdi."],
+["Slop tank'ta ne var?","Ertesi gün, denizdesin. Slop tank'taki 90 m³ Toluene yıkama suyunu vermek istiyorsun. Dört şart sağlanıyor.","Tanka başka bir su girip girmediğini nerede görürsün?",4,"<b>Cargo Record Book</b><br>(D) 2P, Palm oil, prewash<br>(K) About 0.5 m³ of prewash slops drained from line to slop tank",["Yarım metreküp önemsiz, veririm","Suyu iki kat suyla seyreltip veririm","Denize vermem, tankın tamamı alım tesisine"],2,"Prewash suyu karıştığı anda bütün tankın yeri alım tesisi oldu. Seyreltmek bunu geri almaz. Hattı bundan sonra sahile süzdürürsün."],
+["Denetçi genç zabite soruyor","Sonraki liman. Denetçi vardiya zabitine dönüyor: \"Bu tankta prewash'ı nasıl yaparsınız?\" Zabit sana bakıyor.","Zabitin eline hangi belgeyi verirsin?",2,"<b>P&A Manual, prewash usulü</b><br>Makine yerleri, basınç, çevrim sayısı, su sıcaklığı",["Onun yerine ben anlatırım","\"Bu iş 2. kaptanındır\" derim","Sayfayı bulmasını ve adımları göstermesini isterim, gerekirse tamamlarım"],2,"Denetçi usulün bilinip bilinmediğine bakıyor. Bilinmediğine dair açık belirti görürse gemi, durum düzelene kadar kalkamaz."]],
+T={hint:'Bu değil. Kendine sor: bu karardan sonra artık nereye gidiyor ve bunu kanıtlayabiliyor musun?',done:'Bir liman gününü baştan sona yönettin',end:'Yük belgeden, şart IBC Code\'dan, usul Manual\'dan, geçmiş defterden, olay SMPEP\'ten okunur. Önce doğru belge, sonra karar.'};
+const g$=i=>$('gk-'+i);let I=0,P=0,E=0;
+function draw(){const g=G[I],end=P===2,nd=g[3]===null;g$('n').textContent=`Karar ${I+1}/${G.length}`;g$('t').textContent=g[0];g$('s').innerHTML=`<p>${g[1]}</p>`;g$('q').textContent=P&&!nd?'Bu bilgiyle ne yaparsın?':g[2];
+ g$('d').innerHTML=P||nd?'':DOC.map((d,i)=>`<button data-gd="${i}">${d}</button>`).join('');g$('p').hidden=!P||nd;g$('p').innerHTML=g[4];
+ g$('a').innerHTML=P||nd?g[5].map((a,i)=>`<button data-ga="${i}" class="${end&&i===g[6]?'ok':''}" ${end?'disabled':''}>${a}</button>`).join(''):'';
+ g$('x').hidden=!end;g$('x').textContent=I===G.length-1?'Görevi bitir':'Devam et'}
+function start(){I=P=E=0;g$('m').textContent='';draw()}
+$('gorev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const d=b.dataset,g=G[I];
+ if(d.gd){if(+d.gd===g[3]){P=1;g$('m').textContent='Doğru belge.';draw();g$('a').querySelector('button').focus({preventScroll:true})}else{E++;g$('m').textContent=DW[d.gd]}}
+ else if(d.ga){if(+d.ga===g[6]){P=2;g$('m').textContent='Doğru karar. '+g[7];draw();g$('x').focus({preventScroll:true})}else{E++;b.className='bad';b.disabled=true;g$('m').textContent=T.hint}}
+ else if(b.id==='gk-r')start();
+ else if(b.id==='gk-x'){if(I<G.length-1){I++;P=0;g$('m').textContent='';draw();g$('t').tabIndex=-1;g$('t').focus({preventScroll:true})}
+  else{g$('n').textContent='Görev bitti';g$('t').textContent=T.done;g$('s').textContent=E?`${E} yanlış seçim yaptın. Baştan başla ve belgeyi aramadan seçmeyi dene.`:'Hiç yanlış yapmadın. Birkaç gün sonra bir daha dene.';g$('q').textContent='';g$('p').hidden=true;g$('a').innerHTML='';g$('x').hidden=true;g$('m').textContent=T.end;g$('r').focus({preventScroll:true})}}});
+start()})();
+
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
+/* aramadan gelen adres: ilgili satırı açar, gösterir ve işaretler */
+{const git=()=>{const h=location.hash.slice(1);let e,m;
+if((m=h.match(/^adim-(\d+)$/))&&us[m[1]]){U=+m[1];PR=null;pumpDraw();e=$('ut')}else if((m=h.match(/^durum-(\d)-(\d)$/))&&EX[m[1]]?.[1][m[2]]){XT=+m[1];XS=+m[2];XO=true;durum();e=$('xh')}
+else if(h)e=document.getElementById(h);
+if(!e||e.tagName==='SECTION')return;for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+document.querySelectorAll('.bul').forEach(x=>x.classList.remove('bul'));const k=e.closest('tr')||e;[k,k.tagName==='DT'?k.nextElementSibling:null].forEach(x=>x?.classList.add('bul'));
+const y=()=>k.scrollIntoView({block:'start'});y();let el=0;addEventListener('wheel',()=>el=1,{once:true,passive:true});addEventListener('touchmove',()=>el=1,{once:true,passive:true});document.fonts?.ready.then(()=>requestAnimationFrame(()=>el||y()));document.documentElement.dataset.ara=h};
+addEventListener('hashchange',git);git()}
+/* ana sayfa için: son konu ve görülen konular */
+{const YK='zabit.yer',N=6;let id=null,n=0;
+const oku=()=>{let y;try{y=JSON.parse(localStorage.getItem(YK))}catch{}return y&&typeof y==='object'&&y.b&&typeof y.b==='object'?y:{v:1,b:{}}};
+setInterval(()=>{if(document.hidden)return;const a=document.querySelector('#rail a.on'),c=a?a.getAttribute('href').slice(1):'';if(c!==id){id=c;n=0}n++;
+if(n!==2&&n!==5)return;const y=oku(),b=y.b[N]&&typeof y.b[N]==='object'?y.b[N]:{},g=Array.isArray(b.g)?b.g:[];
+if(n===2){if(c)b.id=c;b.t=Date.now();y.son=N}else if(c&&!g.includes(c))g.push(c);else return;
+b.g=g;y.b[N]=b;try{localStorage.setItem(YK,JSON.stringify(y))}catch{}},1000)}
+if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}</script></body></html>
