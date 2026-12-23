@@ -85,7 +85,7 @@ function ciz(){const Y=al('zabit.yer'),yb=ob(Y.b),bugun=iso(new Date());let G=0,
 <p class="say"><b>${gs}/${k.length} konu</b> görüldü, <b>${u.p}/${u.m} puan</b>${u.c?` (${u.m/2} sorudan ${u.c} tanesi çözüldü)`:''}</p>
 ${u.due?`<p class="${gec?'tekrar':''}">${gec?'Tekrar günü geldi: '+tr(u.due):'Sıradaki tekrar: '+tr(u.due)}</p>`:''}
 ${s?`<p>Son baktığın konu: <a href="${f}#${s[0]}" style="color:var(--key);font-weight:600">${s[1]}</a></p>`:''}
-<details data-b="${b.n}"${acik.has(String(b.n))?' open':''}><summary>Konuya doğrudan git</summary><ul class="kl">${b.k.map(x=>`<li><a href="${f}#${x[0]}"><em>${g.includes(x[0])?'✓':''}</em>${x[1]}</a></li>`).join('')}</ul></details></div></article>`}).join('')+`<article class="b kapali"><div class="no">6</div><div><h3>Senaryolar</h3><p>Bütün haftayı tek seferde birleştirir. Hazırlanıyor.</p></div></article>`;
+<details data-b="${b.n}"${acik.has(String(b.n))?' open':''}><summary>Konuya doğrudan git</summary><ul class="kl">${b.k.map(x=>`<li><a href="${f}#${x[0]}"><em>${g.includes(x[0])?'✓':''}</em>${x[1]}</a></li>`).join('')}</ul></details></div></article>`}).join('');
  $('toplam').innerHTML=`<b>${BT}/${L.length} bölüm</b> bitti, <b>${G}/${K} konu</b> görüldü, <b>${P}/${M} puan</b> toplandı.`;
  let x=L.find(l=>l.b.n===Y.son);
  if(x){$('ust').textContent='Kaldığın yer';$('yer').textContent=x.s?x.s[1]:x.b.ad;const t=Number.isFinite(x.y.t)?iso(new Date(x.y.t)):'';$('yera').textContent=`Bölüm ${x.b.n}: ${x.b.ad}${t?`. Son çalışma: ${t===bugun?'bugün':tr(t)}`:''}`;$('git').textContent='Devam et';$('git').href=`bolum${x.b.n}.html`+(x.s?'#'+x.s[0]:'')}
