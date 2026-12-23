@@ -1,5 +1,5 @@
 // Uygulamayı internetsiz çalıştırır. İçerik değişince V değerini artır.
-const V = 'zabit-v8';
+const V = 'zabit-v9';
 const FILES = ['./', 'index.html', 'bolum1.html', 'bolum3.html', 'bolum4.html', 'bolum5.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   ...['latin', 'latin-ext'].flatMap(s => [`fonts/barlow-${s}-400-normal.woff2`, `fonts/barlow-${s}-600-normal.woff2`, `fonts/barlow-condensed-${s}-600-normal.woff2`])];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

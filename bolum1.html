@@ -89,6 +89,10 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 @media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
 @keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.docs button{min-height:64px;border-width:1px 1px 1px 8px}.page{border-left:8px solid var(--key);padding:10px 16px;margin:12px 0 16px;background:var(--panel)}section:nth-of-type(odd) .page{background:var(--bg)}
+#gorev .tool .q{max-width:none!important}#gk-m{margin-top:14px}#gorev .ans button.ok{opacity:1;color:var(--ink)}#gorev .tool+.src{margin-top:18px}
+@media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.docs button{padding:9px 10px}}
+.tw{overflow-x:auto;margin:20px 0 14px}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}#tu .btns{margin-top:0}
 </style></head><body>
 
 <header>
@@ -104,7 +108,7 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p class="verdict" id="dv" aria-live="polite" style="font-size:22px"></p><p id="dw"></p>
 </header>
 
-<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden sınıf var?</a><a href="#kategori">X, Y, Z, OS</a><a href="#kim">Harfi kim verir?</a><a href="#liste">Nereden okurum?</a><a href="#listedeyok">Listede yoksa?</a><a href="#harita">Annex II haritası</a><a href="#sertifika">Sertifika ve sörvey</a><a href="#yapi">Gemi nasıl yapılmış?</a><a href="#belge">Gemideki belgeler</a><a href="#uygulama">Gemide ne yaparım?</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden sınıf var?</a><a href="#kategori">X, Y, Z, OS</a><a href="#kim">Harfi kim verir?</a><a href="#liste">Nereden okurum?</a><a href="#listedeyok">Listede yoksa?</a><a href="#harita">Annex II haritası</a><a href="#sertifika">Sertifika ve sörvey</a><a href="#yapi">Gemi nasıl yapılmış?</a><a href="#belge">Gemideki belgeler</a><a href="#uygulama">Gemide ne yaparım?</a><a href="#gorev">Görev: yükü al ya da alma</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
 
 <section id="neden">
 <h2>Bütün kimyasallara neden aynı kural uygulanmıyor?</h2>
@@ -238,12 +242,27 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p><b>Reg. 11.1.1</b>: 1 Temmuz 1986 ve sonrasında yapılan kimyasal tanker, tasarımı, yapımı, donanımı ve işletmesiyle <b>IBC Code</b>'a uyar. Buna ek olarak Annex II iki şey ister:</p>
 <dl><dt>Boşalabilen tank</dt><dd>1 Ocak 2007 ve sonrasında yapılan gemide X, Y veya Z taşımaya sertifikalı her tankta, bağlı borusuyla birlikte en fazla <b>75 litre</b> artık kalabilir. Bu, su testiyle kanıtlanır. Ayrıntısı Bölüm 2'de.</dd>
 <dt>Su altı deşarj çıkışı</dt><dd>Artıklı su, su hattının altından verilir. Nedenini Bölüm 4'te göreceğiz.</dd></dl>
-<h3>Gemi tipi 1, 2 ve 3 ne demek?</h3>
+<h3 id="gemi-tipi">Gemi tipi 1, 2 ve 3 ne demek?</h3>
 <p>Kategori artığı düşünür. <b>Gemi tipi</b> (ship type) ise gemi yaralanırsa yükün denize akmamasını düşünür. IBC Code 2.1.2 üç tip tanımlar:</p>
-<dl><dt>Type 1</dt><dd>Çevre ve güvenlik tehlikesi <b>çok ağır</b> yükler için. Geminin, Kod'un öngördüğü en ağır hasar standardına dayanması ve tankların dış saçtan en büyük uzaklıkta olması istenir. Bu yükten bir tanka en fazla 1250 m³ konur.</dd>
+<dl><dt>Type 1</dt><dd>Çevre ve güvenlik tehlikesi <b>çok ağır</b> yükler için. Gemi, Kod'un öngördüğü en ağır hasara dayanmalıdır. Bu yükten bir tanka en fazla 1250 m³ konur.</dd>
 <dt>Type 2</dt><dd>Tehlikesi <b>belirgin ağır</b> yükler için. Bir tanka en fazla 3000 m³.</dd>
 <dt>Type 3</dt><dd>Tehlikesi <b>yeterince ağır</b> yükler için. Orta düzeyde koruma yeter.</dd></dl>
 <p>Sayı küçüldükçe koruma artar. Kategori ile gemi tipi aynı şey değildir: toluene Category Y ve type 3'tür, sulphuric acid de Category Y'dir ama type 2 ister. Adiponitrile ise Category Z olduğu hâlde type 2 ister.</p>
+<h3 id="tank-uzakligi">Tank gemi sacından ne kadar içeride durur?</h3>
+<p>Kırılacak bir eşyayı kutunun kenarına değil ortasına koyarsın. IBC Code da tehlikeli yükün tankını borda ve dip sacından <b>içeri</b> aldırır. Böylece çatışmada veya karaya oturmada önce aradaki boşluk ezilir. Aşağıda gemi tipini ve geminin genişliğini değiştir.</p>
+<div class="tool" id="tu"><div class="btns" role="group" aria-label="Gemi tipi"><button data-tu="1">Type 1</button><button data-tu="2">Type 2</button><button data-tu="3">Type 3</button></div>
+<svg id="tu-s" viewBox="0 36 760 380" role="img" aria-label="Gemi kesiti: kargo tankının borda ve dip sacına uzaklığı"></svg>
+<label for="tu-b"><span class="r"><span>Geminin genişliği (B)</span><output id="tu-o"></output></span></label><input type="range" id="tu-b" min="12" max="32" step="1" value="24">
+<p class="verdict" id="tu-v" aria-live="polite"></p>
+<ol><li><b>Borda sacı</b> (side shell plating): geminin yan dış sacı.</li><li><b>Dip sacı</b> (bottom shell plating): geminin alt dış sacı.</li><li><b>Kargo tankı</b>: yükün durduğu yer.</li><li><b>Bordaya uzaklık</b>: <span id="tu-4"></span></li><li><b>Dibe uzaklık</b>: <span id="tu-5"></span></li></ol>
+<p class="src">Kıçtan başa bakış. Çizim temsilîdir; uzaklıklar genişliğe göre ölçeklidir.</p></div>
+<div class="tw"><table><thead><tr><th>Gemi tipi</th><th>Bordadan en az</th><th>Dipten en az</th></tr></thead><tbody>
+<tr><td>Type 1</td><td>B/5 veya 11,5 m, hangisi küçükse</td><td>B/15 veya 6 m, hangisi küçükse</td></tr>
+<tr><td>Type 2</td><td>760 mm</td><td>B/15 veya 6 m, hangisi küçükse</td></tr>
+<tr><td>Type 3</td><td>Şart yok</td><td>Şart yok</td></tr></tbody></table></div>
+<p>Type 1 ve type 2'de tank, sacın hiçbir noktasına 760 mm'den fazla yaklaşamaz. Yalnızca seyreltik tank yıkama suyunun konduğu slop tanklar bu uzaklıklardan muaftır. Type 3'te Kod uzaklık istemez, ama gemi yine de çift cidarlı (double hull) yapılmış olabilir.</p>
+<p><b>Sacın kalınlığı ile karıştırma.</b> Bu ölçüler aradaki boşluğun genişliğidir. Kod, tank sacı için "type 1 şu kadar mm" diye bir kalınlık vermez.</p>
+<p><b>Sana ne kalır?</b> Uzaklık şartı geminin bütününe değil, <b>tank tank</b> uygulanır. Bu yüzden aynı gemide type 1 yük yalnızca içerideki bazı tanklara konabilir. Hangi tanka konacağını CoF'taki tank numaralarından okursun.</p>
 <p class="next">Yükün harfi, geminin sertifikası ve yapısı tamam. Bir de her gün eline alacağın kitaplar var. <a href="#belge">Annex II gemide hangilerini arar?</a></p>
 </section>
 
@@ -294,8 +313,20 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p class="src">İnhibitör, yükün kendi kendine tepkimeye (polimerleşme) girmesini önleyen katkıdır. Dosya listesi genel uygulamadır; şirket usulün farklı olabilir.</p>
 <h3>Kendi pratik notun</h3>
 <label for="note">Kendi geminden not al: CoF'un nerede durduğu, sörvey tarihleri, yük önerisine kimin cevap verdiği.</label><textarea id="note"></textarea>
-<p class="next">Bir yükün adından yola çıkıp kategorisine, sertifikasına ve kararına ulaştın. <a href="#sorular">Bakalım aynı yolu kendin yürüyebiliyor musun?</a></p>
+<p class="next">Bir yükün adından yola çıkıp kategorisine, sertifikasına ve kararına ulaştın. <a href="#gorev">Şimdi üç yük birden geldi. Hangisini alırsın?</a></p>
 </section>
+
+<section id="gorev">
+<h2>Görev: yarın sabah yükleme var</h2>
+<p>2. kaptansın. Takvim <b>5 Ağustos 2027</b>'yi gösteriyor. Acente yarın için üç yük önerdi ve akşama kadar cevap bekliyor. Her durumda önce <b>doğru belgeyi aç</b>, sonra orada yazana göre <b>karar ver</b>.</p>
+<div class="tool"><p class="src" id="gk-n"></p><h3 id="gk-t" style="margin-top:0"></h3><div id="gk-s"></div>
+<p class="verdict" id="gk-q"></p><div class="docs" id="gk-d"></div>
+<div id="gk-p" class="page" hidden></div><div class="q" style="border:0;padding:0"><div class="ans" id="gk-a"></div></div><p id="gk-m" aria-live="polite"></p>
+<div class="btns"><button id="gk-x" class="main" hidden>Devam et</button><button id="gk-r">Baştan başla</button></div></div>
+<p class="src">Gemi, tanklar, tarihler, miktarlar ve üçüncü yük uydurmadır. Toluene ve adiponitrile satırları IBC Code'dandır.</p>
+<p class="next">Üç yük, altı karar. <a href="#sorular">Bakalım aynı yolu belge olmadan da yürüyebiliyor musun?</a></p>
+</section>
+
 <section id="sorular">
 <h2>Kontrol soruları</h2>
 <p>Şıklar kapalı gelir. Önce cevabı kafandan söyle, sonra şıkları aç. Her soru en fazla 2 puandır: ilk denemede doğru 2, ikincide 1, sonrası 0. Açık uçlu sorularda önce cevabını yaz, sonra ölçütlerle karşılaştırıp kendin işaretle.</p>
@@ -318,6 +349,7 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <details><summary>Kimyasal tankerde NLS Certificate yerine hangi belge geçer?</summary><p><b class="k">CoF.</b> Aynı güçte sayılır.</p></details>
 <details><summary>Yıllık sörvey penceresi nedir?</summary><p><b class="k">Yıldönümünden 3 ay önce ile 3 ay sonra arası.</b> Yıldönümü, bitiş tarihinin gün ve ayıdır.</p></details>
 <details><summary>Ara sörvey ne zaman yapılır?</summary><p><b class="k">2. veya 3. yıldönümünün ±3 ayında.</b> Bir yıllık sörveyin yerine geçer.</p></details>
+<details><summary>Type 1 ve type 2'de tank bordadan en az ne kadar içeridedir?</summary><p><b class="k">Type 1: B/5 veya 11,5 m, küçük olan. Type 2: 760 mm.</b> Dipten ikisinde de B/15 veya 6 m, küçük olan.</p></details>
 <details><summary>Hangi gemi tipi en çok korur?</summary><p><b class="k">Type 1.</b> En ağır tehlikeli yükler içindir.</p></details>
 <details><summary>Yük önerisinde ilk kapı nedir?</summary><p><b class="k">Resmî product name.</b> Ad yanlışsa bulduğun satır da yanlıştır.</p></details>
 </div>
@@ -387,6 +419,10 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <ul><li>NLS: <span class="src">Reg. 1.10</span></li><li>OS: <span class="src">Reg. 6.1.4</span></li><li>Provisional assessment: <span class="src">Reg. 6.3</span></li><li>Product name: <span class="src">IBC Code 16.2.2</span></li><li>NLS Certificate: <span class="src">Reg. 9</span></li><li>Anniversary date: <span class="src">Reg. 1.1</span></li><li>Ship type: <span class="src">IBC Code 2.1.2</span></li><li>P&amp;A Manual: <span class="src">Reg. 14</span></li><li>SMPEP: <span class="src">Reg. 17</span></li></ul>
 <p><b>Gemiye yeni yük önerilince: altı iş</b></p>
 <ul><li>Adı harfi harfine eşle: <span class="src">IBC Code 16.2.2</span></li><li>Satırı oku: <span class="src">IBC Code bölüm 17</span></li><li>CoF'a bak: <span class="src">Reg. 7, 10.9; IBC Code 1.5.4</span></li><li>Yük bilgisini tamamla: <span class="src">IBC Code 16.2.3, 16.2.4</span></li><li>P&amp;A Manual'dan çıkışı planla: <span class="src">Reg. 14.2</span></li><li>Yazılı cevap ver: <span class="src">Gemi uygulaması</span></li></ul>
+<p><b>Görev: yarın sabah yükleme var</b></p>
+<ul><li>Resmî ad: <span class="src">IBC Code 16.2.2</span></li><li>Toluene Y, type 3; Adiponitrile Z, type 2: <span class="src">IBC Code Ch. 17, MEPC.318(74)</span></li><li>Tank numaraları: <span class="src">IBC Code, CoF örnek formu, ürün listesi eki</span></li><li>Type 2 yükte tank başına 3.000 m³: <span class="src">IBC Code 16.1.2</span></li><li>Anlaşma seferde biterse: <span class="src">MEPC.2/Circ.32 par. 3.5</span></li><li>Yıllık sörvey penceresi ve geçersizlik: <span class="src">Reg. 1.1, 8.1.4, 10.9.1</span></li></ul>
+<p><b>Tank gemi sacından ne kadar içeride durur?</b></p>
+<ul><li>B/5, 11,5 m, B/15, 6 m: <span class="src">IBC Code 2.5.1</span></li><li>Tipe göre uzaklık, 760 mm ve slop istisnası: <span class="src">IBC Code 2.6.1</span></li><li>Uzaklığın tank tank uygulanması: <span class="src">IBC Code 2.1.4</span></li></ul>
 </details>
 <p>Annex II kuralları (Reg. 1, 2, 4, 6–17, Appendix 1 ve 2) <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a>'den ve onun <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> alındı. Bölüm 10 (Polar Code) da bu kopyadadır. Appendix 1'in puan açıklamaları <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.344(78).pdf">MEPC.344(78)</a> ile değişti.</p>
 <p>IBC Code bölüm 17, 18, 19, sütun açıklamaları ve 16.2.7 <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.318(74).pdf">MEPC.318(74)</a>'tendir (1 Ocak 2021). Bölüm 1, 2 ve 16'daki diğer maddeler <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.119(52).pdf">MEPC.119(52)</a>'den okundu. Sonraki IBC Code değişiklikleri de tarandı: MEPC.250(66), MEPC.302(72), MEPC.318(74) ve MEPC.345(78). Burada kullanılan 1.5.4.3, 2.1.2, 16.1 ve 16.2.1–16.2.6 maddelerini değiştirmezler.</p>
@@ -516,6 +552,37 @@ function exNew(){const b=dt(rnd(2028,2031),rnd(0,11),rnd(1,28)),t=rnd(0,3),k=rnd
  E={a,s,w};$('ex').textContent=`CoF 5 yıllık ve bitiş tarihi ${df(b)}. ${q}`;$('exa').value='';$('exr').textContent=''}
 function exCheck(){const v=$('exa').value.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/),R=$('exr');if(!v){R.textContent='Tarihi gün.ay.yıl olarak yaz, örneğin 10.08.2027.';return}
  const g=df(dt(+v[3],+v[2]-1,+v[1])),x=E.w.find(q=>df(q[0])===g);R.textContent=(g===df(E.a)?'Doğru. ':x?x[1]:'Bu değil. ')+'Çözüm: '+E.s}
+/* tankın gemi sacına uzaklığı */
+(()=>{let T=1;const f=x=>x.toFixed(2).replace('.',',')+' m',W=560,X=100,Y=50,H=300;
+function draw(){const B=+$('tu-b').value,k=W/B,a=T===1?Math.max(.76,Math.min(B/5,11.5)):T===2?.76:0,d=T<3?Math.max(.76,Math.min(B/15,6)):0,sx=a*k||5,sy=d*k||5,L=X+sx,R=X+W-sx,D=Y+H-sy,
+n=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="23" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+10}" text-anchor="middle" style="font-size:29px">${t}</text>`,
+ar=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--res)" stroke-width="5"/>`;
+$('tu-o').textContent=B+' m';
+$('tu-s').innerHTML=`<rect x="0" y="120" width="760" height="296" fill="var(--water)" opacity=".28"/><text x="8" y="110" style="font-size:26px">Deniz</text>
+<path d="M${X} ${Y}V${Y+H-16}Q${X} ${Y+H} ${X+16} ${Y+H}H${X+W-16}Q${X+W} ${Y+H} ${X+W} ${Y+H-16}V${Y}Z" fill="var(--bg)" stroke="var(--steel)" stroke-width="7"/>
+<rect x="${L}" y="${Y+4}" width="${R-L}" height="${D-Y-4}" fill="var(--key)" fill-opacity=".28" stroke="var(--key)" stroke-width="4"/>
+${a?ar(X+3,175,L,175)+ar(R,175,X+W-3,175):''}${d?ar(380,D,380,Y+H-3):''}
+<path d="M58 245H${X}M380 ${Y+H}V378" stroke="var(--ink)" stroke-width="2"/>${n(45,245,1)}${n(380,389,2)}${n(380,190,3)}
+${a?`<path d="M58 175H${X+sx/2}" stroke="var(--ink)" stroke-width="2"/>`+n(45,175,4):''}${d?`<path d="M380 ${D+sy/2}H700" stroke="var(--ink)" stroke-width="2"/>`+n(713,D+sy/2,5):''}`;
+$('tu-4').textContent=a?`en az ${f(a)}`:'şart yok, tank sacın hemen yanında olabilir (4 çizilmedi)';$('tu-5').textContent=d?`en az ${f(d)}`:'şart yok (5 çizilmedi)';
+$('tu-v').textContent=T===1?`Type 1: tank iki bordadan ${f(a)}, dipten ${f(d)} içeride. İki yandaki boşluk genişliğin yaklaşık %${Math.round(200*a/B)} kadarıdır.`:T===2?`Type 2: bordadan 760 mm yeter, dipten uzaklık type 1 ile aynıdır: ${f(d)}.`:'Type 3: Kod tankın yeri için uzaklık istemez.';
+document.querySelectorAll('[data-tu]').forEach(b=>{const o=+b.dataset.tu===T;b.className=o?'main':'';b.setAttribute('aria-pressed',o)})}
+$('tu').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(b){e.stopPropagation();T=+b.dataset.tu;draw()}});$('tu-b').addEventListener('input',draw);draw()})();
+/* görev: önce belge, sonra karar */
+(()=>{const DOC=["Shipping document", "IBC Code bölüm 17", "MEPC.2/Circ", "CoF", "P&A Manual", "SDS"],DW=["Shipping document yükü tanıtır: resmî adı ve taşıma için gereken değerleri. Aradığın bilgi orada değil.", "Bölüm 17, listeye girmiş maddelerin kategorisini ve gemi tipini verir. Bu soruya orada cevap yok.", "MEPC.2/Circ, IBC Code'a henüz girmemiş maddeler ve ticari adlı karışımlar içindir. Burada ona gerek yok.", "CoF bu geminin neyi, hangi tankta ve hangi tarihe kadar taşıyabileceğini söyler. Aradığın bu değil.", "P&A Manual artığı nasıl yöneteceğini anlatır. Soru artıkla ilgili değil.", "SDS insana, yangına ve tepkimeye karşı tehlikeyi anlatır. Bu kararı o vermez."],G=[["Birinci yük: adı ne?", "Acentenin mesajı: \"Yarın 1.500 m³ <b>Solvent T-20</b>.\" IBC Code dizininde böyle bir ad bulamıyorsun.", "Yükün resmî adını nerede ararsın?", 0, "<b>Shipping document</b><br>Product name: Toluene<br>Trade name: Solvent T-20", ["Benzer adlı bir solventin satırını kullanırım", "Toluene satırını açarım, bütün belgelerde bu adı kullanırım", "Listede yok, üçlü anlaşma gerekir"], 1, "Listeler resmî product name ile çalışır. Ticari ad yalnızca parantez içinde yanında durabilir."], ["Yükleyen \"bu yük Z\" diyor", "Yükleyenin temsilcisi yazmış: \"Toluene bizde hep <b>Category Z</b> sayılır, artığı sorun olmaz.\"", "Kategoriyi nereden doğrularsın?", 1, "<b>IBC Code bölüm 17</b><br>Toluene<br>Sütun c: Y<br>Sütun d: S/P<br>Sütun e: 3", ["Category Y yazar, farkı yükleyene yazılı bildiririm", "Yükü en iyi yükleyen bilir, Z yazarım", "Ortasını bulmak için ikisini de yazarım"], 0, "Kategoriyi yükleyen belirlemez, liste belirler. Yanlış harf, tahliyeden sonra artığa yanlış kuralı uygulatır."], ["Hangi tanka?", "Yükleme planında Toluene <b>5P</b>'ye yazılmış. Ürün bu gemide daha önce de taşınmış.", "5P'nin uygun olup olmadığını nereden anlarsın?", 3, "<b>CoF, ürün listesi</b><br>Toluene, Category Y<br>Tanklar: 1P/S, 2P/S, 3P/S, 4P/S", ["Ürün listede var, 5P olur", "Kaptan imzalarsa 5P olur", "Toluene'ü listedeki bir tanka alırım, planı düzeltirim"], 2, "CoF ürünün yanında tank numaralarını da yazar. Ürünün listede olması, her tanka konabileceği anlamına gelmez."], ["İkinci yük: hepsi tek tanka sığar mı?", "İkinci öneri 3.400 m³ <b>Adiponitrile</b>. CoF'ta var, en büyük tankın da 3.600 m³. Plan: hepsi o tanka.", "Bir tanka konabilecek miktarı ne belirliyor, nereden okursun?", 1, "<b>IBC Code bölüm 17</b><br>Adiponitrile<br>Sütun c: Z<br>Sütun e: 2", ["Yükü CoF'un izin verdiği iki tanka bölerim", "Category Z, sınır yok; tek tanka alırım", "Tank 3.600 m³, sığıyor; tek tanka alırım"], 0, "Type 2 gemi isteyen yükten bir tanka en fazla 3.000 m³ konur. Harfin Z olması bunu değiştirmez; kategori ile gemi tipi ayrı sorulardır."], ["Üçüncü yük: listede yok", "Üçüncüsü ticari adlı bir karışım. Bölüm 17'de, 18'de ve dizinde yok. Tahliye <b>9 Eylül</b>'de.", "Yüklemeyi reddetmeden önce nereye bakarsın?", 2, "<b>MEPC.2/Circ, son sayı</b><br>Karışım listede: Category Y<br>Bayrak devletin anlaşmada var<br>Bitiş: 31 Ağustos 2027<br>CoF eki: gemide", ["Seferde bitecek, reddederim", "Yarın yüklenebilir; aynı yükü yeniden almadan önce güncel listeye bakarım", "Bitiş tarihini boş verir, her sefer alırım"], 1, "Anlaşma sefer sırasında biterse yükleme anındaki şartlar geçerli kalır. Bir sonraki yükleme için aynı şey söylenemez."], ["Son bakış", "Üç yükün de cevabı hazır. Gemi yarın kalkıyor, sonraki limana <b>9 Eylül</b>'de varıyor. İmzadan önce son bir şey kaldı: geminin kendi izni.", "Sörvey durumunu nerede görürsün?", 3, "<b>CoF, sörvey işlemeleri</b><br>Bitiş tarihi: 10 Mayıs 2029<br>2026 ara sörvey: işlendi<br>2027 yıllık sörvey: <b>boş</b>", ["Sertifika 2029'a kadar geçerli, sorun yok", "Sörveyi 9 Eylül'deki limanda yaptırırız", "Kaptana ve şirkete hemen bildiririm; sörvey 10 Ağustos'tan önce yapılıp işlenmeli"], 2, "Yıldönümü 10 Mayıs, pencere 10 Şubat ile 10 Ağustos arasıdır. Sörvey bu sürede yapılmazsa sertifika bitiş tarihini beklemeden geçersiz olur."]],T={"hint": "Bu değil. Kendine sor: belgede yazan, bu seçeneğe izin veriyor mu?", "done": "Üç yükün cevabı hazır", "end": "Ad shipping document'tan, harf ve gemi tipi IBC Code'dan, geçici yük MEPC.2/Circ'ten, tank ve tarih CoF'tan okunur."};
+const g$=i=>$('gk-'+i);let I=0,P=0,E=0;
+function draw(){const g=G[I],end=P===2,nd=g[3]===null;g$('n').textContent=`Karar ${I+1}/${G.length}`;g$('t').textContent=g[0];g$('s').innerHTML=`<p>${g[1]}</p>`;g$('q').textContent=P&&!nd?'Bu bilgiyle ne yaparsın?':g[2];
+ g$('d').innerHTML=P||nd?'':DOC.map((d,i)=>`<button data-gd="${i}">${d}</button>`).join('');g$('p').hidden=!P||nd;g$('p').innerHTML=g[4];
+ g$('a').innerHTML=P||nd?g[5].map((a,i)=>`<button data-ga="${i}" class="${end&&i===g[6]?'ok':''}" ${end?'disabled':''}>${a}</button>`).join(''):'';
+ g$('x').hidden=!end;g$('x').textContent=I===G.length-1?'Görevi bitir':'Devam et'}
+function start(){I=P=E=0;g$('m').textContent='';draw()}
+$('gorev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const d=b.dataset,g=G[I];
+ if(d.gd){if(+d.gd===g[3]){P=1;g$('m').textContent='Doğru belge.';draw();g$('a').querySelector('button').focus({preventScroll:true})}else{E++;g$('m').textContent=DW[d.gd]}}
+ else if(d.ga){if(+d.ga===g[6]){P=2;g$('m').textContent='Doğru karar. '+g[7];draw();g$('x').focus({preventScroll:true})}else{E++;b.className='bad';b.disabled=true;g$('m').textContent=T.hint}}
+ else if(b.id==='gk-r')start();
+ else if(b.id==='gk-x'){if(I<G.length-1){I++;P=0;g$('m').textContent='';draw();g$('t').tabIndex=-1;g$('t').focus({preventScroll:true})}
+  else{g$('n').textContent='Görev bitti';g$('t').textContent=T.done;g$('s').textContent=E?`${E} yanlış seçim yaptın. Baştan başla ve belgeyi aramadan seçmeyi dene.`:'Hiç yanlış yapmadın. Birkaç gün sonra bir daha dene.';g$('q').textContent='';g$('p').hidden=true;g$('a').innerHTML='';g$('x').hidden=true;g$('m').textContent=T.end;g$('r').focus({preventScroll:true})}}});
+start()})();
 function all(){$('note').value=S.note;cat();row();tl();open.clear();quiz();exNew();pumpDraw()}
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
  if(i==='dc'){cat();return}if(i==='rw'){row();return}if(i==='tm'||i==='ti'){tl();return}
