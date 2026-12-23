@@ -95,10 +95,12 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 .docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.docs button{min-height:64px;border-width:1px 1px 1px 8px}.page{border-left:8px solid var(--key);padding:10px 16px;margin:12px 0 16px;background:var(--panel)}
 #gorev .tool .q{max-width:none!important}#gm{margin-top:14px}
 @media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.docs button{padding:9px 10px}}
+.eve{flex:none;display:grid;place-items:center;width:52px;color:var(--key);border-right:1px solid var(--line)}.eve svg{width:26px;height:26px}.where a{color:inherit}
+.bul{background:light-dark(#ffe3a6,#5a4300);box-shadow:-8px 0 0 light-dark(#ffe3a6,#5a4300),8px 0 0 light-dark(#ffe3a6,#5a4300);border-radius:2px;scroll-margin-top:100px}
 </style></head><body>
 
 <header>
-<p class="where">Hafta 5: Annex II artıkları &nbsp;/&nbsp; Deniz deşarjı &nbsp;/&nbsp; Bölüm 4/6</p>
+<p class="where"><a href="index.html">Ana sayfa</a> &nbsp;/&nbsp; Hafta 5: Annex II artıkları &nbsp;/&nbsp; Deniz deşarjı &nbsp;/&nbsp; Bölüm 4/6</p>
 <div class="two">
 <div><h1>Şimdi denize basabilir miyim?</h1>
 <p>Tank yıkandı, su hazır bekliyor. Bu suyu denize vermeye <b>deniz deşarjı</b> (discharge into the sea) denir. Annex II izin verir, ama gemi doğru yerde, doğru hızda ve doğru çıkıştan basıyorsa.</p>
@@ -115,145 +117,145 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p class="src" style="color:#a5babf">Deniz tabanı ve gemi temsilîdir. Dikey ölçek büyütülmüştür.</p>
 </header>
 
-<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden izin var?</a><a href="#sartlar">Dört şart</a><a href="#cikis">Su altı çıkışı</a><a href="#hangisu">Hangi su, hangi şart?</a><a href="#ppm">1 ppm ballast</a><a href="#hava">Havalandırma</a><a href="#yasak">Yasak bölgeler</a><a href="#zaman">Yetişir mi?</a><a href="#uygulama">Gemide sıra</a><a href="#gorev">Görev: sen karar ver</a><a href="#ters">Ters giderse</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+<nav aria-label="Bölüm içi"><a class="eve" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></a><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden izin var?</a><a href="#sartlar">Dört şart</a><a href="#cikis">Su altı çıkışı</a><a href="#hangisu">Hangi su, hangi şart?</a><a href="#ppm">1 ppm ballast</a><a href="#hava">Havalandırma</a><a href="#yasak">Yasak bölgeler</a><a href="#zaman">Yetişir mi?</a><a href="#uygulama">Gemide sıra</a><a href="#gorev">Görev: sen karar ver</a><a href="#ters">Ters giderse</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
 
 <section id="neden">
 <h2>Zararlı bir maddenin suyunu denize vermeye neden izin var?</h2>
-<p>Bölüm 2'de tankı en fazla 75 litre artık kalacak kadar boşalttık. Bölüm 3'te en zararlı ve en yapışkan yüklerin artığını prewash ile sahile verdik. Geriye az miktarda artık içeren çok su kaldı. Kural, işte bu suyun denizde güvenle dağılabileceği şartları yazar.</p>
-<p>Ama başlangıç noktası izin değil, yasaktır. <b>Reg. 13.1.1</b>: Category X, Y veya Z artığının, bu artığı içeren ballast'ın, tank yıkama suyunun ve başka karışımların denize verilmesi yasaktır; ancak Annex II'nin bütün şartlarına uyulursa verilebilir. Tek bir şart eksikse yasak geri gelir.</p>
-<p><b>Reg. 13.1.2</b> bir ön şart daha koyar: prewash'tan veya deşarjdan önce tank, P&amp;A Manual'daki usulle azami ölçüde boşaltılmış olmalıdır. <b>P&amp;A Manual</b> (Procedures and Arrangements Manual), geminin İdare tarafından onaylanmış Annex II usul kitabıdır.</p>
-<p class="logic"><b>Mantığı:</b> Denizin kaldırabileceği şey, çok suya karışmış az artıktır. Tankı iyi boşaltmadan yıkarsan aynı şartlarla çok daha fazla yükü denize verirsin. Bu yüzden stripping, deniz deşarjının ilk adımıdır.</p>
+<p id="a-902e4">Bölüm 2'de tankı en fazla 75 litre artık kalacak kadar boşalttık. Bölüm 3'te en zararlı ve en yapışkan yüklerin artığını prewash ile sahile verdik. Geriye az miktarda artık içeren çok su kaldı. Kural, işte bu suyun denizde güvenle dağılabileceği şartları yazar.</p>
+<p id="a-4a55f">Ama başlangıç noktası izin değil, yasaktır. <b>Reg. 13.1.1</b>: Category X, Y veya Z artığının, bu artığı içeren ballast'ın, tank yıkama suyunun ve başka karışımların denize verilmesi yasaktır; ancak Annex II'nin bütün şartlarına uyulursa verilebilir. Tek bir şart eksikse yasak geri gelir.</p>
+<p id="a-b8361"><b>Reg. 13.1.2</b> bir ön şart daha koyar: prewash'tan veya deşarjdan önce tank, P&amp;A Manual'daki usulle azami ölçüde boşaltılmış olmalıdır. <b>P&amp;A Manual</b> (Procedures and Arrangements Manual), geminin İdare tarafından onaylanmış Annex II usul kitabıdır.</p>
+<p id="a-fdfba" class="logic"><b>Mantığı:</b> Denizin kaldırabileceği şey, çok suya karışmış az artıktır. Tankı iyi boşaltmadan yıkarsan aynı şartlarla çok daha fazla yükü denize verirsin. Bu yüzden stripping, deniz deşarjının ilk adımıdır.</p>
 <p class="next">Demek ki izin şartlara bağlı. <a href="#sartlar">Bu şartlar kaç tane ve her biri neyi koruyor?</a></p>
 </section>
 
 <section id="sartlar">
 <h2>Dört şart neyi koruyor?</h2>
-<p>Hepsi <b>Reg. 13.2.1</b>'dedir ve <b>aynı anda</b> sağlanmalıdır. Bugünkü hâli 1 Ocak 2007'de yürürlüğe girdi.</p>
+<p id="a-09794">Hepsi <b>Reg. 13.2.1</b>'dedir ve <b>aynı anda</b> sağlanmalıdır. Bugünkü hâli 1 Ocak 2007'de yürürlüğe girdi.</p>
 <dl>
 <dt id="t-enroute">Yol alırken, en az 7 knot<span>En route</span></dt><dd>Knot, saatte bir deniz milidir. Kendi makinesi olmayan gemide sınır 4 knot'tur. <b>En route</b>, geminin seferde olması ve rotasının suyu makul ve mümkün olan en geniş alana yayacak şekilde olmasıdır. Bir noktada daire çizerek basmak buna uymaz.<br><b>Mantığı:</b> Hız arttıkça aynı su daha uzun bir yola dağılır, pervane de karıştırır.</dd>
 <dt id="t-outlet">Su hattının altından, su altı çıkışından<span>Underwater discharge outlet</span></dt><dd>Debi, bu çıkışın tasarlandığı en yüksek debiyi geçemez.<br><b>Mantığı:</b> Yüzeye veya bordadan dökülen karışım yüzeyde kalabilir. Altından verilen karışım gemi boyunca pervaneye gider.</dd>
 <dt id="t-12nm">En yakın karadan en az 12 deniz mili<span>Nearest land</span></dt><dd>Mesafe gördüğün kıyıdan değil, <b>baseline</b>'dan ölçülür. Baseline, karasularının ölçülmeye başladığı çizgidir ve adaların dışından geçebilir. Avustralya'nın kuzeydoğusunda ise kural kendi koordinatlarını verir; orada çizgi kıyıdan çok açıktadır.<br><b>Mantığı:</b> Kıyıdaki yaşam, balıkçılık ve plajlar korunur.</dd>
 <dt id="t-25m">En az 25 m derinlik<span>Depth of water</span></dt><dd>Derinlik, <b>haritada yazan derinliktir</b> (charted depth). İskandilin o an gösterdiği değer değildir.<br><b>Mantığı:</b> Sığ suda karışım dağılacak yer bulamaz, dibe ulaşır.</dd></dl>
-<details><summary>Önce sen düşün: Yukarıdaki çizimde gemi 26 milde. Karadan çok uzak ama basamıyor. Neden?</summary><p>Orada bir sığlık var ve harita derinliği 25 m'nin altında. Mesafe tek başına yetmez. Sürgüyü 26'ya getir ve derinlik kapısına bak.</p></details>
-<h3>Hız suya göre mi, yere göre mi?</h3>
-<p>Annex II metni bunu yazmaz. Akıntı varsa iki değer farklı çıkar. Güvenli yol, ikisinin de 7 knot'un üstünde olduğu bir hız seçmektir. Bu bir pratik öneridir, kural değildir; şirketinin usulünde farklı yazabilir.</p>
+<details id="a-4bb49"><summary>Önce sen düşün: Yukarıdaki çizimde gemi 26 milde. Karadan çok uzak ama basamıyor. Neden?</summary><p>Orada bir sığlık var ve harita derinliği 25 m'nin altında. Mesafe tek başına yetmez. Sürgüyü 26'ya getir ve derinlik kapısına bak.</p></details>
+<h3 id="a-de4c5">Hız suya göre mi, yere göre mi?</h3>
+<p id="a-4a14c">Annex II metni bunu yazmaz. Akıntı varsa iki değer farklı çıkar. Güvenli yol, ikisinin de 7 knot'un üstünde olduğu bir hız seçmektir. Bu bir pratik öneridir, kural değildir; şirketinin usulünde farklı yazabilir.</p>
 <p class="next">Üç şartı köprüden okuyabilirsin. İkinci şart ise geminin karinasındaki bir deliğe bağlı. <a href="#cikis">O delik neden öyle bir yerde ve neden belirli bir çapta?</a></p>
 </section>
 
 <section id="cikis">
 <h2>Su altı çıkışı neden belirli bir çapta olmalı?</h2>
-<p>Gemi giderken gövdesine yapışık ince bir su tabakasını da yanında sürükler. Bu tabakaya <b>boundary layer</b> (sınır tabakası) denir. Kural, karışımın bu tabakayı <b>delip geçmemesini</b> ister.</p>
-<p><b>Aklında bahçe hortumu gibi kalsın:</b> Hortumun ucunu parmağınla daraltırsan aynı su uzağa fışkırır. Parmağını çekersen yakına, yavaşça dökülür. Biz ikincisini istiyoruz: karışım gövdeden uzağa fışkırmasın.</p>
-<p class="logic"><b>Mantığı:</b> Tabakanın içinde kalan karışım gövde boyunca kıça gider ve pervanede çok suyla karışır. Dar delikten hızlı çıkan su ise tabakayı deler ve pervaneye uğramadan arkada kalır. Bu yüzden aynı debi için delik yeterince geniş olmalıdır.</p>
+<p id="a-f253d">Gemi giderken gövdesine yapışık ince bir su tabakasını da yanında sürükler. Bu tabakaya <b>boundary layer</b> (sınır tabakası) denir. Kural, karışımın bu tabakayı <b>delip geçmemesini</b> ister.</p>
+<p id="a-6ddf3"><b>Aklında bahçe hortumu gibi kalsın:</b> Hortumun ucunu parmağınla daraltırsan aynı su uzağa fışkırır. Parmağını çekersen yakına, yavaşça dökülür. Biz ikincisini istiyoruz: karışım gövdeden uzağa fışkırmasın.</p>
+<p id="a-5c4fb" class="logic"><b>Mantığı:</b> Tabakanın içinde kalan karışım gövde boyunca kıça gider ve pervanede çok suyla karışır. Dar delikten hızlı çıkan su ise tabakayı deler ve pervaneye uğramadan arkada kalır. Bu yüzden aynı debi için delik yeterince geniş olmalıdır.</p>
 <div class="two"><div>
-<p>Su gövdeye dik çıkıyorsa en küçük çap şudur:</p>
-<p class="num" style="font-size:44px">d = Q<sub>d</sub> / (5 × L<sub>d</sub>)</p>
-<ul><li><b>d</b>: çıkışın en küçük çapı, metre (m)</li><li><b>Q<sub>d</sub></b>: bu çıkıştan basılacak en yüksek debi, saatte metreküp (m³/h)</li><li><b>L<sub>d</sub></b>: baş kaimeden (forward perpendicular) çıkışa kadar mesafe, metre (m)</li></ul>
-<p>Formül bu birimlerle kurulmuştur; debiyi başka birimle yazarsan sonuç yanlış çıkar. Su gövdeye açılı çıkıyorsa Q<sub>d</sub> yerine debinin yalnızca gövdeye dik bileşeni yazılır.</p></div>
-<div class="tool"><p><b>Gemiye yandan bakıyorsun.</b> Tabaka ve çıkış, görünsün diye çok büyütüldü.</p>
+<p id="a-19182">Su gövdeye dik çıkıyorsa en küçük çap şudur:</p>
+<p id="a-ee86f" class="num" style="font-size:44px">d = Q<sub>d</sub> / (5 × L<sub>d</sub>)</p>
+<ul><li id="a-791e8"><b>d</b>: çıkışın en küçük çapı, metre (m)</li><li id="a-63904"><b>Q<sub>d</sub></b>: bu çıkıştan basılacak en yüksek debi, saatte metreküp (m³/h)</li><li id="a-cac25"><b>L<sub>d</sub></b>: baş kaimeden (forward perpendicular) çıkışa kadar mesafe, metre (m)</li></ul>
+<p id="a-8aac7">Formül bu birimlerle kurulmuştur; debiyi başka birimle yazarsan sonuç yanlış çıkar. Su gövdeye açılı çıkıyorsa Q<sub>d</sub> yerine debinin yalnızca gövdeye dik bileşeni yazılır.</p></div>
+<div class="tool"><p id="a-8a0c0"><b>Gemiye yandan bakıyorsun.</b> Tabaka ve çıkış, görünsün diye çok büyütüldü.</p>
 <svg id="bl" viewBox="0 0 480 302" role="img" aria-label="Gemiye yandan bakış: su altı çıkışı, sınır tabakası, basılan karışım ve pervane"></svg>
-<ol class="leg"><li><b>Su altı çıkışı:</b> suyun gemiden çıktığı delik.</li><li><b>Sınır tabakası:</b> gövdeyle birlikte sürüklenen su, koyu mavi bant. Kıça doğru kalınlaşması kuralda yazmaz; akışkanlar mekaniğinin genel sonucudur.</li><li><b>Basılan karışım:</b> turuncu. Mavi bandın içinde kalmalı.</li><li><b>Pervane:</b> karışımı çok suyla burada karıştırır.</li></ol>
+<ol class="leg"><li id="a-e3f94"><b>Su altı çıkışı:</b> suyun gemiden çıktığı delik.</li><li id="a-a61a3"><b>Sınır tabakası:</b> gövdeyle birlikte sürüklenen su, koyu mavi bant. Kıça doğru kalınlaşması kuralda yazmaz; akışkanlar mekaniğinin genel sonucudur.</li><li id="a-fbbf4"><b>Basılan karışım:</b> turuncu. Mavi bandın içinde kalmalı.</li><li id="a-749d1"><b>Pervane:</b> karışımı çok suyla burada karıştırır.</li></ol>
 <div class="btns"><button id="blo">Uygun örnek</button><button id="blx">Uygun olmayan örnek</button></div>
 <div class="r"><label for="cq">Debi Q<sub>d</sub></label><output id="cqo"></output></div><input type="range" id="cq" min="40" max="300" step="10" value="150">
 <div class="r"><label for="cl">Baştan mesafe L<sub>d</sub></label><output id="clo"></output></div><input type="range" id="cl" min="40" max="160" step="10" value="100">
 <div class="r"><label for="cd">Çıkış çapı d</label><output id="cdo"></output></div><input type="range" id="cd" min="0.1" max="0.6" step="0.02" value="0.3">
 <p class="verdict" id="cv" aria-live="polite"></p></div></div>
-<h3>Sürgüler sana ne anlatıyor?</h3>
-<ul><li><b>Debiyi artırırsan</b> su daha hızlı çıkar ve tabakayı delmeye yaklaşır.</li><li><b>Çıkış baştan uzaklaşırsa</b> orada tabaka daha kalındır, karışım içinde daha kolay kalır.</li><li><b>Çapı büyütürsen</b> aynı su daha yavaş çıkar ve gövdeye yakın kalır.</li></ul>
-<p>Gemide çap ve yer değişmez. Senin elindeki tek sürgü <b>debidir</b>.</p>
-<h3>Çözümlü örnek</h3>
-<p>Çıkış baştan 90 m geride, istenen en yüksek debi 180 m³/h. d = 180 / (5 × 90) = 180 / 450 = <b>0,40 m</b>. Çap en az 40 cm olmalıdır.</p>
-<p>Gemide soru tersinden de sorulabilir: çap bellidir, debi aranır. O zaman Q<sub>d</sub> = 5 × L<sub>d</sub> × d. Çap 0,30 m, mesafe 100 m ise Q<sub>d</sub> = 5 × 100 × 0,30 = <b>150 m³/h</b>. Yine de hesabı sen yapmazsın; onaylı değeri P&amp;A Manual'dan okursun.</p>
-<h3>Çıkış nerede durur, her gemide var mı?</h3>
-<p>Çıkış yük bölgesinde, <b>turn of the bilge</b> (sintine dönümü, yani bordanın dibe kıvrıldığı yer) yakınındadır ve basılan karışım geminin deniz suyu alıcılarına geri girmeyecek yerdedir. X, Y veya Z taşımaya sertifikalı gemide zorunludur. İstisna: 1 Ocak 2007'den önce yapılmış gemide <b>yalnızca Z</b> için zorunlu değildir. Hız, mesafe ve derinlik o gemide de geçerlidir.</p>
+<h3 id="a-d284a">Sürgüler sana ne anlatıyor?</h3>
+<ul><li id="a-b86de"><b>Debiyi artırırsan</b> su daha hızlı çıkar ve tabakayı delmeye yaklaşır.</li><li id="a-ee1dd"><b>Çıkış baştan uzaklaşırsa</b> orada tabaka daha kalındır, karışım içinde daha kolay kalır.</li><li id="a-846f7"><b>Çapı büyütürsen</b> aynı su daha yavaş çıkar ve gövdeye yakın kalır.</li></ul>
+<p id="a-29c0a">Gemide çap ve yer değişmez. Senin elindeki tek sürgü <b>debidir</b>.</p>
+<h3 id="a-9c048">Çözümlü örnek</h3>
+<p id="a-1e384">Çıkış baştan 90 m geride, istenen en yüksek debi 180 m³/h. d = 180 / (5 × 90) = 180 / 450 = <b>0,40 m</b>. Çap en az 40 cm olmalıdır.</p>
+<p id="a-266be">Gemide soru tersinden de sorulabilir: çap bellidir, debi aranır. O zaman Q<sub>d</sub> = 5 × L<sub>d</sub> × d. Çap 0,30 m, mesafe 100 m ise Q<sub>d</sub> = 5 × 100 × 0,30 = <b>150 m³/h</b>. Yine de hesabı sen yapmazsın; onaylı değeri P&amp;A Manual'dan okursun.</p>
+<h3 id="a-6414c">Çıkış nerede durur, her gemide var mı?</h3>
+<p id="a-d55f6">Çıkış yük bölgesinde, <b>turn of the bilge</b> (sintine dönümü, yani bordanın dibe kıvrıldığı yer) yakınındadır ve basılan karışım geminin deniz suyu alıcılarına geri girmeyecek yerdedir. X, Y veya Z taşımaya sertifikalı gemide zorunludur. İstisna: 1 Ocak 2007'den önce yapılmış gemide <b>yalnızca Z</b> için zorunlu değildir. Hız, mesafe ve derinlik o gemide de geçerlidir.</p>
 <p class="next">Kapıların hepsini tanıyorsun. Ama her su dört kapıdan da geçmek zorunda değil, bazısı ise hiç geçemez. <a href="#hangisu">Elindeki suyun hangisi olduğunu nasıl anlarsın?</a></p>
 </section>
 
 <section id="hangisu">
 <h2>Hangi su, hangi şarta bağlı?</h2>
-<p>P&amp;A Manual bu ayrımı Addendum A'daki akış şemasıyla yapar. Her yol bir <b>CDP</b> numarasına çıkar: Cleaning and Disposal Procedure, yani temizlik ve bertaraf usulü. Kendi Manual'ında yalnızca senin gemine uyan yollar yazar.</p>
+<p id="a-93769">P&amp;A Manual bu ayrımı Addendum A'daki akış şemasıyla yapar. Her yol bir <b>CDP</b> numarasına çıkar: Cleaning and Disposal Procedure, yani temizlik ve bertaraf usulü. Kendi Manual'ında yalnızca senin gemine uyan yollar yazar.</p>
 <div class="tw"><table><thead><tr><th>Artık</th><th>Yol</th><th>Sonra denizde</th></tr></thead><tbody>
-<tr><td>Category X</td><td><b>1(a)</b> limanda prewash, suyu alım tesisine</td><td>Tanka sonradan konan su, dört şartla</td></tr>
-<tr><td>Y, high-viscosity veya solidifying</td><td><b>1(a)</b> aynı yol</td><td>Dört şartla</td></tr>
-<tr><td>Aynı Y yükü, tanka ballast alınacak</td><td><b>1(b)</b> prewash + ek yıkama</td><td>1 ppm altı ballast: yalnızca 12 deniz mili ve 25 m</td></tr>
-<tr><td>Diğer Y ve Z, Manual'a uygun boşaltılmış</td><td><b>2(a)</b> prewash yok</td><td>Normal tank yıkama suyu, dört şartla</td></tr>
-<tr><td>Z, 2007 öncesi gemi</td><td><b>2(b)</b></td><td>Su altı çıkışı aranmaz, diğer üçü aranır</td></tr>
-<tr><td>Buharlaşarak temizlenebilen yük</td><td><b>3</b> onaylı havalandırma</td><td>Sonradan konan su temiz sayılır, şart yok</td></tr>
-<tr><td>OS</td><td>Yol yok</td><td>Annex II şart koymaz</td></tr></tbody></table></div>
-<p>İki ek satır akış şemasında açıkça yazmaz, ama kuralda vardır. Y veya Z tankı <b>Manual'a uygun boşaltılmadıysa</b> prewash gerekir. Belirli Avrupa sularında <b>persistent floater</b> (suda yüzen, dağılmayan) Y yükleri de prewash ister (1 Ocak 2021'den beri). İkisi de Bölüm 3'ün konusuydu.</p>
-<p><b>Prewash suyu (slop) hiçbir satırda denize gitmez.</b> Yeri alım tesisidir. Karıştırılan nokta budur: denize verilebilen, prewash'ın suyu değil, tank boşaldıktan <b>sonra</b> konan sudur.</p>
-<h3>İki tankın suyunu aynı slop tank'ta toplarsam?</h3>
-<p>Toplayabilirsin; Annex II ayrı slop tank zorunlu tutmaz ve yük tankı slop tank olarak kullanılabilir. Ama önce karışabileceklerini doğrula. TSG(C) 8.7.2, Annex I (petrol) ile Annex II suyunu ve birbiriyle uyumsuz (incompatible) yüklerin suyunu karıştırmamayı ister. Birkaç günden uzun beklerse tepkime ve yanıcı buhar için tankı izlersin.</p>
-<p class="logic"><b>Mantığı:</b> Karışımda en sıkı şart geçerli olur. Prewash suyunun alım tesisine verilmesi zorunludur. Slop tank'ta başka suya karışırsa onu artık ayıramazsın; bütün karışım alım tesisine gider.</p>
-<details><summary>Önce sen düşün: Tankı su yerine solvent ile yıkadım. Hangi kural geçerli?</summary><p>Yıkama sıvısının kendisi yük olsaydı hangi ek uygulanacaktıysa o ek geçerlidir: petrol esaslıysa Annex I, kimyasalsa Annex II. Bu usul Manual'da yazılı ve onaylı olmalıdır. Suya az miktarda deterjan katarsan önceki yükün şartları sürer; ama deterjanda Category X bileşen bulunamaz. Tek istisna, kolay biyobozunan ve toplamı %10'un altında olan bileşenlerdir.</p></details>
+<tr id="a-b851f"><td>Category X</td><td><b>1(a)</b> limanda prewash, suyu alım tesisine</td><td>Tanka sonradan konan su, dört şartla</td></tr>
+<tr id="a-b3cf1"><td>Y, high-viscosity veya solidifying</td><td><b>1(a)</b> aynı yol</td><td>Dört şartla</td></tr>
+<tr id="a-25e17"><td>Aynı Y yükü, tanka ballast alınacak</td><td><b>1(b)</b> prewash + ek yıkama</td><td>1 ppm altı ballast: yalnızca 12 deniz mili ve 25 m</td></tr>
+<tr id="a-f0ab5"><td>Diğer Y ve Z, Manual'a uygun boşaltılmış</td><td><b>2(a)</b> prewash yok</td><td>Normal tank yıkama suyu, dört şartla</td></tr>
+<tr id="a-89d92"><td>Z, 2007 öncesi gemi</td><td><b>2(b)</b></td><td>Su altı çıkışı aranmaz, diğer üçü aranır</td></tr>
+<tr id="a-2d942"><td>Buharlaşarak temizlenebilen yük</td><td><b>3</b> onaylı havalandırma</td><td>Sonradan konan su temiz sayılır, şart yok</td></tr>
+<tr id="a-e2692"><td>OS</td><td>Yol yok</td><td>Annex II şart koymaz</td></tr></tbody></table></div>
+<p id="a-8b80b">İki ek satır akış şemasında açıkça yazmaz, ama kuralda vardır. Y veya Z tankı <b>Manual'a uygun boşaltılmadıysa</b> prewash gerekir. Belirli Avrupa sularında <b>persistent floater</b> (suda yüzen, dağılmayan) Y yükleri de prewash ister (1 Ocak 2021'den beri). İkisi de Bölüm 3'ün konusuydu.</p>
+<p id="a-cef8b"><b>Prewash suyu (slop) hiçbir satırda denize gitmez.</b> Yeri alım tesisidir. Karıştırılan nokta budur: denize verilebilen, prewash'ın suyu değil, tank boşaldıktan <b>sonra</b> konan sudur.</p>
+<h3 id="a-56f2a">İki tankın suyunu aynı slop tank'ta toplarsam?</h3>
+<p id="a-7856d">Toplayabilirsin; Annex II ayrı slop tank zorunlu tutmaz ve yük tankı slop tank olarak kullanılabilir. Ama önce karışabileceklerini doğrula. TSG(C) 8.7.2, Annex I (petrol) ile Annex II suyunu ve birbiriyle uyumsuz (incompatible) yüklerin suyunu karıştırmamayı ister. Birkaç günden uzun beklerse tepkime ve yanıcı buhar için tankı izlersin.</p>
+<p id="a-bb37a" class="logic"><b>Mantığı:</b> Karışımda en sıkı şart geçerli olur. Prewash suyunun alım tesisine verilmesi zorunludur. Slop tank'ta başka suya karışırsa onu artık ayıramazsın; bütün karışım alım tesisine gider.</p>
+<details id="a-f87a2"><summary>Önce sen düşün: Tankı su yerine solvent ile yıkadım. Hangi kural geçerli?</summary><p>Yıkama sıvısının kendisi yük olsaydı hangi ek uygulanacaktıysa o ek geçerlidir: petrol esaslıysa Annex I, kimyasalsa Annex II. Bu usul Manual'da yazılı ve onaylı olmalıdır. Suya az miktarda deterjan katarsan önceki yükün şartları sürer; ama deterjanda Category X bileşen bulunamaz. Tek istisna, kolay biyobozunan ve toplamı %10'un altında olan bileşenlerdir.</p></details>
 <p class="next">Tabloda bir satır tuhaf duruyor: ballast için hız ve su altı çıkışı aranmıyor. <a href="#ppm">1 ppm'i gemide kimse ölçmezken bunu nasıl biliyoruz?</a></p>
 </section>
 
 <section id="ppm">
 <h2>1 ppm altını ölçmeden nasıl kanıtlarsın?</h2>
-<p><b>ppm</b> burada ml/m³ demektir: 1000 m³ suda 1 litre. Kural sonucu ölçmeni istemez, <b>usulü tamamlamanı</b> ister. Reg. 13.7.2.2'ye göre şu ikisi yapıldıysa gereken temizliğe ulaşılmıştır:</p>
-<ol><li>Appendix 6'ya uygun <b>prewash</b>,</li><li>ardından <b>ek yıkama</b>. 1 Temmuz 1994'te veya sonra yapılmış gemide su miktarı, prewash formülünde <b>k = 1,0</b> alınarak bulunandan az olamaz. Daha eski gemide makinenin tam bir çevrimi yeterlidir.</li></ol>
-<p>Prewash su formülünü ve k katsayısını <a href="bolum3.html#su">Bölüm 3</a>'te gördün.</p>
-<p>Bu tanka alınan ballast için debi, hız ve çıkış yeri aranmaz. <b>12 deniz mili ve 25 m ise kalır.</b> Segregated ballast (yükle hiç teması olmayan ayrı tankların suyu) ve clean ballast için Annex II hiç şart koymaz. Ballast suyunun canlı taşıma yönü ise BWM Sözleşmesi'nin işidir; onu Hafta 10'da göreceğiz.</p>
-<p class="logic"><b>Mantığı:</b> Gemi laboratuvar değildir. Suyun miktarı ve yıkama kaydı, numuneden daha kolay denetlenir. Bu yüzden Cargo Record Book kaydı burada kanıtın kendisidir.</p>
+<p id="a-eb705"><b>ppm</b> burada ml/m³ demektir: 1000 m³ suda 1 litre. Kural sonucu ölçmeni istemez, <b>usulü tamamlamanı</b> ister. Reg. 13.7.2.2'ye göre şu ikisi yapıldıysa gereken temizliğe ulaşılmıştır:</p>
+<ol><li id="a-661bc">Appendix 6'ya uygun <b>prewash</b>,</li><li id="a-42bdb">ardından <b>ek yıkama</b>. 1 Temmuz 1994'te veya sonra yapılmış gemide su miktarı, prewash formülünde <b>k = 1,0</b> alınarak bulunandan az olamaz. Daha eski gemide makinenin tam bir çevrimi yeterlidir.</li></ol>
+<p id="a-defa3">Prewash su formülünü ve k katsayısını <a href="bolum3.html#su">Bölüm 3</a>'te gördün.</p>
+<p id="a-0bb5a">Bu tanka alınan ballast için debi, hız ve çıkış yeri aranmaz. <b>12 deniz mili ve 25 m ise kalır.</b> Segregated ballast (yükle hiç teması olmayan ayrı tankların suyu) ve clean ballast için Annex II hiç şart koymaz. Ballast suyunun canlı taşıma yönü ise BWM Sözleşmesi'nin işidir; onu Hafta 10'da göreceğiz.</p>
+<p id="a-3e17f" class="logic"><b>Mantığı:</b> Gemi laboratuvar değildir. Suyun miktarı ve yıkama kaydı, numuneden daha kolay denetlenir. Bu yüzden Cargo Record Book kaydı burada kanıtın kendisidir.</p>
 <p class="next">Suyla temizlemenin yolunu bitirdik. <a href="#hava">Peki yük kendiliğinden uçuyorsa suya hiç gerek var mı?</a></p>
 </section>
 
 <section id="hava">
 <h2>Artığı suyla değil, havayla çıkarabilir miyim?</h2>
-<p>Evet, yük yeterince uçucuysa. <b>Appendix 7</b>: 20 °C'deki <b>buhar basıncı</b> (vapour pressure, sıvının buharlaşma eğilimi) <b>5 kPa'dan büyük</b> maddelerin artığı havalandırmayla çıkarılabilir. Usul İdare tarafından onaylı olmalı ve Manual'ın Addendum C'sinde yazmalıdır.</p>
-<p>Kazancı şudur: iş doğru bitince tanka konan su <b>temiz</b> sayılır ve deniz deşarjı şartlarına bağlı olmaz. Kaptanın isteğiyle liman devleti prewash muafiyeti de verebilir.</p>
-<ol><li>Hatları süzdür, kalan sıvıyı havalandırma donanımıyla çıkar.</li><li>List ve trim'i mümkün olan en aza indir. <span class="src">Sıvı bir köşede birikmesin, yayılıp buharlaşsın.</span></li><li>Hava jeti tank dibine ulaşan bir fan kullan. Yeterliliği Appendix 7'deki Figure 7-1 eğrisinden, tank yüksekliğiyle karşılaştırarak bulunur.</li><li>Fanı kuyuya (sump) veya emişe en yakın açıklığa koy.</li><li>Jeti kuyuya yönelt, tank içindeki yapı elemanlarına çarptırma.</li><li>Tankta gözle görülür sıvı kalmayana kadar sürdür ve bunu <b>doğrula</b>.</li></ol>
-<p>Stripping sırasında trim'i büyütüyorduk, burada küçültüyoruz. İkisi çelişmez: önce sıvıyı emişe toplarsın, sonra kalanı yayıp uçurursun.</p>
+<p id="a-e4914">Evet, yük yeterince uçucuysa. <b>Appendix 7</b>: 20 °C'deki <b>buhar basıncı</b> (vapour pressure, sıvının buharlaşma eğilimi) <b>5 kPa'dan büyük</b> maddelerin artığı havalandırmayla çıkarılabilir. Usul İdare tarafından onaylı olmalı ve Manual'ın Addendum C'sinde yazmalıdır.</p>
+<p id="a-68d75">Kazancı şudur: iş doğru bitince tanka konan su <b>temiz</b> sayılır ve deniz deşarjı şartlarına bağlı olmaz. Kaptanın isteğiyle liman devleti prewash muafiyeti de verebilir.</p>
+<ol><li id="a-d52ec">Hatları süzdür, kalan sıvıyı havalandırma donanımıyla çıkar.</li><li id="a-554ff">List ve trim'i mümkün olan en aza indir. <span class="src">Sıvı bir köşede birikmesin, yayılıp buharlaşsın.</span></li><li id="a-006b4">Hava jeti tank dibine ulaşan bir fan kullan. Yeterliliği Appendix 7'deki Figure 7-1 eğrisinden, tank yüksekliğiyle karşılaştırarak bulunur.</li><li id="a-3131e">Fanı kuyuya (sump) veya emişe en yakın açıklığa koy.</li><li id="a-33545">Jeti kuyuya yönelt, tank içindeki yapı elemanlarına çarptırma.</li><li id="a-2e246">Tankta gözle görülür sıvı kalmayana kadar sürdür ve bunu <b>doğrula</b>.</li></ol>
+<p id="a-1087a">Stripping sırasında trim'i büyütüyorduk, burada küçültüyoruz. İkisi çelişmez: önce sıvıyı emişe toplarsın, sonra kalanı yayıp uçurursun.</p>
 <h3 id="hava-uygun">Uçucu her yükte havalandırma yeter mi?</h3>
-<p>Hayır. Tek maddeli yük uçup bitebilir, ama <b>karışım</b> (mixture) öyle davranmaz. Tuzlu suyu düşün: su uçar, tuz tabakta kalır. Yükte buhar basıncı farklı maddeler varsa hafif olan uçar, ağır olan tankta kalır ve daha zor çıkar. Tank temizliği kılavuzu bu yüzden karışımı havalandırmayla temizlemeyi önermez.</p>
-<p><b>Epoxy kaplı tankta sıra da önemlidir.</b> Epoxy, bazı solvent türü yükleri emip yumuşar. Bu yükü iyice havalandırmadan suyla, özellikle sıcak suyla yıkarsan kaplama ciddi zarar görebilir. Kaç saat havalandıracağını kaplama üreticisinin talimatından oku.</p>
-<p class="logic"><b>Mantığı:</b> Birinci durumda soru "yük tek madde mi?", ikincisinde "tankın duvarı ne?" olur. Fanı açmadan önce ikisine de bak.</p>
-<h3>Buhar nereye gidiyor?</h3>
-<p>Denize gitmeyen artık havaya gider ve güverteden geçer. TSG(C) 8.11.1'e göre çıkıştaki yanıcı buhar <b>LFL'nin %30'una</b> inmeden güverte seviyesinden çıkış açılmaz; zehirli yükte ayrıca sağlık açısından tehlikeli düzeyin altına inmelidir. <b>LFL</b> (lower flammable limit), havadaki buharın tutuşabileceği en düşük orandır. Elektrikli taşınabilir fan kullanılmaz, taşınabilir fan gemi gövdesine elektriksel olarak bağlanır. Rüzgâr buharı yaşam mahalline götürüyorsa iş durur. Gaz tahliyesinin ayrıntısı Hafta 7'dedir.</p>
-<p><b>Bir uyarı:</b> TSG(C) 8.10 bu usule örnek olarak toluene'ü verir. Oysa ABD Çevre Koruma Ajansı (EPA) toluene için 25 °C'de 28,4 mmHg, yani yaklaşık 3,8 kPa verir. 20 °C'de bu daha da düşüktür. Yani toluene 5 kPa eşiğinin altında kalır. Örneğe değil, yükün SDS'indeki (güvenlik bilgi formu) değere ve kendi Manual'ına bak.</p>
+<p id="a-af06e">Hayır. Tek maddeli yük uçup bitebilir, ama <b>karışım</b> (mixture) öyle davranmaz. Tuzlu suyu düşün: su uçar, tuz tabakta kalır. Yükte buhar basıncı farklı maddeler varsa hafif olan uçar, ağır olan tankta kalır ve daha zor çıkar. Tank temizliği kılavuzu bu yüzden karışımı havalandırmayla temizlemeyi önermez.</p>
+<p id="a-7111f"><b>Epoxy kaplı tankta sıra da önemlidir.</b> Epoxy, bazı solvent türü yükleri emip yumuşar. Bu yükü iyice havalandırmadan suyla, özellikle sıcak suyla yıkarsan kaplama ciddi zarar görebilir. Kaç saat havalandıracağını kaplama üreticisinin talimatından oku.</p>
+<p id="a-d2144" class="logic"><b>Mantığı:</b> Birinci durumda soru "yük tek madde mi?", ikincisinde "tankın duvarı ne?" olur. Fanı açmadan önce ikisine de bak.</p>
+<h3 id="a-7e9c6">Buhar nereye gidiyor?</h3>
+<p id="a-c373d">Denize gitmeyen artık havaya gider ve güverteden geçer. TSG(C) 8.11.1'e göre çıkıştaki yanıcı buhar <b>LFL'nin %30'una</b> inmeden güverte seviyesinden çıkış açılmaz; zehirli yükte ayrıca sağlık açısından tehlikeli düzeyin altına inmelidir. <b>LFL</b> (lower flammable limit), havadaki buharın tutuşabileceği en düşük orandır. Elektrikli taşınabilir fan kullanılmaz, taşınabilir fan gemi gövdesine elektriksel olarak bağlanır. Rüzgâr buharı yaşam mahalline götürüyorsa iş durur. Gaz tahliyesinin ayrıntısı Hafta 7'dedir.</p>
+<p id="a-36c05"><b>Bir uyarı:</b> TSG(C) 8.10 bu usule örnek olarak toluene'ü verir. Oysa ABD Çevre Koruma Ajansı (EPA) toluene için 25 °C'de 28,4 mmHg, yani yaklaşık 3,8 kPa verir. 20 °C'de bu daha da düşüktür. Yani toluene 5 kPa eşiğinin altında kalır. Örneğe değil, yükün SDS'indeki (güvenlik bilgi formu) değere ve kendi Manual'ına bak.</p>
 <p class="next">Dört şart da, istisnalar da tamam. <a href="#yasak">Bütün kapılar uygunken bile basamayacağın bir yer var mı?</a></p>
 </section>
 
 <section id="yasak">
 <h2>Nerede hiç basamam, ne zaman şartlar aranmaz?</h2>
-<div class="two"><div class="tool"><h3 style="margin-top:0">Tam yasak: iki kutup</h3>
-<p><b>Antarctic area</b>, 60° güney enleminin güneyidir. NLS veya NLS içeren her karışım yasaktır.</p>
-<p><b>Arctic waters</b> için aynı yasak Polar Code'dan gelir (1 Ocak 2017'den beri). Sınırı tek bir enlem değildir, Reg. 21.2'deki noktalarla çizilir.</p>
-<p>Bu yüzden kutup seferinden önce slop kapasiteni hesaplarsın: su gemide kalacaktır.</p></div>
-<div class="tool"><h3 style="margin-top:0">Şart aranmaz: üç istisna</h3>
-<p><b>Reg. 3</b> yalnızca şunları ayırır:</p>
-<ul><li>Geminin emniyeti veya denizde can kurtarmak için <b>gerekli</b> deşarj.</li><li>Gemi veya donanım hasarından doğan deşarj. Hasardan sonra bütün makul önlemler alınmış olmalı; kasıt veya bilerek umursamazlık olmamalıdır.</li><li>Kirlilikle mücadele için İdarenin ve o sulardaki hükûmetin onayladığı deşarj.</li></ul>
-<p>Hepsi Cargo Record Book'a nedeniyle yazılır.</p></div></div>
-<details><summary>Önce sen düşün: Slop tank doldu, liman dört saat sonra. Bu bir emniyet istisnası mı?</summary><p>Hayır. Yer kalmaması bir planlama sorunudur. İstisna, gemiyi veya canı kurtarmak için deşarjın gerçekten gerekli olduğu durumdur.</p></details>
-<p><b>Z için dar bir kolaylık:</b> Gemi yalnızca kendi bayrak devletinin sularında çalışıyorsa, İdare Z yükünde 12 mil şartını kaldırabilir. Komşu bir devletin sularında ise iki devlet arasında yazılı anlaşma gerekir. Derinlik, hız ve çıkış şartı kalır. Elinde yazılı belge yoksa bu kolaylık senin için yoktur.</p>
+<div class="two"><div class="tool"><h3 id="a-a5202" style="margin-top:0">Tam yasak: iki kutup</h3>
+<p id="a-19f0a"><b>Antarctic area</b>, 60° güney enleminin güneyidir. NLS veya NLS içeren her karışım yasaktır.</p>
+<p id="a-9752c"><b>Arctic waters</b> için aynı yasak Polar Code'dan gelir (1 Ocak 2017'den beri). Sınırı tek bir enlem değildir, Reg. 21.2'deki noktalarla çizilir.</p>
+<p id="a-517d1">Bu yüzden kutup seferinden önce slop kapasiteni hesaplarsın: su gemide kalacaktır.</p></div>
+<div class="tool"><h3 id="a-bd601" style="margin-top:0">Şart aranmaz: üç istisna</h3>
+<p id="a-dbe49"><b>Reg. 3</b> yalnızca şunları ayırır:</p>
+<ul><li id="a-6e639">Geminin emniyeti veya denizde can kurtarmak için <b>gerekli</b> deşarj.</li><li id="a-be9fc">Gemi veya donanım hasarından doğan deşarj. Hasardan sonra bütün makul önlemler alınmış olmalı; kasıt veya bilerek umursamazlık olmamalıdır.</li><li id="a-a9f89">Kirlilikle mücadele için İdarenin ve o sulardaki hükûmetin onayladığı deşarj.</li></ul>
+<p id="a-d389a">Hepsi Cargo Record Book'a nedeniyle yazılır.</p></div></div>
+<details id="a-b3a34"><summary>Önce sen düşün: Slop tank doldu, liman dört saat sonra. Bu bir emniyet istisnası mı?</summary><p>Hayır. Yer kalmaması bir planlama sorunudur. İstisna, gemiyi veya canı kurtarmak için deşarjın gerçekten gerekli olduğu durumdur.</p></details>
+<p id="a-d89eb"><b>Z için dar bir kolaylık:</b> Gemi yalnızca kendi bayrak devletinin sularında çalışıyorsa, İdare Z yükünde 12 mil şartını kaldırabilir. Komşu bir devletin sularında ise iki devlet arasında yazılı anlaşma gerekir. Derinlik, hız ve çıkış şartı kalır. Elinde yazılı belge yoksa bu kolaylık senin için yoktur.</p>
 <p class="next">Nerede basabileceğini biliyorsun. <a href="#zaman">Ama gemi ilerliyor: sen bitirmeden uygun bölge biterse?</a></p>
 </section>
 
 <section id="zaman">
 <h2>Bölgeden çıkmadan bitirebilir miyim?</h2>
-<p>2. kaptanın asıl hesabı budur. İki bölme ve bir çarpma yeter:</p>
-<p><b>Süre (saat) = hacim (m³) ÷ debi (m³/h)</b><br><b>Yol (deniz mili) = süre (saat) × hız (knot)</b></p>
-<h3>Çözümlü örnek</h3>
-<p>240 m³ su var. Çıkışın en yüksek debisi 150 m³/h, sen 120 m³/h ile basacaksın. Hız 13 knot. Süre = 240 ÷ 120 = <b>2 saat</b>. Yol = 2 × 13 = <b>26 deniz mili</b>. Rotada dört şartın aralıksız sağlandığı en az 26 millik bir parça bulmalısın. Buna başlama, durdurma ve hattı süzdürme payını da ekle.</p>
-<h3>Şimdi sen çöz</h3>
+<p id="a-12584">2. kaptanın asıl hesabı budur. İki bölme ve bir çarpma yeter:</p>
+<p id="a-dc5bb"><b>Süre (saat) = hacim (m³) ÷ debi (m³/h)</b><br><b>Yol (deniz mili) = süre (saat) × hız (knot)</b></p>
+<h3 id="a-07b30">Çözümlü örnek</h3>
+<p id="a-7787b">240 m³ su var. Çıkışın en yüksek debisi 150 m³/h, sen 120 m³/h ile basacaksın. Hız 13 knot. Süre = 240 ÷ 120 = <b>2 saat</b>. Yol = 2 × 13 = <b>26 deniz mili</b>. Rotada dört şartın aralıksız sağlandığı en az 26 millik bir parça bulmalısın. Buna başlama, durdurma ve hattı süzdürme payını da ekle.</p>
+<h3 id="a-2d26e">Şimdi sen çöz</h3>
 <div class="tool"><p id="ex"></p><label for="exa">Cevabın</label><input id="exa" type="text" inputmode="decimal" autocomplete="off" style="max-width:12em"><div class="btns"><button id="exc" class="main">Kontrol et</button><button id="exn">Yeni soru</button></div><p id="exr" aria-live="polite"></p></div>
-<p>Rota yetmiyorsa üç çaren var: debiyi izin verilen sınıra kadar artırmak, suyun bir kısmını slop tank'ta tutup sonraki uygun parçaya bırakmak veya kaptanla rotayı ya da hızı konuşmak. Hızı 7 knot'un altına indirmek çare değildir.</p>
+<p id="a-6bd9a">Rota yetmiyorsa üç çaren var: debiyi izin verilen sınıra kadar artırmak, suyun bir kısmını slop tank'ta tutup sonraki uygun parçaya bırakmak veya kaptanla rotayı ya da hızı konuşmak. Hızı 7 knot'un altına indirmek çare değildir.</p>
 <p class="next">Kâğıt üzerinde plan hazır. <a href="#uygulama">Bunu gemide hangi sırayla yaparsın?</a></p>
 </section>
 
 <section id="uygulama">
 <h2>Gemide sıra nasıl yürür?</h2>
-<p>Buradan sonrası uygulamadır. Hangisinin kural, hangisinin öneri olduğu sondaki Kaynaklar listesinde yazar. Son söz kendi geminin P&amp;A Manual'ındadır.</p>
-<p><b>Aklında evin su saati gibi kalsın:</b> Tamirci önce nereye akacağına bakar, sonra valfi açar; giderken de valfi kapatıp saati yazar. Deşarj da böyledir: önce yer, sonra yol, sonra valf, en son kayıt.</p>
+<p id="a-c4d57">Buradan sonrası uygulamadır. Hangisinin kural, hangisinin öneri olduğu sondaki Kaynaklar listesinde yazar. Son söz kendi geminin P&amp;A Manual'ındadır.</p>
+<p id="a-6b142"><b>Aklında evin su saati gibi kalsın:</b> Tamirci önce nereye akacağına bakar, sonra valfi açar; giderken de valfi kapatıp saati yazar. Deşarj da böyledir: önce yer, sonra yol, sonra valf, en son kayıt.</p>
 <div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 534" role="img" aria-label="Tanktan su altı çıkışına deşarj hattı"></svg></div>
 <div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
 <h3 id="valfler">Çizimdeki numaralar ne?</h3>
-<dl><dt>1. Pompa<span>Cargo pump</span></dt><dd>Suyu tanktan alıp hatta basar.</dd>
-<dt>2. Manifold valfi<span>Manifold valve</span></dt><dd>Manifold, sahil hortumunun bağlandığı yerdir. Bu valf denizde kapalı kalır; açık kalırsa su manifolda gider.</dd>
-<dt>3. Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi. Açılınca su denize gider. Kullanılmadığında kapalı ve kilitlidir.</dd>
-<dt>4. Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karinadaki delik. Valf değildir, açılıp kapanmaz; onu 3 numara kapatır.</dd></dl>
-<p>Kelebek biçimli işaret valftir: <b>içi dolu</b> olan açık, <b>içi boş</b> olan kapalıdır. Gerçek hatta tank valfi ve başka ayırma valfleri de bulunabilir; kendi geminin hat planına bak.</p>
+<dl><dt id="a-fe592">1. Pompa<span>Cargo pump</span></dt><dd>Suyu tanktan alıp hatta basar.</dd>
+<dt id="a-93ff5">2. Manifold valfi<span>Manifold valve</span></dt><dd>Manifold, sahil hortumunun bağlandığı yerdir. Bu valf denizde kapalı kalır; açık kalırsa su manifolda gider.</dd>
+<dt id="a-55449">3. Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi. Açılınca su denize gider. Kullanılmadığında kapalı ve kilitlidir.</dd>
+<dt id="a-80499">4. Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karinadaki delik. Valf değildir, açılıp kapanmaz; onu 3 numara kapatır.</dd></dl>
+<p id="a-4063e">Kelebek biçimli işaret valftir: <b>içi dolu</b> olan açık, <b>içi boş</b> olan kapalıdır. Gerçek hatta tank valfi ve başka ayırma valfleri de bulunabilir; kendi geminin hat planına bak.</p>
 <p class="src">Şartlar ve kayıt maddeleri Annex II'den, altıya bölme ve sıra bizimdir. Çizim temsilîdir. Pompa ile valfin açılış sırası pompa tipine göre değişir; kendi geminin usulü geçerlidir.</p>
 <p class="next">Sırayı biliyorsun. Gerçek vardiyada ise durum her saat değişir ve cevap farklı bir belgede durur. <a href="#gorev">Bir seferi baştan sona sen yönet.</a></p>
 </section>
@@ -271,20 +273,20 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <section id="ters">
 <h2>Bir şey ters giderse?</h2>
-<dl><dt>Hız 7 knot'un altına düşüyor</dt><dd>Pompayı durdur, overboard valfini kapat, saati yaz. Hız toplanınca yeni başlangıç olarak kaydet. Köprüye önceden söyle: "Yavaşlamadan önce beni ara."</dd>
-<dt>Bordada renk, köpük veya film görülüyor</dt><dd>Dur. Yanlış hat, yanlış tank veya yüzeye çıkan bir karışım olabilir. Nedeni bulmadan yeniden başlama. Kural dışı deşarj olduysa kaptana bildir; kayıt (I) kısmına yazılır, SMPEP'teki (deniz kirliliği acil durum planı) bildirim usulü işler.</dd>
-<dt>Debi Manual'daki sınırı geçiyor</dt><dd>Pompayı kıs. İki tankı birlikte basıyorsan toplam debiye bak: sınır tank başına değil, çıkış başınadır.</dd>
-<dt>Süre tutmadı, bölge bitiyor</dt><dd>Bitmeden dur, kalan suyu gemide tut. Kalan miktarı ve tankı yaz.</dd>
-<dt>Overboard valfi tam kapanmıyor</dt><dd>Hattı ikinci valfle ve varsa kör flençle ayır, kaptana bildir, limana girmeden arızayı kaydet. ISGOTT 23.7.3 kullanılmayan valflerin kapalı ve kilitli-etiketli tutulmasını ister.</dd>
-<dt>Tankın Manual'a uygun boşaldığından emin değilsin</dt><dd>Denize verme. Prewash gerekebilir ve bu, tahliye limanından ayrılmadan çözülür. Yolda fark ettiysen kaptana ve şirkete hemen söyle.</dd></dl>
+<dl><dt id="a-ef690">Hız 7 knot'un altına düşüyor</dt><dd>Pompayı durdur, overboard valfini kapat, saati yaz. Hız toplanınca yeni başlangıç olarak kaydet. Köprüye önceden söyle: "Yavaşlamadan önce beni ara."</dd>
+<dt id="a-b4360">Bordada renk, köpük veya film görülüyor</dt><dd>Dur. Yanlış hat, yanlış tank veya yüzeye çıkan bir karışım olabilir. Nedeni bulmadan yeniden başlama. Kural dışı deşarj olduysa kaptana bildir; kayıt (I) kısmına yazılır, SMPEP'teki (deniz kirliliği acil durum planı) bildirim usulü işler.</dd>
+<dt id="a-78432">Debi Manual'daki sınırı geçiyor</dt><dd>Pompayı kıs. İki tankı birlikte basıyorsan toplam debiye bak: sınır tank başına değil, çıkış başınadır.</dd>
+<dt id="a-e6914">Süre tutmadı, bölge bitiyor</dt><dd>Bitmeden dur, kalan suyu gemide tut. Kalan miktarı ve tankı yaz.</dd>
+<dt id="a-8b75d">Overboard valfi tam kapanmıyor</dt><dd>Hattı ikinci valfle ve varsa kör flençle ayır, kaptana bildir, limana girmeden arızayı kaydet. ISGOTT 23.7.3 kullanılmayan valflerin kapalı ve kilitli-etiketli tutulmasını ister.</dd>
+<dt id="a-bae48">Tankın Manual'a uygun boşaldığından emin değilsin</dt><dd>Denize verme. Prewash gerekebilir ve bu, tahliye limanından ayrılmadan çözülür. Yolda fark ettiysen kaptana ve şirkete hemen söyle.</dd></dl>
 <h3 id="kaptan2">2. kaptan olarak sana ne kalır?</h3>
-<ul><li><b>Karar:</b> her tank için hangi CDP yolunun geçerli olduğunu yazmak.</li><li><b>Plan:</b> hacim, debi, süre ve yolu hesaplayıp uygun rota parçasını köprüyle birlikte seçmek. Köprü bilmiyorsa hız düşer, sen öğrenemezsin.</li><li><b>Dur emri:</b> vardiya zabitine hangi durumda sormadan duracağını önceden söylemek.</li><li><b>Slop yeri:</b> kutup, sığ deniz veya kısa seferde suyun gemide kalacağını hesaba katmak.</li></ul>
+<ul><li id="a-2faff"><b>Karar:</b> her tank için hangi CDP yolunun geçerli olduğunu yazmak.</li><li id="a-ab07d"><b>Plan:</b> hacim, debi, süre ve yolu hesaplayıp uygun rota parçasını köprüyle birlikte seçmek. Köprü bilmiyorsa hız düşer, sen öğrenemezsin.</li><li id="a-07709"><b>Dur emri:</b> vardiya zabitine hangi durumda sormadan duracağını önceden söylemek.</li><li id="a-70ee0"><b>Slop yeri:</b> kutup, sığ deniz veya kısa seferde suyun gemide kalacağını hesaba katmak.</li></ul>
 <h3 id="denetci">Denetçi "bu suyu nerede bastın?" derse ne gösteririm?</h3>
-<p>Cargo Record Book'un <b>(F)</b> kısmı tankı, debiyi, başlama ve bitiş saatini ve hızı sorar (madde 17–19). Su slop tank'tan basılıyorsa miktarı da ister (17.2). <b>Mevki ve derinliği sormaz.</b> Bu yüzden saatleri köprü jurnali ve ECDIS iziyle eşleştirirsin: o saatlerde gemi nerede, harita derinliği kaç? Üç kayıt aynı hikâyeyi anlatmalıdır.</p>
-<p>Denetçi hesabı kendisi de yapabilir: hacmi süreye böler, çıkan debiyi Manual'daki sınırla karşılaştırır. Kaydettiğin sayılar bu hesaptan geçmelidir.</p>
+<p id="a-3f3fe">Cargo Record Book'un <b>(F)</b> kısmı tankı, debiyi, başlama ve bitiş saatini ve hızı sorar (madde 17–19). Su slop tank'tan basılıyorsa miktarı da ister (17.2). <b>Mevki ve derinliği sormaz.</b> Bu yüzden saatleri köprü jurnali ve ECDIS iziyle eşleştirirsin: o saatlerde gemi nerede, harita derinliği kaç? Üç kayıt aynı hikâyeyi anlatmalıdır.</p>
+<p id="a-85130">Denetçi hesabı kendisi de yapabilir: hacmi süreye böler, çıkan debiyi Manual'daki sınırla karşılaştırır. Kaydettiğin sayılar bu hesaptan geçmelidir.</p>
 <h3 id="goster">Gemide yap ve göster</h3>
-<p>P&amp;A Manual'da su altı çıkışının en yüksek debisini ve yerini bul. Sonra haritada son seferinden bir rota parçası seç; 200 m³ su için süreyi ve yolu hesapla, o parçada dört şartın sağlanıp sağlanmadığını birine anlatarak göster.</p>
-<h3>Kendi pratik notun</h3>
+<p id="a-a156c">P&amp;A Manual'da su altı çıkışının en yüksek debisini ve yerini bul. Sonra haritada son seferinden bir rota parçası seç; 200 m³ su için süreyi ve yolu hesapla, o parçada dört şartın sağlanıp sağlanmadığını birine anlatarak göster.</p>
+<h3 id="a-dafe6">Kendi pratik notun</h3>
 <label for="note">Kendi geminden not al: çıkışın en yüksek debisi, overboard valfinin yeri, köprüyle nasıl haberleştiğiniz.</label><textarea id="note"></textarea>
 <p class="next">Artığın yolculuğu denizde bitti. <a href="#sorular">Bakalım kapıları belgeye bakmadan sayabiliyor musun?</a></p>
 </section>
@@ -302,18 +304,18 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <section id="ozet">
 <h2>Hızlı tekrar</h2>
-<p>Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<p id="a-00930">Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
 <div class="cards">
-<details><summary>Deniz deşarjının dört şartı nedir?</summary><p><b class="k">En az 7 knot ve yol alırken, su altı çıkışından, 12 deniz mili, 25 m.</b> <span class="src">(Dördü aynı anda.)</span></p></details>
-<details><summary>En yakın kara nereden ölçülür?</summary><p><b class="k">Baseline'dan.</b></p></details>
-<details><summary>Hangi derinlik sayılır?</summary><p><b class="k">Haritada yazan derinlik.</b></p></details>
-<details><summary>Çıkışın en küçük çapı nasıl bulunur?</summary><p><b class="k">d = Qd / (5 × Ld).</b> <span class="src">(d ve Ld metre, Qd m³/h)</span></p></details>
-<details><summary>Denize asla verilmeyen su hangisidir?</summary><p><b class="k">Prewash suyu (slop).</b> <span class="src">(Alım tesisine gider.)</span></p></details>
-<details><summary>1 ppm altı ballast'ta hangi şartlar kalır?</summary><p><b class="k">12 deniz mili ve 25 m.</b></p></details>
-<details><summary>Havalandırma için buhar basıncı eşiği?</summary><p><b class="k">20 °C'de 5 kPa'dan büyük.</b></p></details>
-<details><summary>Nerede tam yasak var?</summary><p><b class="k">Antarctic area ve Arctic waters.</b></p></details>
-<details><summary>Uygun rota uzunluğu nasıl bulunur?</summary><p><b class="k">Hacim ÷ debi × hız.</b> <span class="src">(Sonuç deniz mili, üstüne pay ekle)</span></p></details>
-<details><summary>Deşarj, Cargo Record Book'ta nereye yazılır?</summary><p><b class="k">(F) kısmına.</b> <span class="src">(Tank, debi, saatler, hız. Mevki köprü kayıtlarındadır)</span></p></details>
+<details id="a-0968b"><summary>Deniz deşarjının dört şartı nedir?</summary><p><b class="k">En az 7 knot ve yol alırken, su altı çıkışından, 12 deniz mili, 25 m.</b> <span class="src">(Dördü aynı anda.)</span></p></details>
+<details id="a-426a7"><summary>En yakın kara nereden ölçülür?</summary><p><b class="k">Baseline'dan.</b></p></details>
+<details id="a-4c883"><summary>Hangi derinlik sayılır?</summary><p><b class="k">Haritada yazan derinlik.</b></p></details>
+<details id="a-3d624"><summary>Çıkışın en küçük çapı nasıl bulunur?</summary><p><b class="k">d = Qd / (5 × Ld).</b> <span class="src">(d ve Ld metre, Qd m³/h)</span></p></details>
+<details id="a-c445b"><summary>Denize asla verilmeyen su hangisidir?</summary><p><b class="k">Prewash suyu (slop).</b> <span class="src">(Alım tesisine gider.)</span></p></details>
+<details id="a-53da4"><summary>1 ppm altı ballast'ta hangi şartlar kalır?</summary><p><b class="k">12 deniz mili ve 25 m.</b></p></details>
+<details id="a-e3c17"><summary>Havalandırma için buhar basıncı eşiği?</summary><p><b class="k">20 °C'de 5 kPa'dan büyük.</b></p></details>
+<details id="a-da891"><summary>Nerede tam yasak var?</summary><p><b class="k">Antarctic area ve Arctic waters.</b></p></details>
+<details id="a-3e33d"><summary>Uygun rota uzunluğu nasıl bulunur?</summary><p><b class="k">Hacim ÷ debi × hız.</b> <span class="src">(Sonuç deniz mili, üstüne pay ekle)</span></p></details>
+<details id="a-b3c0e"><summary>Deşarj, Cargo Record Book'ta nereye yazılır?</summary><p><b class="k">(F) kısmına.</b> <span class="src">(Tank, debi, saatler, hız. Mevki köprü kayıtlarındadır)</span></p></details>
 </div>
 <p class="next">Bir önceki konuya dönmek istersen: <a href="bolum3.html">Bölüm 3: Prewash</a>. Sırada: <a href="bolum5.html">Bölüm 5: Bunu deftere nasıl yazarım?</a></p>
 </section>
@@ -321,61 +323,61 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <section id="terimler">
 <h2>Sözlük: bir terimi unutursan</h2>
 <dl>
-<dt>Deniz deşarjı<span>Discharge into the sea</span></dt><dd>Artık içeren suyu denize vermek.</dd>
-<dt>En route</dt><dd>Geminin seferde ve suyu mümkün olan en geniş alana yayacak rotada olması.</dd>
-<dt>Nearest land<span>En yakın kara</span></dt><dd>Kıyı değil, karasularının ölçüldüğü baseline.</dd>
-<dt>Charted depth</dt><dd>Haritada yazan derinlik.</dd>
-<dt>Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karışımın su hattının altından verildiği, karinadaki çıkış.</dd>
-<dt>Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi.</dd>
-<dt>Boundary layer<span>Sınır tabakası</span></dt><dd>Gövdenin yanında sürüklenen su tabakası. Karışım bunun içinde kalmalıdır.</dd>
-<dt>CDP<span>Cleaning and Disposal Procedure</span></dt><dd>Manual'daki temizlik ve bertaraf yolunun numarası.</dd>
-<dt>Normal tank yıkama suyu<span>Tank washings</span></dt><dd>Prewash dışındaki yıkamanın suyu. Şartlarla denize verilebilir.</dd>
-<dt>Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su. Alım tesisine verilir.</dd>
-<dt>Buhar basıncı<span>Vapour pressure</span></dt><dd>Sıvının buharlaşma eğilimi. Havalandırma için eşik 20 °C'de 5 kPa.</dd>
-<dt>Segregated ballast</dt><dd>Yükle teması olmayan ayrı tank ve hatlardaki ballast.</dd>
-<dt>Persistent floater</dt><dd>Yüzeyde kalıcı film oluşturan madde.</dd>
-<dt>P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
+<dt id="a-e5eb4">Deniz deşarjı<span>Discharge into the sea</span></dt><dd>Artık içeren suyu denize vermek.</dd>
+<dt id="a-18937">En route</dt><dd>Geminin seferde ve suyu mümkün olan en geniş alana yayacak rotada olması.</dd>
+<dt id="a-79671">Nearest land<span>En yakın kara</span></dt><dd>Kıyı değil, karasularının ölçüldüğü baseline.</dd>
+<dt id="a-06c3c">Charted depth</dt><dd>Haritada yazan derinlik.</dd>
+<dt id="a-27dfb">Su altı çıkışı<span>Underwater discharge outlet</span></dt><dd>Karışımın su hattının altından verildiği, karinadaki çıkış.</dd>
+<dt id="a-6fc23">Overboard valfi<span>Overboard discharge valve</span></dt><dd>Hattın denizden önceki son valfi.</dd>
+<dt id="a-37b6e">Boundary layer<span>Sınır tabakası</span></dt><dd>Gövdenin yanında sürüklenen su tabakası. Karışım bunun içinde kalmalıdır.</dd>
+<dt id="a-759c3">CDP<span>Cleaning and Disposal Procedure</span></dt><dd>Manual'daki temizlik ve bertaraf yolunun numarası.</dd>
+<dt id="a-cbba6">Normal tank yıkama suyu<span>Tank washings</span></dt><dd>Prewash dışındaki yıkamanın suyu. Şartlarla denize verilebilir.</dd>
+<dt id="a-85c61">Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su. Alım tesisine verilir.</dd>
+<dt id="a-b5f7e">Buhar basıncı<span>Vapour pressure</span></dt><dd>Sıvının buharlaşma eğilimi. Havalandırma için eşik 20 °C'de 5 kPa.</dd>
+<dt id="a-d6668">Segregated ballast</dt><dd>Yükle teması olmayan ayrı tank ve hatlardaki ballast.</dd>
+<dt id="a-4c305">Persistent floater</dt><dd>Yüzeyde kalıcı film oluşturan madde.</dd>
+<dt id="a-20f62">P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
 </dl></section>
 
 <section id="kayit">
 <h2>İlerleme yedeği ve kaynaklar</h2>
 <div class="two"><div>
-<h3 style="margin-top:0">Yedek</h3>
-<p>Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<h3 id="a-9c574" style="margin-top:0">Yedek</h3>
+<p id="a-258ac">Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
 <label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
 <div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
 <p id="bk" aria-live="polite"></p>
 </div><div>
-<h3 style="margin-top:0">Kaynaklar</h3>
+<h3 id="a-a4d35" style="margin-top:0">Kaynaklar</h3>
 <p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg., App. ve IBC Code</b> kuraldır. <b>ISGOTT, TSG(C), Verwey, Framo ve MAIB</b> kılavuz veya rapordur, kural değildir. <b>Mantığı</b>, benzetme, uydurma örnek kaynakta yazmaz; sınavda kural diye yazma. Kılavuz ile kural çelişirse kural geçerlidir.</p>
 <details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
 <p><b>Deniz aracı</b></p>
-<ul><li>Normal tank yıkama suyu: <span class="src">Reg. 13.7.1.1</span></li><li>Prewash'tan sonra tanka konan su: <span class="src">Reg. 13.6.1.2, 13.7.1.3.3</span></li><li>1 ppm altı ballast: <span class="src">Reg. 13.7.2.2</span></li><li>Havalandırmadan sonra konan su: <span class="src">Reg. 13.3</span></li><li>Yasak alanlar: <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
+<ul><li id="a-47b28">Normal tank yıkama suyu: <span class="src">Reg. 13.7.1.1</span></li><li id="a-2b9c1">Prewash'tan sonra tanka konan su: <span class="src">Reg. 13.6.1.2, 13.7.1.3.3</span></li><li id="a-4cd73">1 ppm altı ballast: <span class="src">Reg. 13.7.2.2</span></li><li id="a-3d700">Havalandırmadan sonra konan su: <span class="src">Reg. 13.3</span></li><li id="a-eb0ed">Yasak alanlar: <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
 <p><b>Dört şart neyi koruyor?</b></p>
-<ul><li>Yol alırken, en az 7 knot: <span class="src">Reg. 13.2.1.1; Reg. 1.6</span></li><li>Su hattının altından, su altı çıkışından: <span class="src">Reg. 13.2.1.2</span></li><li>En yakın karadan en az 12 deniz mili: <span class="src">Reg. 13.2.1.3; Reg. 1.9</span></li><li>En az 25 m derinlik: <span class="src">Reg. 13.2.1.3; Reg. 1.5</span></li></ul>
+<ul><li id="a-e1158">Yol alırken, en az 7 knot: <span class="src">Reg. 13.2.1.1; Reg. 1.6</span></li><li id="a-33ed8">Su hattının altından, su altı çıkışından: <span class="src">Reg. 13.2.1.2</span></li><li id="a-7304b">En yakın karadan en az 12 deniz mili: <span class="src">Reg. 13.2.1.3; Reg. 1.9</span></li><li id="a-3cb1b">En az 25 m derinlik: <span class="src">Reg. 13.2.1.3; Reg. 1.5</span></li></ul>
 <p><b>Su altı çıkışı neden belirli bir çapta olmalı?</b></p>
-<ul><li><span class="src">Reg. 12.9; Reg. 12.10</span></li><li>Çıkış nerede durur, her gemide var mı? <span class="src">Reg. 12.8; Reg. 12.6; Reg. 12.7, 13.2.2</span></li></ul>
+<ul><li id="a-8595a"><span class="src">Reg. 12.9; Reg. 12.10</span></li><li id="a-bd315">Çıkış nerede durur, her gemide var mı? <span class="src">Reg. 12.8; Reg. 12.6; Reg. 12.7, 13.2.2</span></li></ul>
 <p><b>Hangi su, hangi şarta bağlı?</b></p>
-<ul><li><span class="src">Reg. 13.6.1.2; Reg. 13.7.1.3.3; Reg. 13.7.1.1; Reg. 13.3; Reg. 6.1.4; Reg. 13.7.1.2; Reg. 13.7.1.4, 1</span></li><li>İki tankın suyunu aynı slop tank'ta toplarsam? <span class="src">Reg. 12.11; Reg. 13.6.1.1, 13.7.1.3; Reg. 13.5.1; Reg. 13.5.2</span></li></ul>
+<ul><li id="a-d1c3d"><span class="src">Reg. 13.6.1.2; Reg. 13.7.1.3.3; Reg. 13.7.1.1; Reg. 13.3; Reg. 6.1.4; Reg. 13.7.1.2; Reg. 13.7.1.4, 1</span></li><li id="a-fd423">İki tankın suyunu aynı slop tank'ta toplarsam? <span class="src">Reg. 12.11; Reg. 13.6.1.1, 13.7.1.3; Reg. 13.5.1; Reg. 13.5.2</span></li></ul>
 <p><b>1 ppm altını ölçmeden nasıl kanıtlarsın?</b></p>
-<ul><li><span class="src">Reg. 1.11; Reg. 13.7.2.3</span></li></ul>
+<ul><li id="a-9ae4f"><span class="src">Reg. 1.11; Reg. 13.7.2.3</span></li></ul>
 <p><b>Artığı suyla değil, havayla çıkarabilir miyim?</b></p>
-<ul><li><span class="src">Reg. 13.3; Reg. 13.4.3</span></li><li>Uçucu her yükte havalandırma yeter mi? <span class="src">Verwey s. 14; Verwey s. 25</span></li></ul>
+<ul><li id="a-d8eff"><span class="src">Reg. 13.3; Reg. 13.4.3</span></li><li id="a-dbcda">Uçucu her yükte havalandırma yeter mi? <span class="src">Verwey s. 14; Verwey s. 25</span></li></ul>
 <p><b>Nerede hiç basamam, ne zaman şartlar aranmaz?</b></p>
-<ul><li>Tam yasak: iki kutup: <span class="src">Reg. 13.8; Part II-A, 2.1.1, Reg. 22</span></li><li>Şart aranmaz: üç istisna: <span class="src">Reg. 15.3; Reg. 13.2.3</span></li></ul>
+<ul><li id="a-e8742">Tam yasak: iki kutup: <span class="src">Reg. 13.8; Part II-A, 2.1.1, Reg. 22</span></li><li id="a-2331d">Şart aranmaz: üç istisna: <span class="src">Reg. 15.3; Reg. 13.2.3</span></li></ul>
 <p><b>Bir şey ters giderse?</b></p>
-<ul><li>Tankın Manual'a uygun boşaldığından emin değilsin: <span class="src">Reg. 13.7.1.2</span></li></ul>
+<ul><li id="a-62857">Tankın Manual'a uygun boşaldığından emin değilsin: <span class="src">Reg. 13.7.1.2</span></li></ul>
 <p><b>Hızlı tekrar</b></p>
-<ul><li>Deniz deşarjının dört şartı nedir? <span class="src">Reg. 13.2.1</span></li><li>En yakın kara nereden ölçülür? <span class="src">Reg. 1.9</span></li><li>Hangi derinlik sayılır? <span class="src">Reg. 1.5</span></li><li>Çıkışın en küçük çapı nasıl bulunur? <span class="src">Reg. 12.9</span></li><li>Denize asla verilmeyen su hangisidir? <span class="src">Reg. 13.6, 13.7</span></li><li>1 ppm altı ballast'ta hangi şartlar kalır? <span class="src">Reg. 13.7.2.2</span></li><li>Havalandırma için buhar basıncı eşiği? <span class="src">Appendix 7</span></li><li>Nerede tam yasak var? <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
+<ul><li id="a-a64a3">Deniz deşarjının dört şartı nedir? <span class="src">Reg. 13.2.1</span></li><li id="a-c6ff2">En yakın kara nereden ölçülür? <span class="src">Reg. 1.9</span></li><li id="a-9c9a7">Hangi derinlik sayılır? <span class="src">Reg. 1.5</span></li><li id="a-03c4c">Çıkışın en küçük çapı nasıl bulunur? <span class="src">Reg. 12.9</span></li><li id="a-26e33">Denize asla verilmeyen su hangisidir? <span class="src">Reg. 13.6, 13.7</span></li><li id="a-9d020">1 ppm altı ballast'ta hangi şartlar kalır? <span class="src">Reg. 13.7.2.2</span></li><li id="a-f6b95">Havalandırma için buhar basıncı eşiği? <span class="src">Appendix 7</span></li><li id="a-964fd">Nerede tam yasak var? <span class="src">Reg. 13.8; Polar Code Part II-A, 2.1.1</span></li></ul>
 <p><b>Sözlük: bir terimi unutursan</b></p>
-<ul><li>En route: <span class="src">Reg. 1.6</span></li><li>Nearest land: <span class="src">Reg. 1.9</span></li><li>Charted depth: <span class="src">Reg. 1.5</span></li><li>Su altı çıkışı: <span class="src">Reg. 12.6</span></li><li>Persistent floater: <span class="src">Reg. 1.23</span></li><li>P&amp;A Manual: <span class="src">Reg. 14</span></li></ul>
+<ul><li id="a-e508c">En route: <span class="src">Reg. 1.6</span></li><li id="a-4fb80">Nearest land: <span class="src">Reg. 1.9</span></li><li id="a-5244a">Charted depth: <span class="src">Reg. 1.5</span></li><li id="a-25e9c">Su altı çıkışı: <span class="src">Reg. 12.6</span></li><li id="a-170e7">Persistent floater: <span class="src">Reg. 1.23</span></li><li id="a-14986">P&amp;A Manual: <span class="src">Reg. 14</span></li></ul>
 <p><b>Denize basma sırası: altı adım</b></p>
-<ul><li>Hacmi, süreyi ve yolu hesapla: <span class="src">Reg. 13.1.2; P&amp;A Manual Section 4</span></li><li>Köprüden dört cevabı al: <span class="src">Reg. 13.2.1</span></li><li>Hattı tek yola kur: <span class="src">Gemi uygulaması</span></li><li>Başlat, saati yaz: <span class="src">Reg. 13.2.1.2; Cargo Record Book (F) 18</span></li><li>Denizi, debiyi ve köprüyü izle: <span class="src">Reg. 13.2.1</span></li><li>Durdur, valfi kapat ve kaydet: <span class="src">ISGOTT 23.7.3; Cargo Record Book (F) 17-19</span></li></ul>
+<ul><li id="a-42864">Hacmi, süreyi ve yolu hesapla: <span class="src">Reg. 13.1.2; P&amp;A Manual Section 4</span></li><li id="a-ec427">Köprüden dört cevabı al: <span class="src">Reg. 13.2.1</span></li><li id="a-61ac1">Hattı tek yola kur: <span class="src">Gemi uygulaması</span></li><li id="a-259cd">Başlat, saati yaz: <span class="src">Reg. 13.2.1.2; Cargo Record Book (F) 18</span></li><li id="a-ca858">Denizi, debiyi ve köprüyü izle: <span class="src">Reg. 13.2.1</span></li><li id="a-110dd">Durdur, valfi kapat ve kaydet: <span class="src">ISGOTT 23.7.3; Cargo Record Book (F) 17-19</span></li></ul>
 </details>
-<p>Reg. 1, 3, 12, 13, 15 ve Appendix 2, 4, 7 <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">Annex II'nin 14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> okundu; Reg. 12.9 formülü <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> ile karşılaştırıldı. Reg. 13.7.1.4, MEPC.315(74)'tendir.</p>
-<p>Arctic waters yasağı: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.264(68).pdf">Polar Code, MEPC.264(68)</a>, Part II-A bölüm 2. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3).</p>
-<p><b>Emniyet kılavuzları:</b> Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C), 4.3.2, 8.7, 8.10, 8.11; ISGOTT 6. baskı 23.7.3; Dr. Verwey's Tank Cleaning Guide 12. baskı (metinde "Verwey"), s. 14 ve 25. Kural değil, sektör kılavuzudurlar. Alıntı yapılmadı.</p>
-<p>"Mantığı" satırları, su saati benzetmesi, görevdeki sefer ve "Bir şey ters giderse" önerileri kaynakta yazmaz. Toluene'ün viskozitesi ve erime noktası Verwey s. 592'dendir. Buhar basıncı <a href="https://www.epa.gov/sites/default/files/2016-09/documents/toluene.pdf">EPA'nın toluene özetindendir</a> (1 mmHg = 0,1333 kPa).</p>
+<p id="a-ea46d">Reg. 1, 3, 12, 13, 15 ve Appendix 2, 4, 7 <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">Annex II'nin 14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> okundu; Reg. 12.9 formülü <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> ile karşılaştırıldı. Reg. 13.7.1.4, MEPC.315(74)'tendir.</p>
+<p id="a-4f781">Arctic waters yasağı: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.264(68).pdf">Polar Code, MEPC.264(68)</a>, Part II-A bölüm 2. 2015'ten sonraki Annex II değişiklikleri IMO'nun <a href="https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/Status%202026%20-%20Vol.%20I%20SOLAS-COLREG-%20MARPOL%20only.pdf">sözleşme durum belgesinden</a> (4 Aralık 2026) çıkarıldı ve tek tek açıldı: MEPC.265(68) Polar Code, MEPC.270(69) ve MEPC.344(78) Appendix 1 puan tabloları, MEPC.314(74) elektronik kayıt defteri, MEPC.315(74) persistent floater, MEPC.359(79) alım tesisleri (Reg. 18.3).</p>
+<p id="a-561ec"><b>Emniyet kılavuzları:</b> Tanker Safety Guide (Chemicals) 5. baskı, kısaca TSG(C), 4.3.2, 8.7, 8.10, 8.11; ISGOTT 6. baskı 23.7.3; Dr. Verwey's Tank Cleaning Guide 12. baskı (metinde "Verwey"), s. 14 ve 25. Kural değil, sektör kılavuzudurlar. Alıntı yapılmadı.</p>
+<p id="a-230c1">"Mantığı" satırları, su saati benzetmesi, görevdeki sefer ve "Bir şey ters giderse" önerileri kaynakta yazmaz. Toluene'ün viskozitesi ve erime noktası Verwey s. 592'dendir. Buhar basıncı <a href="https://www.epa.gov/sites/default/files/2016-09/documents/toluene.pdf">EPA'nın toluene özetindendir</a> (1 mmHg = 0,1333 kPa).</p>
 </div></div>
 </section>
 
@@ -552,5 +554,20 @@ if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a
 const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
 for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
 document.fonts?.ready.then(edge);edge();spy()}
+/* aramadan gelen adres: ilgili satırı açar, gösterir ve işaretler */
+{const git=()=>{const h=location.hash.slice(1);let e,m;
+if((m=h.match(/^adim-(\d+)$/))&&us[m[1]]){U=+m[1];PR=null;pumpDraw();e=$('ut')}
+else if(h)e=document.getElementById(h);
+if(!e||e.tagName==='SECTION')return;for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+document.querySelectorAll('.bul').forEach(x=>x.classList.remove('bul'));const k=e.closest('tr')||e;[k,k.tagName==='DT'?k.nextElementSibling:null].forEach(x=>x?.classList.add('bul'));
+const y=()=>k.scrollIntoView({block:'start'});y();let el=0;addEventListener('wheel',()=>el=1,{once:true,passive:true});addEventListener('touchmove',()=>el=1,{once:true,passive:true});document.fonts?.ready.then(()=>requestAnimationFrame(()=>el||y()));document.documentElement.dataset.ara=h};
+addEventListener('hashchange',git);git()}
+/* ana sayfa için: son konu ve görülen konular */
+{const YK='zabit.yer',N=4;let id=null,n=0;
+const oku=()=>{let y;try{y=JSON.parse(localStorage.getItem(YK))}catch{}return y&&typeof y==='object'&&y.b&&typeof y.b==='object'?y:{v:1,b:{}}};
+setInterval(()=>{if(document.hidden)return;const a=document.querySelector('#rail a.on'),c=a?a.getAttribute('href').slice(1):'';if(c!==id){id=c;n=0}n++;
+if(n!==2&&n!==5)return;const y=oku(),b=y.b[N]&&typeof y.b[N]==='object'?y.b[N]:{},g=Array.isArray(b.g)?b.g:[];
+if(n===2){if(c)b.id=c;b.t=Date.now();y.son=N}else if(c&&!g.includes(c))g.push(c);else return;
+b.g=g;y.b[N]=b;try{localStorage.setItem(YK,JSON.stringify(y))}catch{}},1000)}
 if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }</script></body></html>

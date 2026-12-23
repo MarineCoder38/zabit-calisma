@@ -105,10 +105,12 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 .xp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:28px;border-top:4px solid var(--key);padding-top:20px;align-items:start}.xs{display:grid;gap:8px}.xs button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);line-height:1.3}.xs small{display:block;color:var(--soft);font-size:15px}.xs button[aria-pressed=true]{border:3px solid var(--key);font-weight:600}.xs button[aria-pressed=true] small{font-weight:400}.log .sg td{color:var(--soft);font-size:15px}
 @media(max-width:820px){.xp{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{border-radius:4px;border-bottom:1px solid var(--line)}#xh{scroll-margin-top:80px}}
 #gemi .fl,#wash .fl{stroke:var(--hi);stroke-width:6;stroke-dasharray:12 6;stroke-linecap:butt}
+.eve{flex:none;display:grid;place-items:center;width:52px;color:var(--key);border-right:1px solid var(--line)}.eve svg{width:26px;height:26px}.where a{color:inherit}
+.bul{background:light-dark(#ffe3a6,#5a4300);box-shadow:-8px 0 0 light-dark(#ffe3a6,#5a4300),8px 0 0 light-dark(#ffe3a6,#5a4300);border-radius:2px;scroll-margin-top:100px}
 </style></head><body>
 
 <header>
-<p class="where">Hafta 5: Annex II artıkları &nbsp;/&nbsp; Cargo Record Book &nbsp;/&nbsp; Bölüm 5/6</p>
+<p class="where"><a href="index.html">Ana sayfa</a> &nbsp;/&nbsp; Hafta 5: Annex II artıkları &nbsp;/&nbsp; Cargo Record Book &nbsp;/&nbsp; Bölüm 5/6</p>
 <div class="two">
 <div><h1>Bunu deftere nasıl yazarım?</h1>
 <p>Yükledin, boşalttın, yıkadın, denize verdin. Her işin <b>Cargo Record Book</b>'ta (yük kayıt defteri) bir harfi, her bilginin bir madde numarası vardır.</p>
@@ -122,36 +124,36 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <p class="src" style="color:#a5babf">Gemiye kıçtan bakıyorsun, sahil iskele tarafında. <b>1</b> sahil tankı veya alım tesisi, <b>2</b> manifold (sahil hortumunun bağlandığı yer), <b>3</b> yük tankı 3P, <b>4</b> ikinci tank: (B)'de 3S, (E) ve (F)'de slop tank, <b>5</b> su altı çıkışı, <b>6</b> sörveyör, <b>7</b> defter. Çizim temsilîdir, kayıtlardaki liman, tank, saat ve miktarlar uydurmadır.</p>
 </header>
 
-<nav aria-label="Bölüm içi"><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden defter?</a><a href="#sayfa">Sayfa ve imza</a><a href="#harfler">Karışan harfler</a><a href="#tahliye">Tahliye kaydı</a><a href="#sorveyor">Prewash ve sörveyör</a><a href="#deniz">Tank yıkama ve deniz</a><a href="#kaza">Kaza kaydı</a><a href="#hata">Yanlış yazdım</a><a href="#ornekler">Hazır örnekler</a><a href="#doldur">Defteri doldur</a><a href="#uygulama">Bir seferin kaydı</a><a href="#gorev">Görev: hatayı bul</a><a href="#ters">Ters giderse</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+<nav aria-label="Bölüm içi"><a class="eve" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></a><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#neden">Neden defter?</a><a href="#sayfa">Sayfa ve imza</a><a href="#harfler">Karışan harfler</a><a href="#tahliye">Tahliye kaydı</a><a href="#sorveyor">Prewash ve sörveyör</a><a href="#deniz">Tank yıkama ve deniz</a><a href="#kaza">Kaza kaydı</a><a href="#hata">Yanlış yazdım</a><a href="#ornekler">Hazır örnekler</a><a href="#doldur">Defteri doldur</a><a href="#uygulama">Bir seferin kaydı</a><a href="#gorev">Görev: hatayı bul</a><a href="#ters">Ters giderse</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
 
 <section id="neden">
 <h2>Doğru yaptığım işi neden bir de yazıyorum?</h2>
-<p>Çünkü denetçi geldiğinde iş bitmiştir. Tank boş, su denizde, sörveyör gitmiştir. Geriye yalnızca yazdığın kalır.</p>
-<p><b>Aklında market fişi gibi kalsın:</b> Aldığını iade ederken kasiyer sana inanmaz, fişe bakar. Defter de geminin fişidir.</p>
-<ul><li><b>Denetçi önce onu okur.</b> Defter güncel mi, gemi önceki limandan denize veremeyeceği bir artıkla mı kalktı, oradan verilen bir şart var mı? Kayıtlar temizse ve gemi bakımlı görünüyorsa denetim kısa kalır.</li>
-<li><b>Mahkemede delildir.</b> Liman devleti istediği kaydın kopyasını alır, kaptan "aslı gibidir" diye onaylar. O kopya delil olarak kabul edilir.</li>
-<li><b>Hiç yoksa gemi tutulabilir.</b> Defterin gemide bulunmaması, IMO'nun denetim usulünde alıkoyma (detention) gerektirebilecek eksikler arasında sayılır.</li></ul>
-<p>Kural kaydı <b>iş biter bitmez</b> ister. Akşama veya limandan sonraya bırakılmaz.</p>
-<p class="logic"><b>Mantığı:</b> O anda yazılan saat ölçümdür, akşam yazılan saat tahmindir. İkisi defterde aynı görünür, ama köprü jurnaliyle karşılaştırınca tahmin ortaya çıkar.</p>
+<p id="a-7625b">Çünkü denetçi geldiğinde iş bitmiştir. Tank boş, su denizde, sörveyör gitmiştir. Geriye yalnızca yazdığın kalır.</p>
+<p id="a-5ff15"><b>Aklında market fişi gibi kalsın:</b> Aldığını iade ederken kasiyer sana inanmaz, fişe bakar. Defter de geminin fişidir.</p>
+<ul><li id="a-26842"><b>Denetçi önce onu okur.</b> Defter güncel mi, gemi önceki limandan denize veremeyeceği bir artıkla mı kalktı, oradan verilen bir şart var mı? Kayıtlar temizse ve gemi bakımlı görünüyorsa denetim kısa kalır.</li>
+<li id="a-cef61"><b>Mahkemede delildir.</b> Liman devleti istediği kaydın kopyasını alır, kaptan "aslı gibidir" diye onaylar. O kopya delil olarak kabul edilir.</li>
+<li id="a-9c199"><b>Hiç yoksa gemi tutulabilir.</b> Defterin gemide bulunmaması, IMO'nun denetim usulünde alıkoyma (detention) gerektirebilecek eksikler arasında sayılır.</li></ul>
+<p id="a-daab9">Kural kaydı <b>iş biter bitmez</b> ister. Akşama veya limandan sonraya bırakılmaz.</p>
+<p id="a-3c62e" class="logic"><b>Mantığı:</b> O anda yazılan saat ölçümdür, akşam yazılan saat tahmindir. İkisi defterde aynı görünür, ama köprü jurnaliyle karşılaştırınca tahmin ortaya çıkar.</p>
 <p class="next">Defter delilse, biçimi de önemlidir. <a href="#sayfa">Bir sayfada neler var ve kim imzalar?</a></p>
 </section>
 
 <section id="sayfa">
 <h2>Sayfada ne var, kim imzalar?</h2>
-<p>Biçim Annex II'nin ekinde hazırdır. Kapakta geminin kimliği, ardından <b>yük ve slop tanklarının planı</b> gelir; planı gemi doldurur. Sonraki sayfalarda her satır dört şey taşır: <b>tarih, harf, madde numarası, bilgi</b>. Kayıtlar tank tank ve oluş sırasıyla yazılır.</p>
+<p id="a-b94aa">Biçim Annex II'nin ekinde hazırdır. Kapakta geminin kimliği, ardından <b>yük ve slop tanklarının planı</b> gelir; planı gemi doldurur. Sonraki sayfalarda her satır dört şey taşır: <b>tarih, harf, madde numarası, bilgi</b>. Kayıtlar tank tank ve oluş sırasıyla yazılır.</p>
 <dl>
 <dt id="t-imza">Kim imzalar?</dt><dd>Biten her işlemi, o işi <b>yürüten zabit</b> imzalar ve tarih atar. Tamamlanan her sayfayı <b>kaptan</b> imzalar.</dd>
 <dt id="t-dil">Hangi dilde?</dt><dd>En az <b>İngilizce, Fransızca veya İspanyolca</b>. Yanına bayrak devletinin resmî dili de yazılabilir; o zaman anlaşmazlıkta resmî dildeki kayıt geçerlidir.</dd>
 <dt id="t-yer">Nerede durur?</dt><dd>Gemide, denetime hemen çıkarılabilecek bir yerde.</dd>
 <dt id="t-sure">Ne kadar saklanır?</dt><dd><b>Son kayıttan</b> sonra 3 yıl.</dd>
 <dt id="t-kapsam">Hangi yükler?</dt><dd>Bütün kategoriler. Prewash istemeyen bir Z yükünün yüklenmesi de yazılır.</dd></dl>
-<details><summary>Önce sen düşün: Kaptan iki ay sonra sayfaları toplu imzalıyor. İmzalar tamam. Sorun nedir?</summary><p>Kaptan imzası sayfanın okunduğunu gösterir. Toplu imzada yanlış, artık düzeltilemeyecek kadar eskimiştir. Sayfa dolduğu gün kaptana götürmek sana düşer.</p></details>
+<details id="a-6e9e2"><summary>Önce sen düşün: Kaptan iki ay sonra sayfaları toplu imzalıyor. İmzalar tamam. Sorun nedir?</summary><p>Kaptan imzası sayfanın okunduğunu gösterir. Toplu imzada yanlış, artık düzeltilemeyecek kadar eskimiştir. Sayfa dolduğu gün kaptana götürmek sana düşer.</p></details>
 <p class="next">Sayfayı tanıdın. En çok hata ise doğru satırı seçerken yapılır. <a href="#harfler">Birbirine benzeyen harfleri nasıl ayırırsın?</a></p>
 </section>
 
 <section id="harfler">
 <h2>Hangi harfler birbirine karışır?</h2>
-<p>Yukarıdaki çizimde on bir harfi gezdin. Çoğu adından bellidir. Karışan çiftler şunlardır:</p>
+<p id="a-eaf38">Yukarıdaki çizimde on bir harfi gezdin. Çoğu adından bellidir. Karışan çiftler şunlardır:</p>
 <div class="tw"><table><thead><tr><th>Karışan</th><th>Ayıran soru</th><th>Cevap</th></tr></thead><tbody>
 <tr id="ayrim-de"><td><b>(D)</b> ve <b>(E)</b></td><td>Bu yıkama zorunlu muydu?</td><td>Zorunlu prewash (D)'dir. Normal tank yıkama, havalandırma ve zorunlu olmayan prewash (E)'dir.</td></tr>
 <tr id="ayrim-ef"><td><b>(E) 16</b> ve <b>(F)</b></td><td>Su nereye gitti, nasıl gitti?</td><td>(E) 16 yalnızca nereye gittiğini yazar. Denize gittiyse debi, saat ve hız (F)'ye yazılır.</td></tr>
@@ -159,84 +161,84 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <tr id="ayrim-gh"><td><b>(G)</b> ve <b>(H)</b></td><td>Ballast hangi tankta?</td><td>Bu iki harf yalnızca <b>yük tankındaki</b> ballast içindir.</td></tr>
 <tr id="ayrim-ci"><td><b>(C) 11</b> ve <b>(I)</b></td><td>Madde gemiden dışarı çıktı mı?</td><td>Pompa arızası 11'dir. Denize dökülen her miktar (I)'dır. İkisi birden de olabilir.</td></tr>
 <tr id="ayrim-jk"><td><b>(J)</b> ve <b>(K)</b></td><td>Sörveyör neyi onaylıyor?</td><td>(J) prewash ve muafiyet. (K) ek notlar; X yükünde ölçülen konsantrasyonun onayı da buradadır.</td></tr></tbody></table></div>
-<p class="logic"><b>Mantığı:</b> Harfler tankın yolculuğunu izler: dolar, boşalır, temizlenir, suyu gider. "Tankta şimdi ne oldu?" diye sorarsan harf çoğu zaman kendiliğinden çıkar.</p>
+<p id="a-6fa78" class="logic"><b>Mantığı:</b> Harfler tankın yolculuğunu izler: dolar, boşalır, temizlenir, suyu gider. "Tankta şimdi ne oldu?" diye sorarsan harf çoğu zaman kendiliğinden çıkar.</p>
 <p class="next">Harfi seçtin. <a href="#tahliye">Tahliyede hangi üç madde bütün Bölüm 2'yi tek satıra sığdırır?</a></p>
 </section>
 
 <section id="tahliye">
 <h2>"Tank boşaldı" demek neden yetmez?</h2>
-<p>Çünkü kural tankın yalnızca boş değil, <b>usulüne uygun</b> boşaltılmış olmasını ister. (C) kısmında üç madde bunu sorar:</p>
+<p id="a-7e705">Çünkü kural tankın yalnızca boş değil, <b>usulüne uygun</b> boşaltılmış olmasını ister. (C) kısmında üç madde bunu sorar:</p>
 <dl>
 <dt id="m9">Madde 9<span>Tank boşaldı mı?</span></dt><dd><b>Evet</b> ise (9.1) boşaltma ve stripping'in P&amp;A Manual'a uygun yapıldığını teyit edersin: list, trim ve stripping sıcaklığı. <b>Hayır</b> ise (9.2) kalan miktarı yazarsın.</dd>
 <dt id="m10">Madde 10<span>Prewash gerekiyor mu?</span></dt><dd>Manual bu tank için suyu alım tesisine verilecek bir prewash istiyor mu? <b>Yes</b> yazdıysan arkasından (D) gelmelidir. Gelmiyorsa ya (J)'de muafiyet vardır ya da eksik iş.</dd>
 <dt id="m11">Madde 11<span>Arıza oldu mu?</span></dt><dd>Üç ayrı bilgi ister: arızanın <b>saati ve niteliği</b>, <b>nedeni</b>, sistemin <b>yeniden çalıştığı saat</b>.</dd></dl>
-<p>P&amp;A Manual (Procedures and Arrangements Manual), geminin İdare onaylı Annex II usul kitabıdır.</p>
-<p class="logic"><b>Mantığı:</b> Arızayı yazmak seni suçlamaz, korur. Tahliye neden uzadı sorusunun cevabı odur. Yazılmamış arıza, sonradan fark edilince saklanmış gibi görünür.</p>
-<details><summary>Önce sen düşün: Madde 9'a "Yes" yazdın, ama trim Manual'ın istediği değerde değildi. Ne yanlış?</summary><p>9.1'deki teyit yanlış olur, imzan da altındadır. Y veya Z tankı Manual'a uygun boşaltılmadıysa prewash gerekir. Önce işi düzeltirsin, sonra yazarsın.</p></details>
+<p id="a-f0b6d">P&amp;A Manual (Procedures and Arrangements Manual), geminin İdare onaylı Annex II usul kitabıdır.</p>
+<p id="a-fdca4" class="logic"><b>Mantığı:</b> Arızayı yazmak seni suçlamaz, korur. Tahliye neden uzadı sorusunun cevabı odur. Yazılmamış arıza, sonradan fark edilince saklanmış gibi görünür.</p>
+<details id="a-d94a1"><summary>Önce sen düşün: Madde 9'a "Yes" yazdın, ama trim Manual'ın istediği değerde değildi. Ne yanlış?</summary><p>9.1'deki teyit yanlış olur, imzan da altındadır. Y veya Z tankı Manual'a uygun boşaltılmadıysa prewash gerekir. Önce işi düzeltirsin, sonra yazarsın.</p></details>
 <p class="next">Madde 10 "Yes" dedi. <a href="#sorveyor">Şimdi defterde ikinci bir kalem beliriyor: sörveyörün kalemi.</a></p>
 </section>
 
 <section id="sorveyor">
 <h2>Deftere benden başka kim yazar?</h2>
-<p><b>Sörveyör</b> (authorized surveyor), liman devletinin yetkilendirdiği kişidir. Prewash'ı sen (D)'ye yazarsın, o da (J)'ye. Aynı iş iki kalemden geçer.</p>
+<p id="a-d017c"><b>Sörveyör</b> (authorized surveyor), liman devletinin yetkilendirdiği kişidir. Prewash'ı sen (D)'ye yazarsın, o da (J)'ye. Aynı iş iki kalemden geçer.</p>
 <div class="tw"><table><thead><tr><th>Ne oldu?</th><th>Sörveyör nereye yazar?</th></tr></thead><tbody>
-<tr><td>Category X tankına Manual'a uygun prewash yapıldı</td><td><b>(J)</b>, zorunlu</td></tr>
-<tr><td>Prewash muafiyeti verildi</td><td><b>(J) 34 ve 35</b>, zorunlu: verildiği ve nedeni</td></tr>
-<tr><td>X tankında çıkan suyun konsantrasyonu ölçüldü, sınırın altına indi</td><td><b>(K)</b>, zorunlu</td></tr>
-<tr><td>Y veya Z yükünde boşaltma, stripping veya prewash'a bizzat tanık oldu</td><td>Tanık olduğu işi onaylar</td></tr></tbody></table></div>
-<p>(J)'de senin için can alıcı üç soru vardır: tank, pompa ve hat boşaltıldı mı (<b>31</b>), prewash Manual'a uygun yapıldı mı (<b>32</b>), prewash suyu sahile verildi ve tank boş mu (<b>33</b>). Sonunda adını, imzasını (36) ve kurumunu (37) yazar.</p>
-<p class="logic"><b>Mantığı:</b> (D) "yaptım" der, (J) "gördüm" der. Sörveyör gemiden indikten sonra (J) boşsa, X tankında elinde yalnızca kendi sözün kalır.</p>
+<tr id="a-cb81b"><td>Category X tankına Manual'a uygun prewash yapıldı</td><td><b>(J)</b>, zorunlu</td></tr>
+<tr id="a-76820"><td>Prewash muafiyeti verildi</td><td><b>(J) 34 ve 35</b>, zorunlu: verildiği ve nedeni</td></tr>
+<tr id="a-15441"><td>X tankında çıkan suyun konsantrasyonu ölçüldü, sınırın altına indi</td><td><b>(K)</b>, zorunlu</td></tr>
+<tr id="a-48765"><td>Y veya Z yükünde boşaltma, stripping veya prewash'a bizzat tanık oldu</td><td>Tanık olduğu işi onaylar</td></tr></tbody></table></div>
+<p id="a-6afd0">(J)'de senin için can alıcı üç soru vardır: tank, pompa ve hat boşaltıldı mı (<b>31</b>), prewash Manual'a uygun yapıldı mı (<b>32</b>), prewash suyu sahile verildi ve tank boş mu (<b>33</b>). Sonunda adını, imzasını (36) ve kurumunu (37) yazar.</p>
+<p id="a-0437a" class="logic"><b>Mantığı:</b> (D) "yaptım" der, (J) "gördüm" der. Sörveyör gemiden indikten sonra (J) boşsa, X tankında elinde yalnızca kendi sözün kalır.</p>
 <h3 id="makbuz">Defterin yanında duran kâğıt</h3>
-<p>Alım tesisinden, verilen suyun <b>miktarını, saatini ve tarihini</b> gösteren bir makbuz veya sertifika alınır ve defterle birlikte saklanır. Alım tesisi bir barge (duba) veya tanker kamyonu da olabilir.</p>
+<p id="a-30205">Alım tesisinden, verilen suyun <b>miktarını, saatini ve tarihini</b> gösteren bir makbuz veya sertifika alınır ve defterle birlikte saklanır. Alım tesisi bir barge (duba) veya tanker kamyonu da olabilir.</p>
 <p class="next">Prewash kapandı, gemi kalktı. <a href="#deniz">Denizde yazdığın saatleri denetçi neyle karşılaştırır?</a></p>
 </section>
 
 <section id="deniz">
 <h2>Denize verdiğim su için ne yazarım?</h2>
-<p>Önce <b>(E)</b>: hangi tankı ne zaman, hangi usulle, hangi temizlik maddesiyle yıkadın veya kaç fanla ne kadar havalandırdın (15), su nereye gitti (16). Su denize gittiyse sonra <b>(F)</b>. İki yol vardır:</p>
-<ul><li><b>17.1, yıkarken doğrudan denize:</b> yalnızca <b>debi</b> istenir.</li><li><b>17.2, slop tank'tan:</b> <b>miktar ve debi</b> istenir.</li></ul>
-<p>Ardından pompalamanın başlama ve bitiş saati (18), deşarj sırasındaki hız (19) gelir.</p>
+<p id="a-0dcb0">Önce <b>(E)</b>: hangi tankı ne zaman, hangi usulle, hangi temizlik maddesiyle yıkadın veya kaç fanla ne kadar havalandırdın (15), su nereye gitti (16). Su denize gittiyse sonra <b>(F)</b>. İki yol vardır:</p>
+<ul><li id="a-e5064"><b>17.1, yıkarken doğrudan denize:</b> yalnızca <b>debi</b> istenir.</li><li id="a-a3688"><b>17.2, slop tank'tan:</b> <b>miktar ve debi</b> istenir.</li></ul>
+<p id="a-9e4c7">Ardından pompalamanın başlama ve bitiş saati (18), deşarj sırasındaki hız (19) gelir.</p>
 <h3 id="f-ornek">Çözümlü örnek: kayıt kendini doğrulasın</h3>
-<p><b>Debi (m³/h) = miktar (m³) ÷ süre (saat).</b> Slop tank'tan 180 m³ su verdin, pompa 14.00'te başladı, 15.30'da durdu. Süre 1,5 saat; debi 180 ÷ 1,5 = <b>120 m³/h</b>. 17.2'ye "180 m³, 120 m³/h", 18'e "14.00–15.30" yazılır. Üç sayı birbirini tutar.</p>
+<p id="a-5a430"><b>Debi (m³/h) = miktar (m³) ÷ süre (saat).</b> Slop tank'tan 180 m³ su verdin, pompa 14.00'te başladı, 15.30'da durdu. Süre 1,5 saat; debi 180 ÷ 1,5 = <b>120 m³/h</b>. 17.2'ye "180 m³, 120 m³/h", 18'e "14.00–15.30" yazılır. Üç sayı birbirini tutar.</p>
 <h3 id="f-eksik">(F) neyi sormaz?</h3>
-<p><b>Pozisyonu (ship's position), karadan mesafeyi ve derinliği sormaz.</b> Denetçi bunun için saatleri alır, köprü jurnaline gider: o saatte gemi karadan yeterince uzak mıydı, hızı ve su derinliği yetiyor muydu? IMO'nun denetim usulü bu karşılaştırmayı açıkça yazar.</p>
-<p class="logic"><b>Mantığı:</b> Tek başına doğru görünen bir saat, köprü kaydının yanında yanlış çıkabilir. İki saatin aynı saat dilimiyle tutulduğuna da bak.</p>
+<p id="a-8713e"><b>Pozisyonu (ship's position), karadan mesafeyi ve derinliği sormaz.</b> Denetçi bunun için saatleri alır, köprü jurnaline gider: o saatte gemi karadan yeterince uzak mıydı, hızı ve su derinliği yetiyor muydu? IMO'nun denetim usulü bu karşılaştırmayı açıkça yazar.</p>
+<p id="a-4aefe" class="logic"><b>Mantığı:</b> Tek başına doğru görünen bir saat, köprü kaydının yanında yanlış çıkabilir. İki saatin aynı saat dilimiyle tutulduğuna da bak.</p>
 <h3 id="pozisyon">Peki pozisyon hangi deftere yazılır?</h3>
-<p>Pozisyon isteyen defter <b>Oil Record Book</b>'tur. O defter petrol ve yağlı su içindir, Annex I'e bağlıdır; Cargo Record Book ise Annex II yüklerine. İkisi aynı gemide yan yana durur, bu yüzden karışır.</p>
+<p id="a-c3bf5">Pozisyon isteyen defter <b>Oil Record Book</b>'tur. O defter petrol ve yağlı su içindir, Annex I'e bağlıdır; Cargo Record Book ise Annex II yüklerine. İkisi aynı gemide yan yana durur, bu yüzden karışır.</p>
 <div class="tw"><table class="log"><thead><tr><th>Defter</th><th>Denize ne veriliyor?</th><th>Pozisyon</th></tr></thead><tbody>
-<tr><td>Oil Record Book Part I (makine dairesi)</td><td>15 ppm cihazından geçen sintine suyu (bilge water)</td><td><b>Yazılır:</b> elle başlatılan deşarjda başlama ve bitiş, otomatikte sistemin otomatiğe alındığı an</td></tr>
-<tr><td>Oil Record Book Part II (petrol yükü)</td><td>Slop tank'taki yağlı su</td><td><b>Yazılır:</b> başlama ve bitiş, saatiyle</td></tr>
-<tr><td>Cargo Record Book</td><td>Annex II yükünün tank yıkama suyu</td><td><b>Maddesi yok.</b> Saat ve hız yazılır, pozisyon köprü jurnalinden bulunur</td></tr></tbody></table></div>
-<p>Şirketin Cargo Record Book'ta da pozisyon isteyebilir. O zaman (F)'ye madde uydurma, (K)'ye not düş. Örneği "Denize verme" sekmesinde.</p>
-<p>Yük tankına ballast aldıysan (G) tankı ve başlama saatini, boşalttıysan (H) tankı, suyun nereye gittiğini, saatleri ve hızı sorar.</p>
+<tr id="a-581fd"><td>Oil Record Book Part I (makine dairesi)</td><td>15 ppm cihazından geçen sintine suyu (bilge water)</td><td><b>Yazılır:</b> elle başlatılan deşarjda başlama ve bitiş, otomatikte sistemin otomatiğe alındığı an</td></tr>
+<tr id="a-65037"><td>Oil Record Book Part II (petrol yükü)</td><td>Slop tank'taki yağlı su</td><td><b>Yazılır:</b> başlama ve bitiş, saatiyle</td></tr>
+<tr id="a-e03c7"><td>Cargo Record Book</td><td>Annex II yükünün tank yıkama suyu</td><td><b>Maddesi yok.</b> Saat ve hız yazılır, pozisyon köprü jurnalinden bulunur</td></tr></tbody></table></div>
+<p id="a-b97ee">Şirketin Cargo Record Book'ta da pozisyon isteyebilir. O zaman (F)'ye madde uydurma, (K)'ye not düş. Örneği "Denize verme" sekmesinde.</p>
+<p id="a-db3d5">Yük tankına ballast aldıysan (G) tankı ve başlama saatini, boşalttıysan (H) tankı, suyun nereye gittiğini, saatleri ve hızı sorar.</p>
 <p class="next">Buraya kadar her şey planlıydı. <a href="#kaza">Ya su veya yük sen istemeden denize giderse?</a></p>
 </section>
 
 <section id="kaza">
 <h2>Birkaç litre döküldü, yazmalı mıyım?</h2>
-<p>Evet. Kural kazayla olan her NLS (zararlı sıvı madde) deşarjı için kayıt ister ve <b>alt sınır koymaz</b>. Yer <b>(I)</b>'dır:</p>
-<ul><li><b>26:</b> olayın saati</li><li><b>27:</b> yaklaşık miktar, madde ve kategori</li><li><b>28:</b> nasıl oldu, genel açıklama</li></ul>
-<p>Geminin emniyeti veya can kurtarmak için <b>bilerek</b> yapılan deşarj da buraya yazılır. Annex II bunu yasaktan ayırır, ama kaydından ayırmaz: <b>koşulları ve nedeni</b> yazılmalıdır.</p>
-<p>İyi bir 28 kaydı dört soruya cevap verir: ne oldu, neden oldu, nasıl durduruldu, kime bildirildi? Örnek: <i>Hose flange leaked during discharge. Pump stopped at once, valve closed. Reported to terminal and authorities.</i></p>
-<p>Defter, bildirimin yerine geçmez. Bildirim <b>SMPEP</b>'teki (deniz kirliliği acil durum planı) usulle hemen yapılır, kayıt ondan sonra gelir.</p>
+<p id="a-c4d3a">Evet. Kural kazayla olan her NLS (zararlı sıvı madde) deşarjı için kayıt ister ve <b>alt sınır koymaz</b>. Yer <b>(I)</b>'dır:</p>
+<ul><li id="a-41e14"><b>26:</b> olayın saati</li><li id="a-48d59"><b>27:</b> yaklaşık miktar, madde ve kategori</li><li id="a-b1d23"><b>28:</b> nasıl oldu, genel açıklama</li></ul>
+<p id="a-f8efa">Geminin emniyeti veya can kurtarmak için <b>bilerek</b> yapılan deşarj da buraya yazılır. Annex II bunu yasaktan ayırır, ama kaydından ayırmaz: <b>koşulları ve nedeni</b> yazılmalıdır.</p>
+<p id="a-6254f">İyi bir 28 kaydı dört soruya cevap verir: ne oldu, neden oldu, nasıl durduruldu, kime bildirildi? Örnek: <i>Hose flange leaked during discharge. Pump stopped at once, valve closed. Reported to terminal and authorities.</i></p>
+<p id="a-18f17">Defter, bildirimin yerine geçmez. Bildirim <b>SMPEP</b>'teki (deniz kirliliği acil durum planı) usulle hemen yapılır, kayıt ondan sonra gelir.</p>
 <p class="next">Olayı yazdın, sonra saati yanlış yazdığını gördün. <a href="#hata">Silebilir misin?</a></p>
 </section>
 
 <section id="hata">
 <h2>Yanlış yazdım, nasıl düzeltirim?</h2>
-<p>Silemezsin. Annex II, Cargo Record Book için ayrı bir düzeltme usulü yazmaz. IMO bu usulü kardeş defter için, makine dairesinin <b>Oil Record Book Part I</b>'i için yazmıştır. Cargo Record Book'ta da aynısını uygulamak güvenli yoldur; bu bizim önerimizdir:</p>
-<div class="tw"><table class="log" aria-label="Kâğıtta düzeltme örneği"><thead><tr><th>Kod</th><th>Madde</th><th>Kayıt</th></tr></thead><tbody><tr><td>F</td><td>18</td><td><s>14.00–16.30</s> &nbsp; <i>imza, tarih, "wrong stop time"</i></td></tr><tr><td>F</td><td>18</td><td>14.00–15.30</td></tr></tbody></table></div>
-<ul><li>Fark ettiğin anda yanlışın üstünü <b>tek çizgiyle</b> çiz, altı okunsun.</li><li>Yanlış kaydı imzala ve tarih at. Nedenini de yazarsan soru kalmaz.</li><li>Doğrusunu ardından yeni kayıt olarak gir.</li><li>Kayıtlar arasında <b>boş satır bırakma</b>; sonradan bir şey sıkıştırılmış gibi görünür.</li></ul>
-<p class="logic"><b>Mantığı:</b> Okunan yanlış bir hatadır. Silinen yanlış ise bir sırdır; denetçi neyi sakladığını sorar.</p>
+<p id="a-64a29">Silemezsin. Annex II, Cargo Record Book için ayrı bir düzeltme usulü yazmaz. IMO bu usulü kardeş defter için, makine dairesinin <b>Oil Record Book Part I</b>'i için yazmıştır. Cargo Record Book'ta da aynısını uygulamak güvenli yoldur; bu bizim önerimizdir:</p>
+<div class="tw"><table class="log" aria-label="Kâğıtta düzeltme örneği"><thead><tr><th>Kod</th><th>Madde</th><th>Kayıt</th></tr></thead><tbody><tr id="a-5e584"><td>F</td><td>18</td><td><s>14.00–16.30</s> &nbsp; <i>imza, tarih, "wrong stop time"</i></td></tr><tr id="a-3e2d2"><td>F</td><td>18</td><td>14.00–15.30</td></tr></tbody></table></div>
+<ul><li id="a-04966">Fark ettiğin anda yanlışın üstünü <b>tek çizgiyle</b> çiz, altı okunsun.</li><li id="a-34480">Yanlış kaydı imzala ve tarih at. Nedenini de yazarsan soru kalmaz.</li><li id="a-e457e">Doğrusunu ardından yeni kayıt olarak gir.</li><li id="a-a5e92">Kayıtlar arasında <b>boş satır bırakma</b>; sonradan bir şey sıkıştırılmış gibi görünür.</li></ul>
+<p id="a-15aa0" class="logic"><b>Mantığı:</b> Okunan yanlış bir hatadır. Silinen yanlış ise bir sırdır; denetçi neyi sakladığını sorar.</p>
 <h3 id="elektronik">Defter elektronikse</h3>
-<p>1 Ekim 2020'den beri İdare onaylı <b>elektronik defter</b> (electronic record book) kullanılabilir. Bilmen gereken beş fark:</p>
-<ul><li><b>Düzeltme:</b> ilke aynıdır. İlk kayıt da değişiklik de görünür kalır, kaptan yeniden onaylar.</li><li><b>Beyan belgesi:</b> sistemin onaylandığını gösteren <b>declaration</b> gemide durur. Gösteremezsen denetçi kâğıt defter ister.</li><li><b>Şifre senindir:</b> herkes kendi hesabıyla girer. Başkasının hesabıyla yazılan kayıt, onun imzasını atmaktır.</li><li><b>Saat görünür:</b> sistem işin saatini de, kaydın girildiği saati de tutabilir. Toplu girilen kayıt belli olur.</li><li><b>Sörveyör giremeyebilir:</b> onayı ayrı bir formla veya raporunun kopyasıyla alırsın, kayda eklersin, aslını saklarsın.</li></ul>
+<p id="a-0792f">1 Ekim 2020'den beri İdare onaylı <b>elektronik defter</b> (electronic record book) kullanılabilir. Bilmen gereken beş fark:</p>
+<ul><li id="a-65cdf"><b>Düzeltme:</b> ilke aynıdır. İlk kayıt da değişiklik de görünür kalır, kaptan yeniden onaylar.</li><li id="a-b24bb"><b>Beyan belgesi:</b> sistemin onaylandığını gösteren <b>declaration</b> gemide durur. Gösteremezsen denetçi kâğıt defter ister.</li><li id="a-fe706"><b>Şifre senindir:</b> herkes kendi hesabıyla girer. Başkasının hesabıyla yazılan kayıt, onun imzasını atmaktır.</li><li id="a-41468"><b>Saat görünür:</b> sistem işin saatini de, kaydın girildiği saati de tutabilir. Toplu girilen kayıt belli olur.</li><li id="a-e116f"><b>Sörveyör giremeyebilir:</b> onayı ayrı bir formla veya raporunun kopyasıyla alırsın, kayda eklersin, aslını saklarsın.</li></ul>
 <p class="next">Kuralların hepsi elinde. <a href="#ornekler">Peki gemide karşına çıkan işler deftere nasıl geçiyor?</a></p>
 </section>
 
 <section id="ornekler">
 <h2>Bu durumda deftere ne yazılır?</h2>
-<p>Önce operasyonu, sonra durumu seç. <b>Olağan iş</b> her seferde yaptığındır; <b>olası durum</b> ise iş plandan şaşınca yazdığındır. Kayda bakmadan önce harfi kendin söylemeyi dene.</p>
+<p id="a-f34be">Önce operasyonu, sonra durumu seç. <b>Olağan iş</b> her seferde yaptığındır; <b>olası durum</b> ise iş plandan şaşınca yazdığındır. Kayda bakmadan önce harfi kendin söylemeyi dene.</p>
 <div class="tabs" id="xt" role="tablist" aria-label="Operasyonlar"></div>
 <div class="xp" id="xp" role="tabpanel"><div id="xs" class="xs" role="group" aria-label="Durumlar"></div>
 <div><h3 id="xh" style="margin-top:0"></h3><p id="xd"></p><p class="verdict" id="xk"></p><div class="tw"><table class="log" id="xg"></table></div><p class="logic" id="xn"></p></div></div>
@@ -246,23 +248,23 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <section id="doldur">
 <h2>Defteri sen doldur</h2>
-<h3 style="margin-top:0">Önce bir örnek</h3>
-<p><b>Olay:</b> 3P'den Toluene (Category Y) tahliyesi bitti. Tank Manual'daki list ve trim ile strip edildi. Yük prewash istemiyor. Liman: Port B.</p>
-<p><b>Düşünme sırası:</b> Tank boşaldı, demek ki (C). Nerede (7), hangi tank (8), boş mu (9), usulüne uygun mu (9.1), prewash var mı (10)? Arıza yok, 11 yazılmaz.</p>
+<h3 id="a-63839" style="margin-top:0">Önce bir örnek</h3>
+<p id="a-822c8"><b>Olay:</b> 3P'den Toluene (Category Y) tahliyesi bitti. Tank Manual'daki list ve trim ile strip edildi. Yük prewash istemiyor. Liman: Port B.</p>
+<p id="a-fe8df"><b>Düşünme sırası:</b> Tank boşaldı, demek ki (C). Nerede (7), hangi tank (8), boş mu (9), usulüne uygun mu (9.1), prewash var mı (10)? Arıza yok, 11 yazılmaz.</p>
 <div class="tw"><table class="log" id="lgx"></table></div>
-<h3>Şimdi sıra sende</h3>
+<h3 id="a-5b1c5">Şimdi sıra sende</h3>
 <div class="tool"><p id="wt"></p><p class="verdict" id="wq"></p><div class="lets small" id="wl"></div><div id="wf"></div><p id="wm" aria-live="polite"></p><div class="btns"><button id="wc" class="main" hidden>Kaydı kontrol et</button><button id="wn">Yeni olay</button></div></div>
-<p>Kayıtlar İngilizcedir, çünkü gemide de öyle yazacaksın. Yedi farklı olay vardır; sayılar her seferinde değişir.</p>
+<p id="a-9e646">Kayıtlar İngilizcedir, çünkü gemide de öyle yazacaksın. Yedi farklı olay vardır; sayılar her seferinde değişir.</p>
 <p class="next">Tek tek kayıtları yazabiliyorsun. <a href="#uygulama">Bir tankın bütün seferi defterde nasıl sıralanır?</a></p>
 </section>
 
 <section id="uygulama">
 <h2>Bir tankın seferi deftere hangi sırayla girer?</h2>
-<p>Tank 3P, <b>Dibutyl phthalate</b> taşıyor. Yük Category X, yani prewash zorunlu. <b>Aklında kargo takibi gibi kalsın:</b> paket her elden geçtiğinde bir satır eklenir; aradan bir satır eksikse paket kaybolmuş demektir.</p>
+<p id="a-94139">Tank 3P, <b>Dibutyl phthalate</b> taşıyor. Yük Category X, yani prewash zorunlu. <b>Aklında kargo takibi gibi kalsın:</b> paket her elden geçtiğinde bir satır eklenir; aradan bir satır eksikse paket kaybolmuş demektir.</p>
 <div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 474" role="img" aria-label="Tank 3P'nin seferi: her adımda gemide olan iş ve defterdeki harfi"></svg></div>
 <div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
 <h3 id="numaralar">Çizimdeki numaralar ne?</h3>
-<ol class="leg"><li><b>Sahil:</b> yük tankı veya alım tesisi.</li><li><b>Manifold:</b> sahil hortumunun gemiye bağlandığı yer.</li><li><b>Tank 3P:</b> yükü taşıyan tank.</li><li><b>Slop tank:</b> yıkama suyunun toplandığı tank.</li><li><b>Su altı çıkışı:</b> suyun denize verildiği delik.</li><li><b>Sörveyör:</b> liman devletinin yetkilisi.</li><li><b>Defter:</b> içinde o adımın harfi yazar.</li></ol>
+<ol class="leg"><li id="a-7945e"><b>Sahil:</b> yük tankı veya alım tesisi.</li><li id="a-7a496"><b>Manifold:</b> sahil hortumunun gemiye bağlandığı yer.</li><li id="a-bdae3"><b>Tank 3P:</b> yükü taşıyan tank.</li><li id="a-68170"><b>Slop tank:</b> yıkama suyunun toplandığı tank.</li><li id="a-3fee2"><b>Su altı çıkışı:</b> suyun denize verildiği delik.</li><li id="a-8ecf1"><b>Sörveyör:</b> liman devletinin yetkilisi.</li><li id="a-fe76d"><b>Defter:</b> içinde o adımın harfi yazar.</li></ol>
 <p class="src">Harfler ve maddeler Annex II'den, altıya bölme bizimdir. Çizim temsilîdir. Adım 1 ile 4 limanda, 5 ve 6 denizde yapılır.</p>
 <p class="next">Bu sıra, defteri okurken de işe yarar: eksik halkayı gösterir. <a href="#gorev">Başkasının tuttuğu bir defterde hataları bulabilir misin?</a></p>
 </section>
@@ -280,19 +282,19 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <section id="ters">
 <h2>Bir şey ters giderse?</h2>
-<dl><dt>Sörveyör (J)'yi doldurmadan indi</dt><dd>Kalkmadan önce acente üzerinden geri çağır veya raporunu iste. Olmuyorsa kaptana bildir ve durumu (K)'ye yaz.</dd>
-<dt>Alım tesisi makbuz vermiyor</dt><dd>Miktar, saat ve tarihi içeren bir yazı iste, acenteye bildir. Kendi ölçtüğün miktarı da sakla.</dd>
-<dt>Eski bir kayıt eksik</dt><dd>Boşluğa sıkıştırma. Bugünün tarihiyle, geç girildiğini belirterek yaz ve kaptana göster. Dayandığın kaydı (yük jurnali, köprü jurnali) da yaz.</dd>
-<dt>Yazan kişi gemiden ayrılmış, saat tutmuyor</dt><dd>Tahminle düzeltme. Köprü jurnali ve yük jurnaline bak, kaptana ve şirkete bildir. Bilmediğin bir işi imzalama.</dd>
-<dt>Biri "şu saati 7 knot'a uydur" diyor</dt><dd>Yapma. Defter mahkemede delildir ve imza senindir. Gerçeği yaz, kaptana bildir.</dd>
-<dt>Elektronik sistem çöktü</dt><dd>Kayıt yükümlülüğü sürer. Şirketin yedek usulüne geç, kâğıtta tut, sistem dönünce işle.</dd></dl>
+<dl><dt id="a-a315e">Sörveyör (J)'yi doldurmadan indi</dt><dd>Kalkmadan önce acente üzerinden geri çağır veya raporunu iste. Olmuyorsa kaptana bildir ve durumu (K)'ye yaz.</dd>
+<dt id="a-910fa">Alım tesisi makbuz vermiyor</dt><dd>Miktar, saat ve tarihi içeren bir yazı iste, acenteye bildir. Kendi ölçtüğün miktarı da sakla.</dd>
+<dt id="a-5bd67">Eski bir kayıt eksik</dt><dd>Boşluğa sıkıştırma. Bugünün tarihiyle, geç girildiğini belirterek yaz ve kaptana göster. Dayandığın kaydı (yük jurnali, köprü jurnali) da yaz.</dd>
+<dt id="a-1e39d">Yazan kişi gemiden ayrılmış, saat tutmuyor</dt><dd>Tahminle düzeltme. Köprü jurnali ve yük jurnaline bak, kaptana ve şirkete bildir. Bilmediğin bir işi imzalama.</dd>
+<dt id="a-63a72">Biri "şu saati 7 knot'a uydur" diyor</dt><dd>Yapma. Defter mahkemede delildir ve imza senindir. Gerçeği yaz, kaptana bildir.</dd>
+<dt id="a-fcdb0">Elektronik sistem çöktü</dt><dd>Kayıt yükümlülüğü sürer. Şirketin yedek usulüne geç, kâğıtta tut, sistem dönünce işle.</dd></dl>
 <h3 id="kaptan2">2. kaptan olarak sana ne kalır?</h3>
-<ul><li><b>Her operasyon sonunda:</b> kaydı o anda yazmak veya yazan zabitinkini okumak.</li><li><b>Kalkıştan önce:</b> madde 10 "Yes" olan her tankın (D) ve (J) kaydını, makbuzunu görmek.</li><li><b>Deşarjdan sonra:</b> (F) saatlerini köprü jurnaliyle birlikte kontrol etmek.</li><li><b>Sayfa dolunca:</b> kaptana imzaya götürmek.</li><li><b>Devir alırken:</b> son tam yük çevrimini baştan sona okumak.</li></ul>
+<ul><li id="a-18d20"><b>Her operasyon sonunda:</b> kaydı o anda yazmak veya yazan zabitinkini okumak.</li><li id="a-26812"><b>Kalkıştan önce:</b> madde 10 "Yes" olan her tankın (D) ve (J) kaydını, makbuzunu görmek.</li><li id="a-7b84d"><b>Deşarjdan sonra:</b> (F) saatlerini köprü jurnaliyle birlikte kontrol etmek.</li><li id="a-9bb5d"><b>Sayfa dolunca:</b> kaptana imzaya götürmek.</li><li id="a-b89aa"><b>Devir alırken:</b> son tam yük çevrimini baştan sona okumak.</li></ul>
 <h3 id="denetci">Denetçi sorarsa ne gösteririm?</h3>
-<p>Defteri, tank planını, alım tesisi makbuzlarını, P&amp;A Manual'ı, shipping document'ı ve köprü jurnalini. Elektronik defterde ayrıca declaration'ı. Bir ihlal şüphesinde denetçi, <b>yükleme, tahliye, ballast ve tank temizliğinden oluşan tam bir çevrimi</b> kapsayan sayfaların ve tank planının kopyasını alır.</p>
+<p id="a-87e10">Defteri, tank planını, alım tesisi makbuzlarını, P&amp;A Manual'ı, shipping document'ı ve köprü jurnalini. Elektronik defterde ayrıca declaration'ı. Bir ihlal şüphesinde denetçi, <b>yükleme, tahliye, ballast ve tank temizliğinden oluşan tam bir çevrimi</b> kapsayan sayfaların ve tank planının kopyasını alır.</p>
 <h3 id="goster">Gemide yap ve göster</h3>
-<p>Defterden bir tank seç. (A)'dan (F)'ye kadar bütün satırlarını bul, sonra (F) 18'deki saatleri köprü jurnalinde aç. Hızı ve pozisyonu birine göstererek kaydın doğru olduğunu kanıtla.</p>
-<h3>Kendi pratik notun</h3>
+<p id="a-3abda">Defterden bir tank seç. (A)'dan (F)'ye kadar bütün satırlarını bul, sonra (F) 18'deki saatleri köprü jurnalinde aç. Hızı ve pozisyonu birine göstererek kaydın doğru olduğunu kanıtla.</p>
+<h3 id="a-dafe6">Kendi pratik notun</h3>
 <label for="note">Kendi geminden not al: defter nerede duruyor, kâğıt mı elektronik mi, makbuzlar nerede?</label><textarea id="note"></textarea>
 <p class="next">Defteri hem yazdın hem denetledin. <a href="#sorular">Bakalım harfleri listeye bakmadan bulabiliyor musun?</a></p>
 </section>
@@ -309,18 +311,18 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 
 <section id="ozet">
 <h2>Hızlı tekrar</h2>
-<p>Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<p id="a-00930">Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
 <div class="cards">
-<details><summary>Kayıt ne zaman yazılır?</summary><p><b class="k">İş biter bitmez.</b></p></details>
-<details><summary>Kim, neyi imzalar?</summary><p><b class="k">Zabit her işlemi, kaptan her sayfayı.</b></p></details>
-<details><summary>Defter ne kadar saklanır?</summary><p><b class="k">Son kayıttan sonra 3 yıl.</b></p></details>
-<details><summary>A'dan K'ye harfleri say.</summary><p><b class="k">A yükleme, B iç aktarma, C tahliye, D zorunlu prewash, E diğer temizlik, F suyu denize verme, G yük tankına ballast, H o ballast'ı boşaltma, I kaza, J sörveyör, K ek notlar.</b></p></details>
-<details><summary>Normal tank yıkama hangi harf?</summary><p><b class="k">(E).</b> <span class="src">(D) yalnızca zorunlu prewash içindir.</span></p></details>
-<details><summary>Slop tank'tan deşarjda (F) neyi ister?</summary><p><b class="k">Tank, miktar, debi, başlama ve bitiş saati, hız.</b></p></details>
-<details><summary>(F) neyi sormaz?</summary><p><b class="k">Pozisyon, mesafe ve derinlik.</b> <span class="src">(Köprü jurnalindedir.)</span></p></details>
-<details><summary>Pompa arızasında hangi üç bilgi?</summary><p><b class="k">Saat ve nitelik, neden, yeniden çalıştığı saat.</b></p></details>
-<details><summary>Sörveyörün (J) onayı ne zaman zorunlu?</summary><p><b class="k">X tankının prewash'ında ve her prewash muafiyetinde.</b></p></details>
-<details><summary>Makbuzda ne yazar?</summary><p><b class="k">Miktar, saat, tarih.</b> <span class="src">(Defterle birlikte durur.)</span></p></details>
+<details id="a-0060f"><summary>Kayıt ne zaman yazılır?</summary><p><b class="k">İş biter bitmez.</b></p></details>
+<details id="a-44d39"><summary>Kim, neyi imzalar?</summary><p><b class="k">Zabit her işlemi, kaptan her sayfayı.</b></p></details>
+<details id="a-34182"><summary>Defter ne kadar saklanır?</summary><p><b class="k">Son kayıttan sonra 3 yıl.</b></p></details>
+<details id="a-8d05c"><summary>A'dan K'ye harfleri say.</summary><p><b class="k">A yükleme, B iç aktarma, C tahliye, D zorunlu prewash, E diğer temizlik, F suyu denize verme, G yük tankına ballast, H o ballast'ı boşaltma, I kaza, J sörveyör, K ek notlar.</b></p></details>
+<details id="a-0dba7"><summary>Normal tank yıkama hangi harf?</summary><p><b class="k">(E).</b> <span class="src">(D) yalnızca zorunlu prewash içindir.</span></p></details>
+<details id="a-420d9"><summary>Slop tank'tan deşarjda (F) neyi ister?</summary><p><b class="k">Tank, miktar, debi, başlama ve bitiş saati, hız.</b></p></details>
+<details id="a-4036a"><summary>(F) neyi sormaz?</summary><p><b class="k">Pozisyon, mesafe ve derinlik.</b> <span class="src">(Köprü jurnalindedir.)</span></p></details>
+<details id="a-4e6ee"><summary>Pompa arızasında hangi üç bilgi?</summary><p><b class="k">Saat ve nitelik, neden, yeniden çalıştığı saat.</b></p></details>
+<details id="a-4d6a0"><summary>Sörveyörün (J) onayı ne zaman zorunlu?</summary><p><b class="k">X tankının prewash'ında ve her prewash muafiyetinde.</b></p></details>
+<details id="a-86596"><summary>Makbuzda ne yazar?</summary><p><b class="k">Miktar, saat, tarih.</b> <span class="src">(Defterle birlikte durur.)</span></p></details>
 </div>
 <p class="next">Bir önceki konuya dönmek istersen: <a href="bolum4.html">Bölüm 4: Deniz deşarjı</a>. Sırada Bölüm 6 var: bütün haftayı tek senaryoda birleştireceğiz.</p>
 </section>
@@ -328,63 +330,63 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <section id="terimler">
 <h2>Sözlük: bir terimi unutursan</h2>
 <dl>
-<dt>Cargo Record Book<span>Yük kayıt defteri</span></dt><dd>NLS taşıyan geminin yük, temizlik, ballast ve deşarj işlemlerini yazdığı resmî defter.</dd>
-<dt>NLS<span>Noxious liquid substance</span></dt><dd>Annex II'nin X, Y veya Z kategorisine koyduğu zararlı sıvı madde.</dd>
-<dt>Operational code</dt><dd>İşlemin harfi, (A)'dan (K)'ye.</dd>
-<dt>Item number</dt><dd>Madde numarası, 1'den 37'ye.</dd>
-<dt>Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su. Alım tesisine verilir.</dd>
-<dt>Normal tank yıkama</dt><dd>Zorunlu prewash dışındaki yıkama. (E)'ye yazılır.</dd>
-<dt>Slop tank<span>Slops collecting tank</span></dt><dd>Yıkama sularının toplandığı tank.</dd>
-<dt>Alım tesisi<span>Reception facility</span></dt><dd>Gemi artığını alan sahil tesisi, barge veya kamyon.</dd>
-<dt>Sörveyör<span>Authorized surveyor</span></dt><dd>Liman devletinin Annex II denetimi için yetkilendirdiği kişi.</dd>
-<dt>Endorsement<span>Onay</span></dt><dd>Sörveyörün deftere imzasıyla yaptığı onay kaydı.</dd>
-<dt>Exemption<span>Muafiyet</span></dt><dd>Liman devletinin prewash zorunluluğunu kaldırması.</dd>
-<dt>Electronic record book</dt><dd>İdare onaylı elektronik defter.</dd>
-<dt>Declaration</dt><dd>Elektronik defterin onaylandığını gösteren, gemide duran belge.</dd>
-<dt>SMPEP</dt><dd>Zararlı sıvı maddeler için gemideki deniz kirliliği acil durum planı.</dd>
-<dt>P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
+<dt id="a-47ea3">Cargo Record Book<span>Yük kayıt defteri</span></dt><dd>NLS taşıyan geminin yük, temizlik, ballast ve deşarj işlemlerini yazdığı resmî defter.</dd>
+<dt id="a-24961">NLS<span>Noxious liquid substance</span></dt><dd>Annex II'nin X, Y veya Z kategorisine koyduğu zararlı sıvı madde.</dd>
+<dt id="a-6e230">Operational code</dt><dd>İşlemin harfi, (A)'dan (K)'ye.</dd>
+<dt id="a-f33b6">Item number</dt><dd>Madde numarası, 1'den 37'ye.</dd>
+<dt id="a-85c61">Prewash suyu (slop)</dt><dd>Zorunlu prewash'tan çıkan su. Alım tesisine verilir.</dd>
+<dt id="a-5ae2d">Normal tank yıkama</dt><dd>Zorunlu prewash dışındaki yıkama. (E)'ye yazılır.</dd>
+<dt id="a-61141">Slop tank<span>Slops collecting tank</span></dt><dd>Yıkama sularının toplandığı tank.</dd>
+<dt id="a-6b8e3">Alım tesisi<span>Reception facility</span></dt><dd>Gemi artığını alan sahil tesisi, barge veya kamyon.</dd>
+<dt id="a-69c35">Sörveyör<span>Authorized surveyor</span></dt><dd>Liman devletinin Annex II denetimi için yetkilendirdiği kişi.</dd>
+<dt id="a-3ab7d">Endorsement<span>Onay</span></dt><dd>Sörveyörün deftere imzasıyla yaptığı onay kaydı.</dd>
+<dt id="a-7b5ca">Exemption<span>Muafiyet</span></dt><dd>Liman devletinin prewash zorunluluğunu kaldırması.</dd>
+<dt id="a-fabd3">Electronic record book</dt><dd>İdare onaylı elektronik defter.</dd>
+<dt id="a-0fda3">Declaration</dt><dd>Elektronik defterin onaylandığını gösteren, gemide duran belge.</dd>
+<dt id="a-0c2ea">SMPEP</dt><dd>Zararlı sıvı maddeler için gemideki deniz kirliliği acil durum planı.</dd>
+<dt id="a-20f62">P&amp;A Manual</dt><dd>Geminin İdare onaylı Annex II usul kitabı.</dd>
 </dl></section>
 
 <section id="kayit">
 <h2>İlerleme yedeği ve kaynaklar</h2>
 <div class="two"><div>
-<h3 style="margin-top:0">Yedek</h3>
-<p>Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<h3 id="a-9c574" style="margin-top:0">Yedek</h3>
+<p id="a-258ac">Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
 <label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
 <div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
 <p id="bk" aria-live="polite"></p>
 </div><div>
-<h3 style="margin-top:0">Kaynaklar</h3>
+<h3 id="a-a4d35" style="margin-top:0">Kaynaklar</h3>
 <p id="kaynak-oku"><b>Madde numaraları nerede?</b> Okurken göz yormasın diye metinden çıkarıldı, aşağıdaki listede toplandı. <b>Reg. ve App.</b>, Annex II kuralıdır. <b>MEPC.312(74)</b> elektronik defter, <b>A.1206(34)</b> liman devleti denetimi için IMO kılavuzudur; denetçinin neye bakacağını anlatır, yeni kural koymaz. <b>MEPC.1/Circ.736</b>, Oil Record Book Part I rehberidir. <b>Mantığı</b>, benzetme, uydurma kayıt ve "gemi uygulaması" kaynakta yazmaz; sınavda kural diye yazma.</p>
 <details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
 <p><b>Çizim ve örnek kayıtlar</b></p>
-<ul><li>Harfler ve madde numaraları: <span class="src">App. 2, List of items to be recorded</span></li><li>Tank muayenesinin (K)'ye yazılması: <span class="src">TSG(C) 4.3 önerisi</span></li><li>Dibutyl phthalate X, Toluene Y: <span class="src">IBC Code Ch. 17, MEPC.318(74)</span></li></ul>
+<ul><li id="a-192a8">Harfler ve madde numaraları: <span class="src">App. 2, List of items to be recorded</span></li><li id="a-3c850">Tank muayenesinin (K)'ye yazılması: <span class="src">TSG(C) 4.3 önerisi</span></li><li id="a-37241">Dibutyl phthalate X, Toluene Y: <span class="src">IBC Code Ch. 17, MEPC.318(74)</span></li></ul>
 <p><b>Doğru yaptığım işi neden bir de yazıyorum?</b></p>
-<ul><li>İş biter bitmez: <span class="src">Reg. 15.2</span></li><li>Denetçinin defterde aradıkları: <span class="src">A.1206(34) App. 4, Part 1, 1.4 ve 1.5</span></li><li>Kopya ve delil: <span class="src">Reg. 15.6</span></li><li>Defter yoksa alıkoyma: <span class="src">A.1206(34) App. 2, Areas under MARPOL Annex II, 3</span></li></ul>
+<ul><li id="a-f10ca">İş biter bitmez: <span class="src">Reg. 15.2</span></li><li id="a-62ffe">Denetçinin defterde aradıkları: <span class="src">A.1206(34) App. 4, Part 1, 1.4 ve 1.5</span></li><li id="a-22f46">Kopya ve delil: <span class="src">Reg. 15.6</span></li><li id="a-53f10">Defter yoksa alıkoyma: <span class="src">A.1206(34) App. 2, Areas under MARPOL Annex II, 3</span></li></ul>
 <p><b>Sayfada ne var, kim imzalar?</b></p>
-<ul><li>Kapak, tank planı, sütunlar, sıra: <span class="src">App. 2, form ve Introduction</span></li><li>İmza ve dil: <span class="src">Reg. 15.4; App. 2</span></li><li>Yer ve 3 yıl: <span class="src">Reg. 15.5</span></li><li>Bütün kategoriler: <span class="src">App. 2</span></li></ul>
+<ul><li id="a-75091">Kapak, tank planı, sütunlar, sıra: <span class="src">App. 2, form ve Introduction</span></li><li id="a-e712e">İmza ve dil: <span class="src">Reg. 15.4; App. 2</span></li><li id="a-437fe">Yer ve 3 yıl: <span class="src">Reg. 15.5</span></li><li id="a-6e07f">Bütün kategoriler: <span class="src">App. 2</span></li></ul>
 <p><b>Hangi harfler birbirine karışır?</b></p>
-<ul><li>Bütün satırlar: <span class="src">App. 2</span></li><li>Konsantrasyon onayının (K)'de olması: <span class="src">A.1206(34) App. 4, Part 4, 5.8</span></li></ul>
+<ul><li id="a-8dacf">Bütün satırlar: <span class="src">App. 2</span></li><li id="a-1ba8c">Konsantrasyon onayının (K)'de olması: <span class="src">A.1206(34) App. 4, Part 4, 5.8</span></li></ul>
 <p><b>"Tank boşaldı" demek neden yetmez?</b></p>
-<ul><li>Madde 9, 10, 11: <span class="src">App. 2 (C)</span></li><li>Manual'a uygun boşaltılmayan Y ve Z: <span class="src">Reg. 13.7.1.2</span></li></ul>
+<ul><li id="a-61cd8">Madde 9, 10, 11: <span class="src">App. 2 (C)</span></li><li id="a-7c125">Manual'a uygun boşaltılmayan Y ve Z: <span class="src">Reg. 13.7.1.2</span></li></ul>
 <p><b>Deftere benden başka kim yazar?</b></p>
-<ul><li>Sörveyör: <span class="src">Reg. 16.1, 16.2</span></li><li>X yükünde prewash onayı: <span class="src">Reg. 13.6.1, 16.4, 16.5; A.1206(34) App. 4, Part 4, 5.7</span></li><li>Muafiyet onayı: <span class="src">Reg. 16.6, 16.7; aynı yer 5.7</span></li><li>Ölçülen konsantrasyon: <span class="src">Reg. 13.6.1.1; aynı yer 5.8</span></li><li>Tanık olunan Y ve Z işlemi: <span class="src">aynı yer 5.9</span></li><li>Makbuz: <span class="src">App. 2 dipnotu</span></li></ul>
+<ul><li id="a-2072e">Sörveyör: <span class="src">Reg. 16.1, 16.2</span></li><li id="a-d5bff">X yükünde prewash onayı: <span class="src">Reg. 13.6.1, 16.4, 16.5; A.1206(34) App. 4, Part 4, 5.7</span></li><li id="a-94035">Muafiyet onayı: <span class="src">Reg. 16.6, 16.7; aynı yer 5.7</span></li><li id="a-2b32e">Ölçülen konsantrasyon: <span class="src">Reg. 13.6.1.1; aynı yer 5.8</span></li><li id="a-2d3e5">Tanık olunan Y ve Z işlemi: <span class="src">aynı yer 5.9</span></li><li id="a-f8f7f">Makbuz: <span class="src">App. 2 dipnotu</span></li></ul>
 <p><b>Denize verdiğim su için ne yazarım?</b></p>
-<ul><li>Maddeler: <span class="src">App. 2 (E), (F), (G), (H)</span></li><li>Saatlerin köprü jurnaliyle karşılaştırılması: <span class="src">A.1206(34) App. 4, Part 3, 2.4.4</span></li></ul>
+<ul><li id="a-0102d">Maddeler: <span class="src">App. 2 (E), (F), (G), (H)</span></li><li id="a-2cbae">Saatlerin köprü jurnaliyle karşılaştırılması: <span class="src">A.1206(34) App. 4, Part 3, 2.4.4</span></li></ul>
 <p><b>Birkaç litre döküldü, yazmalı mıyım?</b></p>
-<ul><li>Kayıt zorunluluğu: <span class="src">Reg. 15.3; App. 2 (I)</span></li><li>Emniyet istisnası: <span class="src">Reg. 3.1.1</span></li><li>Bildirim ve SMPEP: <span class="src">Reg. 17</span></li></ul>
+<ul><li id="a-85627">Kayıt zorunluluğu: <span class="src">Reg. 15.3; App. 2 (I)</span></li><li id="a-d2aa0">Emniyet istisnası: <span class="src">Reg. 3.1.1</span></li><li id="a-750c9">Bildirim ve SMPEP: <span class="src">Reg. 17</span></li></ul>
 <p><b>Yanlış yazdım, nasıl düzeltirim?</b></p>
-<ul><li>Elektronik defterde ilk kayıt ve değişiklik görünür kalır: <span class="src">MEPC.312(74) 4.3.4, 4.3.5, 4.3.9</span></li><li>Tek çizgi, imza, tarih, boş satır bırakmamak: <span class="src">MEPC.1/Circ.736/Rev.2, General Guidance (Oil Record Book Part I için)</span></li><li>Elektronik defterin kabulü: <span class="src">Reg. 1.22, 15.1; MEPC.314(74)</span></li><li>Declaration ve kâğıt defter: <span class="src">MEPC.312(74) 5.1; A.1206(34) App. 4, Part 1, 1.1</span></li><li>Kişisel hesap ve kayıt saati: <span class="src">MEPC.312(74) 4.3.1, 4.3.2, 4.3.7</span></li><li>Sörveyör onayı: <span class="src">MEPC.312(74) 4.3.11; A.1206(34) App. 4, Part 4, 5.10; Paris MoU PSCC59/2026/07, 2.3</span></li></ul>
+<ul><li id="a-2270a">Elektronik defterde ilk kayıt ve değişiklik görünür kalır: <span class="src">MEPC.312(74) 4.3.4, 4.3.5, 4.3.9</span></li><li id="a-2be12">Tek çizgi, imza, tarih, boş satır bırakmamak: <span class="src">MEPC.1/Circ.736/Rev.2, General Guidance (Oil Record Book Part I için)</span></li><li id="a-052c1">Elektronik defterin kabulü: <span class="src">Reg. 1.22, 15.1; MEPC.314(74)</span></li><li id="a-e0f47">Declaration ve kâğıt defter: <span class="src">MEPC.312(74) 5.1; A.1206(34) App. 4, Part 1, 1.1</span></li><li id="a-b5615">Kişisel hesap ve kayıt saati: <span class="src">MEPC.312(74) 4.3.1, 4.3.2, 4.3.7</span></li><li id="a-d2254">Sörveyör onayı: <span class="src">MEPC.312(74) 4.3.11; A.1206(34) App. 4, Part 4, 5.10; Paris MoU PSCC59/2026/07, 2.3</span></li></ul>
 <p><b>Pozisyon hangi deftere yazılır?</b></p>
-<ul><li>Part I, sintine suyu: <span class="src">Annex I App. III, (D) 15.1 ve (E) 16; MEPC.187(59). Yazım örneği MEPC.1/Circ.736/Rev.2, Example 12</span></li><li>Part II, slop tank: <span class="src">Annex I App. III, (I) 44 ve 49; MEPC.117(52)</span></li><li>Cargo Record Book'ta pozisyon maddesi yok: <span class="src">Annex II App. 2, (F) 17–19</span></li></ul>
+<ul><li id="a-2e621">Part I, sintine suyu: <span class="src">Annex I App. III, (D) 15.1 ve (E) 16; MEPC.187(59). Yazım örneği MEPC.1/Circ.736/Rev.2, Example 12</span></li><li id="a-35b6d">Part II, slop tank: <span class="src">Annex I App. III, (I) 44 ve 49; MEPC.117(52)</span></li><li id="a-75ca2">Cargo Record Book'ta pozisyon maddesi yok: <span class="src">Annex II App. 2, (F) 17–19</span></li></ul>
 <p><b>Hazır örnekler</b></p>
-<ul><li>Maddeler ve (C) 9.2, 11, (D) 14.2, (E) 15.3, (H) 23.2: <span class="src">App. 2</span></li><li>Manual'a uygun boşaltılamayan tank: <span class="src">Reg. 13.7.1.2, 16.8</span></li><li>Muafiyet nedenleri: <span class="src">Reg. 13.4.1, 13.4.2, 16.6, 16.7</span></li><li>High-viscosity yükte prewash ve 60 °C: <span class="src">Reg. 13.7.1.3; App. 6</span></li><li>Yıkama suyunun denize verilmesi: <span class="src">Reg. 13.2.1, 13.7.1.1</span></li><li>Temizlik maddesi: <span class="src">Reg. 13.5.2</span></li><li>Havalandırma: <span class="src">Reg. 13.3; App. 7 (20 °C'de 5 kPa'dan yüksek buhar basıncı). Methyl alcohol 92 torr, yaklaşık 12 kPa: US EPA, Methanol bilgi sayfası</span></li><li>Yük tankındaki ballast: <span class="src">Reg. 13.7.2; segregated ballast 13.7.2.3</span></li><li>Hasar ve emniyet istisnası: <span class="src">Reg. 3.1.1, 3.1.2, 15.3</span></li><li>Gemide kalan artığın sorulması: <span class="src">A.1206(34) App. 4, Part 1, 1.4</span></li><li>Tarih biçimi ve imza satırı: <span class="src">MEPC.1/Circ.736/Rev.2 örnekleri</span></li><li>Castor oil Y, Methyl alcohol Y: <span class="src">IBC Code Ch. 17, MEPC.318(74)</span></li></ul>
+<ul><li id="a-a2d26">Maddeler ve (C) 9.2, 11, (D) 14.2, (E) 15.3, (H) 23.2: <span class="src">App. 2</span></li><li id="a-93f4e">Manual'a uygun boşaltılamayan tank: <span class="src">Reg. 13.7.1.2, 16.8</span></li><li id="a-8c854">Muafiyet nedenleri: <span class="src">Reg. 13.4.1, 13.4.2, 16.6, 16.7</span></li><li id="a-1cf07">High-viscosity yükte prewash ve 60 °C: <span class="src">Reg. 13.7.1.3; App. 6</span></li><li id="a-33544">Yıkama suyunun denize verilmesi: <span class="src">Reg. 13.2.1, 13.7.1.1</span></li><li id="a-1a887">Temizlik maddesi: <span class="src">Reg. 13.5.2</span></li><li id="a-fefb5">Havalandırma: <span class="src">Reg. 13.3; App. 7 (20 °C'de 5 kPa'dan yüksek buhar basıncı). Methyl alcohol 92 torr, yaklaşık 12 kPa: US EPA, Methanol bilgi sayfası</span></li><li id="a-6dbc7">Yük tankındaki ballast: <span class="src">Reg. 13.7.2; segregated ballast 13.7.2.3</span></li><li id="a-5a006">Hasar ve emniyet istisnası: <span class="src">Reg. 3.1.1, 3.1.2, 15.3</span></li><li id="a-57967">Gemide kalan artığın sorulması: <span class="src">A.1206(34) App. 4, Part 1, 1.4</span></li><li id="a-f45a1">Tarih biçimi ve imza satırı: <span class="src">MEPC.1/Circ.736/Rev.2 örnekleri</span></li><li id="a-ec42a">Castor oil Y, Methyl alcohol Y: <span class="src">IBC Code Ch. 17, MEPC.318(74)</span></li></ul>
 <p><b>Görev ve denetçi</b></p>
-<ul><li>High-viscosity sınırı: <span class="src">Reg. 1.17.1, 13.7.1.3</span></li><li>Tam çevrimin kopyası ve tank planı: <span class="src">A.1206(34) App. 4, Part 3, 2.3</span></li></ul>
+<ul><li id="a-2f90f">High-viscosity sınırı: <span class="src">Reg. 1.17.1, 13.7.1.3</span></li><li id="a-70a9e">Tam çevrimin kopyası ve tank planı: <span class="src">A.1206(34) App. 4, Part 3, 2.3</span></li></ul>
 </details>
-<p>Reg. 15, 16 ve Appendix 2, <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> metninden ve <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> okundu. Elektronik defter değişikliği: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.314(74).pdf">MEPC.314(74)</a>, 1 Ekim 2020'de yürürlüğe girdi. Kılavuzu: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.312(74).pdf">MEPC.312(74)</a>.</p>
-<p>Denetim usulü: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.1206(34).pdf">IMO Resolution A.1206(34), Procedures for Port State Control, 2025</a>. Paris bölgesi için: Paris MoU PSCC59/2026/07. Düzeltme usulü: <a href="https://www.westpandi.com/getmedia/66fb9134-63d6-4d36-8997-d9bce7fa2ccf/736-Rev-2.pdf">IMO MEPC.1/Circ.736/Rev.2</a> (West P&amp;I kopyası). Oil Record Book maddeleri: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.117(52).pdf">MEPC.117(52)</a>, <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.187(59).pdf">MEPC.187(59)</a>.</p>
-<p>Harfleri ayıran sorular, market fişi ve kargo takibi benzetmeleri, "Bir şey ters giderse" önerileri, 2. kaptan listesi ve geç kayıt usulü kuralda yazmaz. Şirketinin veya bayrak devletinin yazılı usulü varsa o geçerlidir.</p>
+<p id="a-35d45">Reg. 15, 16 ve Appendix 2, <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.118(52).pdf">IMO Resolution MEPC.118(52)</a> metninden ve <a href="https://assets.publishing.service.gov.uk/media/5a801932ed915d74e622c74f/MEPC_118_52__Annex_II_MARPOL_Amended_14-7-2015.pdf">14.07.2015'e kadar işlenmiş İngiliz kopyasından</a> okundu. Elektronik defter değişikliği: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.314(74).pdf">MEPC.314(74)</a>, 1 Ekim 2020'de yürürlüğe girdi. Kılavuzu: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.312(74).pdf">MEPC.312(74)</a>.</p>
+<p id="a-0aa5d">Denetim usulü: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.1206(34).pdf">IMO Resolution A.1206(34), Procedures for Port State Control, 2025</a>. Paris bölgesi için: Paris MoU PSCC59/2026/07. Düzeltme usulü: <a href="https://www.westpandi.com/getmedia/66fb9134-63d6-4d36-8997-d9bce7fa2ccf/736-Rev-2.pdf">IMO MEPC.1/Circ.736/Rev.2</a> (West P&amp;I kopyası). Oil Record Book maddeleri: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.117(52).pdf">MEPC.117(52)</a>, <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.187(59).pdf">MEPC.187(59)</a>.</p>
+<p id="a-25aba">Harfleri ayıran sorular, market fişi ve kargo takibi benzetmeleri, "Bir şey ters giderse" önerileri, 2. kaptan listesi ve geç kayıt usulü kuralda yazmaz. Şirketinin veya bayrak devletinin yazılı usulü varsa o geçerlidir.</p>
 
 </div></div>
 </section>
@@ -628,5 +630,20 @@ if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a
 const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
 for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
 document.fonts?.ready.then(edge);edge();spy()}
+/* aramadan gelen adres: ilgili satırı açar, gösterir ve işaretler */
+{const git=()=>{const h=location.hash.slice(1);let e,m;
+if((m=h.match(/^adim-(\d+)$/))&&us[m[1]]){U=+m[1];PR=null;pumpDraw();e=$('ut')}else if((m=h.match(/^ornek-(\d)-(\d)$/))&&EX[m[1]]?.[1][m[2]]){XT=+m[1];XS=+m[2];ornek();e=$('xh')}
+else if(h)e=document.getElementById(h);
+if(!e||e.tagName==='SECTION')return;for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+document.querySelectorAll('.bul').forEach(x=>x.classList.remove('bul'));const k=e.closest('tr')||e;[k,k.tagName==='DT'?k.nextElementSibling:null].forEach(x=>x?.classList.add('bul'));
+const y=()=>k.scrollIntoView({block:'start'});y();let el=0;addEventListener('wheel',()=>el=1,{once:true,passive:true});addEventListener('touchmove',()=>el=1,{once:true,passive:true});document.fonts?.ready.then(()=>requestAnimationFrame(()=>el||y()));document.documentElement.dataset.ara=h};
+addEventListener('hashchange',git);git()}
+/* ana sayfa için: son konu ve görülen konular */
+{const YK='zabit.yer',N=5;let id=null,n=0;
+const oku=()=>{let y;try{y=JSON.parse(localStorage.getItem(YK))}catch{}return y&&typeof y==='object'&&y.b&&typeof y.b==='object'?y:{v:1,b:{}}};
+setInterval(()=>{if(document.hidden)return;const a=document.querySelector('#rail a.on'),c=a?a.getAttribute('href').slice(1):'';if(c!==id){id=c;n=0}n++;
+if(n!==2&&n!==5)return;const y=oku(),b=y.b[N]&&typeof y.b[N]==='object'?y.b[N]:{},g=Array.isArray(b.g)?b.g:[];
+if(n===2){if(c)b.id=c;b.t=Date.now();y.son=N}else if(c&&!g.includes(c))g.push(c);else return;
+b.g=g;y.b[N]=b;try{localStorage.setItem(YK,JSON.stringify(y))}catch{}},1000)}
 if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }</script></body></html>
