@@ -116,7 +116,8 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 #tnk,#kmk,#ylk{align-items:start}#yas text{font-weight:600}header .btns button:not(.main){color:#fff;border-color:#7fd0dd}
 @media(prefers-reduced-motion:no-preference){.gn{transition:transform .5s}}@media(max-width:560px){#olay{gap:8px}#olay span{font-size:22px}}
 /*buton*/button{min-height:46px;padding:9px 20px;border-width:1.5px;border-radius:24px}button:not(:disabled):hover{background-color:light-dark(#0d5c6c14,#7fd0dd1f)}button:not(:disabled):active{transform:scale(.98)}nav button:not(:disabled):hover{background:none}button.main,.lets button[aria-pressed=true],.tabs button[aria-selected=true]{background:linear-gradient(170deg,#17788b,#0b4a58);border-color:#0000;background-origin:border-box;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #0004}button.main:not(:disabled):hover{background:linear-gradient(170deg,#1c869b,#0d5c6c);background-origin:border-box}select{appearance:none;-webkit-appearance:none;min-height:50px;padding:8px 54px 8px 20px;border:1.5px solid light-dark(#6f979e,#4f7a83);border-radius:25px;font-weight:600;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2317788b'/%3E%3Cpath d='M10 13.500l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/32px,var(--bg);box-shadow:0 2px 6px #0002}select:hover{border-color:var(--key)}textarea,input[type=text]{border-radius:16px;padding:10px 16px}.q .ans button,.docs button,.xs button,.ans button{border-radius:16px;padding:11px 18px}.docs button{border-width:1.5px;padding:10px 16px}.lets button{border-radius:23px;padding:6px 16px}.lets.small button{padding:6px 0}.tabs{gap:8px;margin-bottom:16px!important}.tabs button{border:1.5px solid var(--line);border-radius:23px}details{border-radius:16px}.tool{border-radius:20px}@media(max-width:560px){.lets button{padding:6px 12px}.lets.small button{padding:6px 0}.docs button{padding:9px 12px}}@media(prefers-reduced-motion:no-preference){button{transition:transform .12s}}
-</style></head><body>
+</style><style>.knu{display:inline-block;margin:0 0 10px;padding:5px 16px;border-radius:999px;border:2px solid var(--res);font-weight:600;font-size:16px}.etk{border-left:5px solid var(--res);padding-left:14px}</style>
+</head><body>
 
 <header>
 <p class="evp"><a class="evb" href="index.html"><i class="ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 3.6a1.7 1.7 0 0 1 2.2 0l7.6 6.5c.9.8.4 2.2-.8 2.2H19v5.9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.900h-.9c-1.200 0-1.700-1.400-.8-2.200z" fill="#fff"/><path d="M10 20.200v-4.400a2 2 0 0 1 4 0v4.400z" fill="#ff5400"/></svg></i>Ana sayfa</a></p>
@@ -293,8 +294,8 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <details id="a-33418"><summary>Yalpa gittikçe ağırlaşıyor. Aklına ne gelir?</summary><p><b class="k">GM küçülüyor olabilir.</b> <span class="src">Tank ölçülerine ve hesaba dön.</span></p></details>
 </div>
 <h3 id="resim-tekrar">Resimden hatırla</h3>
-<p id="a-3bfaa">Yanlış resme bak ve sor: <b>nesi yanlış, ben ne yaparım?</b> Sonra yeşil resmi aç.</p>
-<div class="tool" id="rk"><h3 id="rr-t" style="margin-top:0"></h3><svg id="rr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="rrc" class="rc" aria-live="polite"></p><div id="rr-a"></div><div class="btns"><button id="rr-o" class="main">Yeşil resmi göster</button><button id="rr-n">Başka resim</button></div></div>
+<p id="a-3bfaa">Yanlış resme bak ve sor: <b>nesi yanlış, neye etki eder, ben ne yaparım?</b> Sonra yeşil resmi aç.</p>
+<div class="tool" id="rk"><p id="rr-k" class="knu"></p><h3 id="rr-t" style="margin-top:0"></h3><svg id="rr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="rrc" class="rc" aria-live="polite"></p><div id="rr-a"></div><div class="btns"><button id="rr-o" class="main">Yeşil resmi göster</button><button id="rr-n">Başka resim</button></div></div>
 <p class="next">Bir önceki konuya dönmek istersen: <a href="bolum6.html">Hafta 5, Bölüm 6: Kalkış ve denetim</a>. Sıradaki: <a href="h9b2.html">Hafta 9, Bölüm 2: Serbest yüzey ve sloshing</a>.</p>
 </section>
 
@@ -481,6 +482,12 @@ function practice(){if(PR&&PR.n<N)PR=null;else{let o;do o=sh(us.map((_,i)=>i));w
 
 /* resimden hatırla */
 const KG_=(x,y,g,m,c,a=0,ek='')=>`<g transform="rotate(${a} ${x} ${y})"><path d="${GOV(x-80,y-50,160,96,16)}" fill="${IC}" stroke="${c}" stroke-width="7"/>${ek}<path d="M${x} ${y-66}V${y+40}" stroke="${IK}" stroke-width="2" stroke-dasharray="6 5"/>${m===null?'':NK(x,y+m,'M','var(--key)')+NK(x,y+g,'G',TU)}</g>`,SV=`<rect x="0" y="112" width="480" height="78" fill="${SU}" opacity=".45"/>`;
+/* resmin konusu, neye etki ettiği */
+const KN=[["GM ve geminin dengesi","<b>Geminin doğrulmasına.</b> G, M'nin altındaysa yatan gemi geri döner. Üstüne çıkarsa dönmez, daha da yatar.","<a href=\"#uc-durum\">Üç durum: G nerede?</a>"],
+["Yakıt harcanınca GM","<b>Varıştaki GM'e.</b> Double bottom'daki yakıt azalınca G yükselir, GM küçülür. Ballast almak G'yi yeniden indirir.","<a href=\"#dort-hareket\">Dört hareket ve bir tuzak</a>"],
+["Ağırlığın yüksekliği ve GM","<b>G'nin yüksekliğine, oradan GM'e.</b> Ağırlık yukarı konursa G yükselir, GM küçülür. Alta konursa tersi olur.","<a href=\"#artar\">GM ne zaman artar, ne zaman azalır?</a>"],
+["Loading computer'a girilen ölçü","<b>Ekranda gördüğün GM'in doğruluğuna.</b> Gemi değişmez, ama yanlış girilen tek tank sana yanlış GM gösterir. Yetersiz GM'le kalkabilirsin.","<a href=\"#bir-tank\">Tek tank yanlış girilirse</a>"],
+["GM'in büyüklüğü ve yalpa","<b>Geminin nasıl salladığına.</b> GM büyüdükçe yalpa hızlanır ve sertleşir. İnsan, yük ve donanım zorlanır.","<a href=\"#ust-sinir\">Üst sınır var mı?</a>"]];
 const RS=[
 ["G nerede duruyor?",o=>SV+(o?KG_(150,104,26,-24,YS,10)+A(300,44,268,30,YS)+T(370,70,'geri döner',19)+V(420,150):KG_(150,104,-48,-10,KR,16)+A(300,40,330,64,KR)+T(380,40,'daha da yatar',19)+X(420,150)),'G, M\'nin üstüne çıkmış. Yatan gemiyi hiçbir şey geri çevirmiyor.','G, M\'nin altında. Gemi yatsa da geri dönüyor.','Ağırlığı aşağı indirecek veya yarım tankları azaltacak yolu booklet\'tan ve hesaptan bulursun. Bu durumun kendine özgü sırası var, Bölüm 3\'te göreceğiz.'],
 ["Seferde alttaki yakıt bitiyor",o=>SV+KG_(150,104,o?14:-6,-30,o?YS:KR,0,o?`<rect x="76" y="126" width="148" height="18" fill="${SU}"/>`:`<rect x="120" y="116" width="60" height="28" fill="none" stroke="${IK}" stroke-width="3"/>`)+T(370,60,o?'altta ballast':'altta boş yer',19)+T(370,86,o?'GM geri geldi':'GM küçüldü',19)+(o?V(420,150):X(420,150)),'Alttan ağırlık eksildi, G yükseldi. Varış GM\'i kalkıştakinden küçük.','Double bottom ballast planlandı, G yeniden indi.','Varış hâlini kalkmadan önce hesaplar, gerekiyorsa ballast\'ı seferin uygun yerine planlarsın.'],
@@ -489,7 +496,7 @@ const RS=[
 ["Yalpa çok sert",o=>SV+KG_(150,104,o?10:34,-34,o?YS:TU,o?6:-15)+(o?T(370,60,'orta GM',19)+T(370,86,'yumuşak yalpa',19)+V(420,150):T(370,60,'çok büyük GM',19)+T(370,86,'hızlı, sert yalpa',19)+X(420,150)),'GM çok büyük. Gemi güçlü doğruluyor, ama her yalpada içindekileri savuruyor.','GM sınırın üstünde, ama gereğinden fazla değil.','Yüklemeyi planlarken ağırlığın hepsini en alta yığmazsın. GM\'i sınırın üstünde, ama aşırıya kaçmadan tutarsın.']];
 let RI=0,RO=false;
 function rNew(){const i=RI;do RI=rnd(0,RS.length-1);while(RI===i);RO=false;rCiz()}
-function rCiz(){const r=RS[RI],o=RO?1:0;$('rr').innerHTML=r[1](o);$('rr').setAttribute('aria-label',r[2+o]);$('rrc').innerHTML=`<b style="color:var(${o?'--ys':'--kr'})">${o?'Doğru resim:':'Yanlış resim:'}</b> ${r[2+o]}`;$('rr-t').textContent=r[0];$('rr-a').innerHTML=o?`<p><b>Ben ne yaparım?</b> ${r[4]}</p>`:'';$('rr-o').hidden=RO;$('rr-n').className=RO?'main':''}
+function rCiz(){const r=RS[RI],o=RO?1:0;$('rr').innerHTML=r[1](o);$('rr').setAttribute('aria-label',r[2+o]);$('rrc').innerHTML=`<b style="color:var(${o?'--ys':'--kr'})">${o?'Doğru resim:':'Yanlış resim:'}</b> ${r[2+o]}`;const k=KN[RI];$('rr-k').textContent='Konu: '+k[0];$('rr-t').textContent=r[0];$('rr-a').innerHTML=o?`<p class="etk"><b>Neye etki eder?</b> ${k[1]}</p><p><b>Ben ne yaparım?</b> ${r[4]}</p><p>Konuyu aç: ${k[2]}</p>`:'';$('rr-o').hidden=RO;$('rr-n').className=RO?'main':''}
 
 /* sorular */
 const Q=[
