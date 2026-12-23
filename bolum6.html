@@ -331,7 +331,7 @@ sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top
 <h3 id="resim-tekrar">Resimden hatırla</h3>
 <p id="a-3bfaa">Yanlış resme bak ve sor: <b>nesi yanlış, ben ne yaparım?</b> Sonra yeşil resmi aç.</p>
 <div class="tool" id="rk"><h3 id="rr-t" style="margin-top:0"></h3><svg id="rr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="rrc" class="rc" aria-live="polite"></p><div id="rr-a"></div><div class="btns"><button id="rr-o" class="main">Yeşil resmi göster</button><button id="rr-n">Başka resim</button></div></div>
-<p class="next">Bir önceki konuya dönmek istersen: <a href="bolum5.html">Bölüm 5: Cargo Record Book</a>. Hafta 5 burada bitti. Sırada Hafta 9, stabilite var.</p>
+<p class="next">Bir önceki konuya dönmek istersen: <a href="bolum5.html">Bölüm 5: Cargo Record Book</a>. Hafta 5 burada bitti. Sıradaki konu: <a href="h9b1.html">Hafta 9, Bölüm 1: GM temeli</a>.</p>
 </section>
 
 <section id="terimler">
@@ -588,7 +588,7 @@ const op=i=>{const o=oq(i);if(!o.done)return null;const c=[0,1,2].filter(k=>o.c?
 const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
 function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
  $('score').textContent=`${s}/${m}`;plan();
- $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Hafta 5 bitti. Sırada Hafta 9, stabilite var.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
+ $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Hafta 5 bitti. Sırada Hafta 9, GM temeli var.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
 const SEC=Q.map(q=>q[4]),open=new Set;
 function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
 function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
