@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Angle of loll ve stabilite kriterleri, Hafta 9 Bölüm 3 – ChemLearn</title>
+<meta name="claude:search" content="Turkish interactive study chapter on angle of loll and intact stability criteria for tanker chief officers: list or loll, corrective ballast order, GZ curve, IS Code limits, reading the loading computer. Also: exam prep app, tanker officer training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b45">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BarlowC;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262c,#e8f1f2);--soft:light-dark(#4a6067,#a5babf);--panel:light-dark(#e3efef,#12313a);--line:light-dark(#9db7bb,#3b606a);--band:light-dark(#0d3b45,#082a32);--key:light-dark(#0d5c6c,#7fd0dd);--res:light-dark(#d9480f,#ff8a50);--water:light-dark(#4aa5bd,#2f8ba4);--steel:light-dark(#33525a,#b9cdd1);--hi:light-dark(#b07800,#ffd54a);--inside:light-dark(#fff,#0b1d22);--keyink:light-dark(#fff,#0b1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:BarlowC,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 16px}h3{font-size:23px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}b{font-weight:600}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+section:nth-of-type(even){background:var(--panel)}
+section:nth-of-type(even) .tool{background:var(--bg)}
+header{background:var(--band);color:#fff;color-scheme:dark}
+header p{color:#dcebed}
+.where{font-size:15px;margin-inline:auto!important;max-width:1180px!important;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0008;display:flex;align-items:stretch;padding-inline:max(4px,calc(50vw - 640px))}
+#rail{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;position:relative}#rail::-webkit-scrollbar{display:none}
+#rail.fl{mask-image:linear-gradient(90deg,#0000,#000 44px)}#rail.fr{mask-image:linear-gradient(270deg,#0000,#000 44px)}#rail.fl.fr{mask-image:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
+#rail a{flex:1 0 auto;position:relative;padding:28px 13px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:15px;line-height:24px;text-align:center;white-space:nowrap}
+#rail a::before{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:var(--line)}#rail a:first-child::before{left:50%}#rail a:last-child::before{right:50%}
+#rail a::after{content:"";box-sizing:border-box;position:absolute;top:12px;left:calc(50% - 6.5px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+#rail .done::before{background:var(--key)}#rail .done::after{background:var(--key);border-color:var(--key)}#rail a.done{color:var(--ink)}
+#rail .on::before{background:linear-gradient(90deg,var(--key) 50%,var(--line) 50%)}#rail a.on:first-child::before{background:var(--line)}#rail a.on:last-child::before{background:var(--key)}
+#rail .on::after{top:8px;left:calc(50% - 10.5px);width:21px;height:21px;border:5px solid var(--key);background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+#rail a.on{color:var(--key);-webkit-text-stroke:.45px currentColor}#rail a:hover{color:var(--ink)}#rail a:hover::after{border-color:var(--key)}#rail a:focus-visible{outline-offset:-3px}
+nav button{flex:none;width:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--key);font-size:28px;line-height:1;cursor:pointer}nav button:disabled{opacity:.25;cursor:default}
+@media(pointer:coarse),(max-width:700px){nav button{display:none}}
+@media(prefers-reduced-motion:no-preference){#rail a::before,#rail a::after{transition:background .25s,border-color .25s}}
+svg{display:block;width:100%;height:auto}svg text{font:600 15px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}
+.tool{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:6px}
+label{display:block;font-size:16px}.r{display:flex;justify-content:space-between;gap:12px}.r output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:0 0 6px;accent-color:var(--key)}
+select,textarea,input[type=text]{font:16px Barlow,"Segoe UI",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:4px 0 12px}
+textarea{min-height:96px}
+button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border:1px solid var(--key);background:transparent;color:var(--key);border-radius:4px;cursor:pointer}
+button.main{background:var(--key);color:var(--keyink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--res);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:var(--key)}
+.num{font-size:clamp(46px,7vw,72px);line-height:1}
+.bar{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);margin:30px 0 10px}
+header .bar{background:#062229}
+.bar i{display:block;height:100%;background:var(--res);max-width:100%}.bar em{position:absolute;top:-24px;bottom:-5px;border-left:3px solid currentColor;padding-left:5px;font:600 14px/18px Barlow,sans-serif;white-space:nowrap}
+.bar em.l{border-left:0;border-right:3px solid;padding:0 5px 0 0;transform:translateX(-100%)}
+.verdict{font-weight:600}
+.src{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:600;padding-right:18px}dt span{display:block;font-weight:400;color:var(--soft);font-size:15px}dd{max-width:none}
+ol,ul{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:8px;max-width:66ch}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px}.when div{border-top:8px solid var(--line);padding:12px 12px 0 0}.when .on{border-color:var(--res)}.when b{display:block;font-size:20px}
+.cond{list-style:none;padding:0}.cond li{padding-left:92px;position:relative}.cond li::before{content:attr(data-s);position:absolute;left:0;font-weight:600}
+.cond li.no,.no{color:var(--res)}
+.q{border-top:1px solid var(--line);padding:22px 0;max-width:860px!important;margin:0!important}
+.q p{font-weight:600}.q .ans{display:grid;gap:8px}.q .ans button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);background:var(--bg)}
+.q .ans button.ok{border:3px solid var(--key);font-weight:600}.q .ans button.bad{text-decoration:line-through;color:var(--soft)}
+.q .fb{margin-top:12px}.q .fb p{font-weight:400}
+.next{border-top:3px solid var(--key);padding-top:14px;margin-top:32px!important;font-size:19px;max-width:none}.next a{font-weight:600}
+details{border:1px solid var(--line);border-radius:4px;margin:20px 0}summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:44px}details p{padding:0 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cards details{margin:0}.k{color:var(--res)}
+.logic{padding-left:18px;font-style:normal;color:var(--soft)}.logic b{color:var(--ink)}
+.chain{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:20px 0}.chain li{position:relative;background:var(--panel);padding:16px;margin:0;border-top:8px solid var(--res)}.chain li:nth-child(2){border-top-color:var(--water)}.chain li:nth-child(3){border-top-color:var(--key)}.chain b{display:block;font-size:19px}.chain li+li::before{content:"→";position:absolute;left:-22px;top:18px;font-weight:600}
+.pts{float:right;margin-left:12px;font-weight:600;color:var(--key)}
+a{color:var(--key)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.chain li+li::before{content:"↓";left:16px;top:-34px}.cond li{padding-left:0}.cond li::before{position:static;display:block}}
+#wash text{font-size:18px}#wash .w{font:600 32px BarlowC,"Arial Narrow",sans-serif}#wash .fl{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 15;stroke-linecap:round}#wash .rg{fill:none;stroke:var(--hi);stroke-width:5}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#wash .lq{transition:stroke-dashoffset 1.4s ease-in-out,transform 1.2s ease-in-out}#wash .fl{animation:fl .7s linear infinite}#wash .rg{animation:rg 1.2s ease-in-out infinite alternate}}
+@keyframes fl{to{stroke-dashoffset:-18}}@keyframes rg{to{stroke-width:2}}
+.row{grid-template-columns:9em minmax(0,1fr)}.row dt,.row dd{padding:8px 0!important;border-bottom:1px solid var(--line)!important}.gates{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 18px!important}
+.gates li{margin:0;border-top:8px solid var(--line);padding:12px 8px 0 0;max-width:none}.gates b{display:block}.gates span{display:block;font:600 24px/1.2 BarlowC,"Arial Narrow",sans-serif;margin:6px 0}.gates small{color:var(--soft);font-size:15px}
+.gates .on{border-color:var(--res)}.gates .on span{color:var(--res)}.gates .off{opacity:.55}.gates .off span{font-size:18px}
+.kb{margin:6px 0 18px}.kb div{display:grid;grid-template-columns:5em 1fr 3em;gap:10px;align-items:center;min-height:30px}.kb i{display:block;height:16px;background:var(--line)}.kb em{font-style:normal;text-align:right}.kb .on{font-weight:600}.kb .on i{background:var(--water)}
+sup{line-height:0}[hidden]{display:none!important}dl+p,.two+p,.tool+p{margin-top:18px}
+@media(max-width:820px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#wash .jet{animation:jet 1.6s ease-in-out infinite alternate;transform-origin:150px 226px}#wash .lq{transition:transform 1.2s ease-in-out}#lv .fl{stroke-dasharray:3 13;animation:fl .7s linear infinite}#wash #zwl{transition:opacity 1.2s}}
+@keyframes jet{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.gates .good{border-color:var(--key)}.gates .good span{color:var(--key)}#wash #zp{transition:none}
+.tw{overflow-x:auto;margin:14px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-weight:600}
+.leg{margin-top:12px;font-size:16px}.leg li{margin-bottom:4px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.docs button{min-height:64px;border-width:1px 1px 1px 8px}.page{border-left:8px solid var(--key);padding:10px 16px;margin:12px 0 16px;background:var(--panel)}
+#gorev .tool .q{max-width:none!important}#gm{margin-top:14px}
+@media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.docs button{padding:9px 10px}}
+.lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}.lets button{display:flex;gap:10px;align-items:center;text-align:left;font-weight:400;line-height:1.25;padding:6px 10px}.lets b{font:600 26px/1 BarlowC,"Arial Narrow",sans-serif;flex:none;width:18px}.lets button[aria-pressed=true]{background:var(--key);color:var(--keyink)}
+.lets.small{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.lets.small button{justify-content:center;font-weight:600;font-size:19px}
+.log{background:var(--bg);color:var(--ink)}.tw .log th,.tw .log td{padding:8px 12px;border:1px solid var(--line)}.log th{font-size:15px}.log td:last-child{width:70%}.log td b,.log td small{display:block}.log small{color:var(--soft);font-size:15px}
+.wh{margin:-6px 0 14px;font-size:16px;min-height:1.4em}#gemi{max-width:560px;margin:0 auto}
+@media(max-width:560px){.lets{grid-template-columns:repeat(2,minmax(0,1fr))}.lets.small{grid-template-columns:repeat(6,minmax(0,1fr))}.lets.small button{padding:6px 0}.tw .log th,.tw .log td{padding:7px 8px}}
+@media(prefers-reduced-motion:no-preference){#gemi .fl{animation:fl .7s linear infinite}}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:22px auto 0!important}.tabs button{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;color:var(--ink);background:transparent;font-weight:400}.tabs button[aria-selected=true]{background:var(--key);border-color:var(--key);color:var(--keyink);font-weight:600}
+.xp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:28px;border-top:4px solid var(--key);padding-top:20px;align-items:start}.xs{display:grid;gap:8px}.xs button{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);line-height:1.3}.xs small{display:block;color:var(--soft);font-size:15px}.xs button[aria-pressed=true]{border:3px solid var(--key);font-weight:600}.xs button[aria-pressed=true] small{font-weight:400}.log .sg td{color:var(--soft);font-size:15px}
+@media(max-width:820px){.xp{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{border-radius:4px;border-bottom:1px solid var(--line)}#xh{scroll-margin-top:80px}}
+#gemi .fl,#wash .fl{stroke:var(--hi);stroke-width:6;stroke-dasharray:12 6;stroke-linecap:butt}
+#gk-m{margin-top:14px}#gorev .ans button.ok{opacity:1;color:var(--ink)}#gorev .tool+.src{margin-top:18px}
+#plan1,#fr-s{max-width:560px;margin:0 auto}.kyg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;align-items:end}#tk button span{overflow-wrap:anywhere}#gt-s{max-width:760px;margin:12px auto 0}#gt .two,#gt{align-items:start}#pe-i{max-width:12em;display:block}#xa{margin-top:16px}#ky-o{border-top:3px solid var(--key);padding-top:14px;margin-top:10px}
+@media(max-width:560px){.kyg{grid-template-columns:minmax(0,1fr)}}
+.rs{--kr:light-dark(#c62828,#ff7b70);--ys:light-dark(#1b7f3b,#6fd08a);max-width:560px}.rc{--kr:light-dark(#b71c1c,#ff8a80);--ys:light-dark(#176b32,#6fd08a);margin:6px 0 14px}#is-s{--kr:light-dark(#c62828,#ff7b70);--ys:light-dark(#1b7f3b,#6fd08a);max-width:560px;margin:0 auto}
+.ev{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#1f8ba0,#0b4a58);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0d5c6c,0 4px 10px #0006}.ev svg{width:28px;height:28px;margin-top:-1px}a:hover>.ev{background:linear-gradient(160deg,#28a3bb,#0d5c6c)}a:active>.ev{transform:scale(.93)}@media(prefers-reduced-motion:no-preference){.ev{transition:transform .15s}}.eve{flex:none;display:grid;place-items:center;width:66px}.evb{display:inline-flex;align-items:center;gap:13px;padding:4px 6px 4px 4px;color:inherit;font-size:16px;font-weight:600;text-decoration:none;border-radius:99px}.evb .ev{width:52px;height:52px}.evb svg{width:32px;height:32px}.eve:focus-visible{outline-offset:-3px}.evp{margin:0 auto 14px!important;max-width:1180px!important}
+.bul{background:light-dark(#ffe3a6,#5a4300);box-shadow:-8px 0 0 light-dark(#ffe3a6,#5a4300),8px 0 0 light-dark(#ffe3a6,#5a4300);border-radius:2px;scroll-margin-top:100px}
+:root{--ok:light-dark(#1b7f3b,#6fd08a);--no:light-dark(#c62828,#ff7b70)}
+.gk{--kr:light-dark(#c62828,#ff7b70);--ys:light-dark(#1b7f3b,#6fd08a);max-width:580px;margin:0 auto}#rail{--x:0}.yk{color:var(--ok);font-weight:600}.no{font-weight:600}td.no{color:var(--no)}
+#dfk,#blk,#zmk,#slk,#ydk{align-items:start}#hys text{font-weight:600}header .btns button:not(.main){color:#fff;border-color:#7fd0dd}
+@media(prefers-reduced-motion:no-preference){.gn{transition:transform .5s}}@media(max-width:560px){#olay{gap:8px}#olay span{font-size:22px}}
+.tool button[data-bl][aria-pressed=true],.tool button[data-zp][aria-pressed=true],.tool button[data-zt][aria-pressed=true]{background:var(--key);color:var(--keyink)}
+.tool button[data-hg][aria-pressed=true]{background:var(--key);color:var(--keyink)}#gzk,#krk,#ylk{align-items:start}#kr-l td{padding:6px 12px 6px 0}
+/*buton*/button{min-height:46px;padding:9px 20px;border-width:1.5px;border-radius:24px}button:not(:disabled):hover{background-color:light-dark(#0d5c6c14,#7fd0dd1f)}button:not(:disabled):active{transform:scale(.98)}nav button:not(:disabled):hover{background:none}button.main,.lets button[aria-pressed=true],.tabs button[aria-selected=true]{background:linear-gradient(170deg,#17788b,#0b4a58);border-color:#0000;background-origin:border-box;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #0004}button.main:not(:disabled):hover{background:linear-gradient(170deg,#1c869b,#0d5c6c);background-origin:border-box}select{appearance:none;-webkit-appearance:none;min-height:50px;padding:8px 54px 8px 20px;border:1.5px solid light-dark(#6f979e,#4f7a83);border-radius:25px;font-weight:600;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2317788b'/%3E%3Cpath d='M10 13.500l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/32px,var(--bg);box-shadow:0 2px 6px #0002}select:hover{border-color:var(--key)}textarea,input[type=text]{border-radius:16px;padding:10px 16px}.q .ans button,.docs button,.xs button,.ans button{border-radius:16px;padding:11px 18px}.docs button{border-width:1.5px;padding:10px 16px}.lets button{border-radius:23px;padding:6px 16px}.lets.small button{padding:6px 0}.tabs{gap:8px;margin-bottom:16px!important}.tabs button{border:1.5px solid var(--line);border-radius:23px}details{border-radius:16px}.tool{border-radius:20px}@media(max-width:560px){.lets button{padding:6px 12px}.lets.small button{padding:6px 0}.docs button{padding:9px 12px}}@media(prefers-reduced-motion:no-preference){button{transition:transform .12s}}
+</style><style>.knu{display:inline-block;margin:0 0 10px;padding:5px 16px;border-radius:999px;border:2px solid var(--res);font-weight:600;font-size:16px}.etk{border-left:5px solid var(--res);padding-left:14px}</style>
+</head><body>
+
+<header>
+<p class="evp"><a class="evb" href="index.html"><i class="ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 3.6a1.7 1.7 0 0 1 2.2 0l7.6 6.5c.9.8.4 2.2-.8 2.2H19v5.9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.900h-.9c-1.200 0-1.700-1.400-.8-2.200z" fill="#fff"/><path d="M10 20.200v-4.400a2 2 0 0 1 4 0v4.400z" fill="#ff5400"/></svg></i>Ana sayfa</a></p>
+<p class="where">Hafta 9: Stabilite ve loading computer &nbsp;/&nbsp; Angle of loll ve stabilite kriterleri &nbsp;/&nbsp; Bölüm 3/6</p>
+<div class="two">
+<div><h1>Gemi neden yatar ve öyle kalır?</h1>
+<p>Rüzgâr yok, dalga yok, yük iki tarafta eşit. Yine de gemi bir yana yatık duruyor. Yanlış tarafa su alırsan bir anda öbür yana savrulur. Ne oldu ve ne yapmalısın?</p>
+<p>GM'i yavaşça eksiye indir ve gemiyi izle. Sonra rüzgârı estir.</p>
+<p id="due" class="verdict" hidden></p>
+<label for="hg"><span class="r"><span>GM</span><output id="hgo"></output></span></label><input type="range" id="hg" min="-0.3" max="1" step="0.05" value="0.8">
+<label for="hy"><span class="r"><span>Gemiyi elinle yatır</span><output id="hyo"></output></span></label><input type="range" id="hy" min="-20" max="20" step="0.5" value="0">
+<div class="btns"><button data-hg="0.8">GM yeterli</button><button data-hg="-0.15">GM eksi</button><button id="hy-r">Rüzgâr essin</button></div>
+<p id="hyt" class="verdict" aria-live="polite" style="font-size:20px"></p></div>
+<div><svg id="hys" class="gk" viewBox="0 0 480 330" role="img"></svg>
+<p class="src" style="color:#a5babf">Gemiye kıçtan bakıyorsun: sağ taraf sancak, sol taraf iskele. <b>G</b> geminin ağırlık merkezi, <b>M</b> metasantr: suyun kaldırma kuvvetinin geminin orta çizgisini kestiği nokta. Aradaki renkli çizgi <b>GM</b>'dir. Uzaklıklar görünsün diye büyütüldü, hareketin hızı temsilîdir.</p></div>
+</div>
+</header>
+<nav aria-label="Bölüm içi"><a class="eve" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><i class="ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 3.6a1.7 1.7 0 0 1 2.2 0l7.6 6.5c.9.8.4 2.2-.8 2.2H19v5.9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.900h-.9c-1.200 0-1.700-1.400-.8-2.200z" fill="#fff"/><path d="M10 20.200v-4.400a2 2 0 0 1 4 0v4.400z" fill="#ff5400"/></svg></i></a><button id="nl" aria-label="Önceki konuları göster">‹</button><div id="rail"><a href="#loll">Neden yatık kalır?</a><a href="#ayirt">List mi, loll mu?</a><a href="#yanlis">Yanlış taraf</a><a href="#sira">Nasıl düzeltirim?</a><a href="#gz">GZ eğrisi</a><a href="#kriter">Sınırlar</a><a href="#ekran">Kalkabilir miyim?</a><a href="#gorev">Görev: yatan gemi</a><a href="#kalan">Sana kalan</a><a href="#sorular">Sorular</a><a href="#ozet">Hızlı tekrar</a><a href="#terimler">Sözlük</a><a href="#kayit">Kayıt ve kaynak</a></div><button id="nr" aria-label="Sonraki konuları göster">›</button></nav>
+
+<section id="loll">
+<h2>Gemi neden yatar ve öyle kalır?</h2>
+<div class="page" id="hatirla"><p id="a-52d8e" style="margin:0"><b>Önceki iki bölümden:</b> <b>G</b>, geminin ağırlık merkezidir. <b>M</b> (metasantr), gemi biraz yatınca suyun kaldırma kuvvetinin gemi orta çizgisini kestiği noktadır. <b>GM</b> ikisinin arasıdır (m). <b>Serbest yüzey</b>, yarım tanktaki sıvının açık yüzeyidir ve GM'i düşürür. Ayrıntısı: <a href="h9b1.html#gm">GM</a>, <a href="h9b2.html#neden">serbest yüzey</a>.</p></div>
+<p id="a-27187"><b>Aklında kalem gibi kalsın:</b> Kalemi ucunun üstünde dik tutup bırak. Dik duramaz, bir yana düşer. Hangi yana düşeceğini en küçük titreme belirler. G'si M'nin üstüne çıkmış gemi de böyledir: dik duramaz.</p>
+<p id="a-2bb99">Ama gemi çoğu zaman kalem gibi yere kadar düşmez. Bir açıda durur. <b>GM'i eksi olan geminin kendiliğinden yatıp durduğu bu açıya angle of loll</b> denir. Kısaca loll diyeceğiz.</p>
+<h3 id="uc-durum">GM'in üç hâli</h3>
+<div class="tw"><table><thead><tr><th>GM</th><th>G nerede?</th><th>Gemi ne yapar?</th></tr></thead><tbody>
+<tr id="gm-arti"><td><b>Artı</b></td><td>M'nin altında</td><td class="yk">Yatırıp bırakınca doğrulur</td></tr>
+<tr id="gm-sifir"><td><b>Sıfır</b></td><td>M ile aynı yerde</td><td class="no">Çok ağır döner, küçük bir ağırlık bile yatırır</td></tr>
+<tr id="gm-eksi"><td><b>Eksi</b></td><td>M'nin üstünde</td><td class="no">Dik duramaz, loll açısına yatar</td></tr></tbody></table></div>
+<h3 id="neden-durur">Devrilmeden neden durur?</h3>
+<ol><li id="a-032f1">Gemi yattıkça suyun kestiği alan genişler. Sudaki gövde geniş ayak basan bir insan gibi daha sağlam durur.</li><li id="a-405ac">Alan genişledikçe <b>M yükselir</b>. Yukarıdaki çizimde bunu görebilirsin.</li><li id="a-f07b9">M, G'ye yetiştiği açıda yatıran etki biter. Gemi orada kalır.</li></ol>
+<p id="a-4a001">GM ne kadar eksiyse gemi o kadar çok yatar. Çizimdeki temsilî gemide −0,05 m ile gemi 8 derece, −0,30 m ile 19 derece yatar.</p>
+<p id="a-91ddd"><b>Durmak emniyette olmak değildir.</b> Gemi sancakta durduğu açının aynısında iskelede de durabilir. Rüzgâr, dalga veya kayan bir ağırlık onu bir yandan öbürüne sert biçimde savurabilir. Yeterli destek kalmamışsa gemi durmaz, devrilir.</p>
+<h3 id="tankerde-ne-zaman">Tankerde ne zaman olur?</h3>
+<ul><li id="a-1d369"><b>Tahliyede</b> double bottom (çift dip) ballast tankları dolarken: altta yarım ballast, üstte yarım yük tankı vardır.</li><li id="a-050e4"><b>Yüklemede</b> double bottom ballast tankları boşalırken: alttaki ağırlık gider, yük tankları da yarımdır.</li><li id="a-78edf"><b>Bazı yük tankları tamamlandıktan sonra</b> double bottom boşaltılırken: G yukarıda kalır. Gemi yatınca dolu tanktan yük de taşabilir.</li></ul>
+<p id="a-b590a">Tehlike en çok, <b>orta perdesi olmayan geniş yük tankı</b> ile <b>U tank</b> (iki bordayı ve çift dibi tek parça saran ballast tankı) bir arada olduğunda büyür.</p>
+<details id="a-d8ea3"><summary>Önce sen düşün: GM −0,10 m. Gemi dümdüz duruyor. Bu mümkün mü?</summary><p>Bir an için evet, ucunun üstünde duran kalem gibi. En küçük itme onu bir yana yatırır. Bu yüzden "gemi dik duruyor, demek ki GM iyi" diye düşünme; GM'i hesaptan oku.</p></details>
+<p class="next">Gemi yatık duruyor. <a href="#ayirt">Peki bu loll mu, yoksa bir tarafta fazla ağırlık mı var?</a></p>
+</section>
+
+<section id="ayirt">
+<h2>List mi, loll mu?</h2>
+<p id="a-8fa05">İkisi de dışarıdan aynı görünür: gemi yatıktır. Çareleri ise birbirine terstir. Bu yüzden suya dokunmadan önce hangisi olduğunu bilmelisin.</p>
+<ul><li id="a-c9daa"><b>List:</b> geminin bir tarafında fazla ağırlık vardır. Gemi dengededir ama ortada değildir.</li><li id="a-413e3"><b>Loll:</b> ağırlık iki tarafta eşit olabilir. Sorun ağırlığın <b>fazla yukarıda</b> olması veya yarım tankların GM'i bitirmesidir.</li></ul>
+<div class="page"><svg id="iki-s" class="gk" style="max-width:760px" viewBox="0 0 640 300" role="img" aria-label="Solda list: G, M'nin altında ama sancağa kaymış. Sağda loll: G orta çizgide ama gemi dikkenki M'nin üstünde."></svg>
+<ol class="leg"><li id="a-35776"><b>Fazla ağırlık:</b> sancaktaki tank daha dolu. G yana kaymış, ama hâlâ M'nin altında.</li><li id="a-ba81c"><b>Eksik ağırlık:</b> iskeledeki tank daha boş. Çaresi buraya ağırlık almaktır.</li><li id="a-66632"><b>Yarım tank:</b> sağdaki gemide iki taraf eşit. G orta çizgide, ama M'nin üstünde.</li></ol>
+<p class="src" style="margin:0">İki gemiye de kıçtan bakıyorsun. M, geminin dik durduğu andaki yeriyle çizildi. Ölçüler görünsün diye büyütüldü.</p></div>
+<div class="tw"><table><thead><tr><th></th><th>List</th><th>Loll</th></tr></thead><tbody>
+<tr id="ay-neden"><td><b>Nedeni</b></td><td>Bir tarafta fazla ağırlık</td><td>G fazla yukarıda veya çok serbest yüzey</td></tr>
+<tr id="ay-gm"><td><b>GM</b></td><td>Artı</td><td class="no">Eksi</td></tr>
+<tr id="ay-taraf"><td><b>Yattığı taraf</b></td><td>Hep aynı taraf</td><td class="no">Öbür tarafa da geçebilir</td></tr>
+<tr id="ay-tank"><td><b>Tank ölçüleri</b></td><td>Sancak ile iskele farklı</td><td>Eşit olabilir, yarım tank çoktur</td></tr>
+<tr id="ay-care"><td><b>Çaresi</b></td><td>Ağırlığı eşitle: yüksek tarafa al veya ortaya taşı</td><td class="yk">Önce G'yi indir: alçak taraftan başla</td></tr></tbody></table></div>
+<h3 id="uc-soru">Üç soruyla ayır</h3>
+<ol><li id="a-b89db"><b>GM kaç?</b> Loading computer'a (geminin onaylı yük ve stabilite programı) tankların <b>şu anki gerçek</b> ölçülerini gir. GM eksi veya sıfıra çok yakınsa loll düşün.</li><li id="a-3580d"><b>İki taraf eşit mi?</b> Sancak ve iskele ağırlıkları eşitse gemiyi yatıran şey yan ağırlık değildir.</li><li id="a-18caf"><b>Taraf değiştirdi mi?</b> Gemi bir sancağa bir iskeleye yatıyorsa bu loll'dur.</li></ol>
+<p id="a-1e9a0" class="why"><b>Mantığı:</b> İkisi birlikte de olabilir: GM eksiyken bir tarafta biraz fazla ağırlık bulunabilir. Emin değilsen loll varmış gibi davran. List'e loll gibi davranmak gemiyi biraz daha yatırır; loll'a list gibi davranmak ise onu öbür yana savurur.</p>
+<h3 id="ayirt-dene">Sen ayır</h3>
+<div class="tool" id="tm"><p class="src" id="tm-n"></p><p class="verdict" id="tm-t" style="font-size:22px"></p><div class="btns"><button data-tm="0">List</button><button data-tm="1">Loll</button><button id="tm-x" class="main" hidden>Sıradaki</button></div><p id="tm-o" aria-live="polite"></p></div>
+<p class="next">Loll olduğunu anladın. <a href="#yanlis">İçinden gelen ilk hareket, yüksek tarafa su almak. Neden yanlış?</a></p>
+</section>
+
+<section id="yanlis">
+<h2>Yüksek tarafa su alırsam ne olur?</h2>
+<p id="a-0fdb6">Gemi sancağa yatmış. İskele yukarıda. "İskeleye su alayım, gemi düzelsin" dersin. List olsaydı doğruydu. Loll'da ise gemiyi öbür yana savurur. Önce <b>yanlış sırayı</b>, sonra <b>doğru sırayı</b> oynat.</p>
+<div class="two" id="ylk"><div><svg id="yl-s" class="gk" viewBox="0 0 480 350" role="img"></svg></div>
+<div class="tool"><div class="btns"><button data-yl="1">Önce yüksek taraf</button><button data-yl="2">Önce alçak taraf</button><button data-yl="0">Başa al</button></div><div class="num" id="yl-a"></div><p class="verdict" id="yl-v" aria-live="polite" style="font-size:20px"></p><p id="yl-x" style="margin:0"></p></div></div>
+<ol class="leg"><li id="a-01cf3"><b>Alçak taraftaki double bottom tankı:</b> sancakta. Başta yarım.</li><li id="a-20c8b"><b>Yüksek taraftaki double bottom tankı:</b> iskelede. Başta yarım.</li></ol>
+<p class="src">Kıçtan bakıyorsun. Temsilî gemi: 15.000 t, GM −0,15 m, iki tank da %30 dolu. Açılar ağırlıklardan hesaplandı, zaman hızlandırıldı.</p>
+<h3 id="neden-savrulur">Gemi neden savrulur?</h3>
+<p id="a-e2fc8">Loll'daki gemi iki çukurun arasındaki tepeciğin bir yanında duran topa benzer. Yüksek tarafa alınan az miktarda su topu tepeciğin öbür yanına geçirir. Top durmaz, <b>karşı çukura hızla yuvarlanır</b>. Örnekteki gemi, tankın dolmasını beklemeden, ilk yaklaşık 35 tonda döner.</p>
+<h3 id="alcak-daha-yatar">Alçak tarafa alınca gemi daha çok yatıyor. Bu normal mi?</h3>
+<p id="a-ec51d">Evet. İlk anda gemi biraz daha yatar, çünkü ağırlık o tarafa ekleniyor. Ama bu ağırlık <b>dipte</b> olduğu için G'yi indirir ve dolan tankın serbest yüzeyi biter. GM artıya geçince yüksek tarafı doldurursun, gemi yavaşça doğrulur. Bu yüzden önceden hesapla: ne kadar yatacağını bilmeden başlama.</p>
+<h3 id="halat">Halatla çekip düzeltsem?</h3>
+<p id="a-c3ea6"><b>Hayır.</b> List'i halatların gerginliğiyle düzeltmeye çalışmak da gemiyi birden öbür yana savurabilir. Halatları çok boş bırakmak da yanlıştır. Halat, geminin GM'ini değiştirmez.</p>
+<p class="next">Yanlış hareketi biliyorsun. <a href="#sira">Doğru iş hangi sırayla yapılır?</a></p>
+</section>
+
+<section id="sira">
+<h2>Loll'u hangi sırayla düzeltirim?</h2>
+<p id="a-a2bcc"><b>Aklında merdivendeki insan gibi kalsın:</b> Merdiven sallanınca zıplamazsın. Önce durursun, sonra bir basamak aşağı inersin. Gemide de önce işi durdur, sonra ağırlığı aşağı indir.</p>
+<div class="two" id="adim"><div><svg id="wash" viewBox="0 0 480 372" role="img" aria-label="Loll'a müdahalenin altı durağı"></svg></div>
+<div class="tool"><p class="src" id="un"></p><h3 id="ut" style="margin-top:0"></h3><p id="ux"></p><p class="logic" id="uw"></p><div class="btns"><button id="ub">Geri</button><button id="uf" class="main">Sonraki adım</button></div><div class="btns" id="uo"></div><p id="um" aria-live="polite"></p><button id="up">Sırayı ezberden yap</button></div></div>
+<p class="src">Altı durak, kılavuzlardaki müdahalenin bizim yaptığımız özetidir. Geminin stability booklet'ı (onaylı stabilite kitabı) ve şirketinin acil durum usulü geçerlidir.</p>
+<h3 id="baska-yol">GM'i başka nasıl geri kazanırım?</h3>
+<ul><li id="a-0ea89"><b>Ağırlığı aşağı indir:</b> üstteki tanktan alttaki tanka aktar. Hesabını önce yap.</li><li id="a-af112"><b>Aşağıya ağırlık ekle:</b> alçak taraftan başla.</li><li id="a-9354e"><b>Yukarıdaki ağırlığı çıkar:</b> yüksek taraftan başla.</li><li id="a-3fe94"><b>Serbest yüzeyi azalt:</b> yarım tankı doldur veya boşalt.</li></ul>
+<p id="a-b4795" class="why"><b>Mantığı:</b> Hepsinde ortak kural aynıdır: gemi, düzelene kadar <b>yattığı tarafta kalsın</b>. Alçak tarafa eklemek ve yüksek taraftan çıkarmak gemiyi o tarafta tutar.</p>
+<h3 id="bos-tank">Yarım tanklar yetmedi, boş tankı doldurayım mı?</h3>
+<p id="a-33a19">Doldurabilirsin, ama bil: boş tank dolmaya başlayınca yeni bir serbest yüzey açılır ve stabilite <b>önce biraz daha düşer</b>. Tank doldukça dipteki ağırlık bunu geri alır. Bu yüzden önce yarım tankları bitir, boş tankı sonra düşün.</p>
+<p class="next">Gemi doğruldu. <a href="#gz">Peki GM artı diye gemi her açıda güçlü müdür?</a></p>
+</section>
+
+<section id="gz">
+<h2>GZ eğrisi bana ne söyler?</h2>
+<p id="a-a5f0c">GM, geminin <b>ilk birkaç derecedeki</b> gücünü anlatır. Denizde gemi 20–30 derece yatabilir. Orada GM artık yetmez; <b>GZ</b>'ye bakarsın.</p>
+<p id="a-1fd4d"><b>GZ</b> (righting lever, doğrultma kolu): aşağı çeken ağırlık ile yukarı iten suyun kaldırma kuvveti arasındaki <b>yatay uzaklıktır</b> (m). Kapı koluna benzer: kol ne kadar uzunsa çevirmek o kadar kolaydır. GZ ne kadar uzunsa gemi o kadar güçlü doğrulur.</p>
+<p id="a-9b2b0">Her yatma açısı için GZ'yi hesaplayıp noktaları birleştirirsen <b>GZ eğrisi</b> çıkar. Gemiyi yatır, eğrinin nasıl çizildiğini izle. Sonra G'yi yükselt.</p>
+<div class="two" id="gzk"><div><svg id="gz-g" class="gk" viewBox="0 0 480 270" role="img"></svg><svg id="gz-s" class="gk" viewBox="0 0 480 290" role="img"></svg></div>
+<div class="tool"><label for="ga"><span class="r"><span>Yatma açısı</span><output id="gao"></output></span></label><input type="range" id="ga" min="0" max="60" step="1" value="20"><label for="gk"><span class="r"><span>G'nin omurgadan yüksekliği (KG)</span><output id="gko"></output></span></label><input type="range" id="gk" min="7.5" max="10" step="0.05" value="8.5"><div class="btns"><button data-gk="8.5">G alçak</button><button data-gk="9.5">G yüksek</button><button data-gk="9.9">G, M'nin üstünde</button></div><p class="verdict" id="gz-v" aria-live="polite" style="font-size:20px"></p><p id="gz-x" style="margin:0"></p></div></div>
+<p class="src">Üstte kıçtan geminin kesiti, altta GZ eğrisi. Temsilî gemi kutu biçimindedir: eni 24 m, yüksekliği 13,5 m, draftı (su çekimi) 9,5 m. GZ, sudaki gövdenin gerçek kesitinden hesaplandı. Üst yapılar sayılmadı.</p>
+<h3 id="egri-oku">Eğride bakacağım beş yer</h3>
+<ol><li id="a-41c52"><b>Başlangıçtaki diklik:</b> GM'i gösterir. Dik başlayan eğri, büyük GM demektir.</li><li id="a-5d923"><b>Tepe</b> (maximum GZ): geminin en güçlü olduğu an.</li><li id="a-0fcb3"><b>Tepenin açısı:</b> güç hangi yatmada en büyük? Tepe çok erken gelirse gemi büyük yatmada zayıflar.</li><li id="a-e3785"><b>Eğrinin sıfıra döndüğü yer:</b> gemi bu açıyı geçerse doğrulmaz, devrilir. Sıfır ile bu açı arasına <b>range of stability</b> (stabilite aralığı) denir.</li><li id="a-bd921"><b>Eğrinin altındaki alan:</b> gemiyi o açıya yatırmak için gereken iş (dynamic stability, dinamik stabilite). Alan büyükse dalga ve rüzgâr gemiyi zor yatırır.</li></ol>
+<h3 id="loll-egri">Loll eğride nasıl görünür?</h3>
+<p id="a-68898">KG'yi 9,90 m yap. Eğri önce <b>sıfırın altına</b> iner, sonra yukarı çıkar. Sıfırı yukarı doğru kestiği açı <b>angle of loll</b>'dur. Eksi bölgede GZ gemiyi doğrultmaz, yatırır.</p>
+<h3 id="tepe-neden">Eğri neden bir yerden sonra düşer?</h3>
+<p id="a-60358">Güverte kenarı suya girince gövde artık o tarafa genişleyemez. Destek artmaz, eğri tepeye gelip düşer. <b>Fribord</b> (freeboard, güverte ile su arasındaki yükseklik) azsa güverte erken suya girer ve tepe erken gelir. Tankerler yüklüyken fribordu az gemilerdir; bu yüzden bu konu bizim için önemlidir.</p>
+<p class="next">Eğriyi okuyabiliyorsun. <a href="#kriter">Eğri ne kadar iyi olursa kalkabilirim?</a></p>
+</section>
+
+<section id="kriter">
+<h2>Kalkmak için hangi sınırlar sağlanmalı?</h2>
+<p id="a-8cb2f">Kural, GZ eğrisinin altı yerine sınır koyar. Buna <b>intact stability</b> (sağlam gemi stabilitesi) kriterleri denir: gövdesi hasarsız geminin sağlaması gerekenler. <b>Hepsi aynı anda</b> sağlanmalıdır; biri bile tutmazsa o yükleme durumu uygun değildir.</p>
+<div class="tw"><table><thead><tr><th>Ne ölçülür?</th><th>Sınır</th><th>Ne anlama gelir?</th></tr></thead><tbody>
+<tr id="kr-gm"><td><b>İlk GM</b> (düzeltilmiş)</td><td class="yk">en az 0,15 m</td><td>Dikken ayakta duruyor mu?</td></tr>
+<tr id="kr-a30"><td><b>Alan, 0°–30°</b></td><td class="yk">en az 0,055 m·rad</td><td>Küçük yatmada dayanıyor mu?</td></tr>
+<tr id="kr-a40"><td><b>Alan, 0°–40°</b></td><td class="yk">en az 0,09 m·rad</td><td>Toplam gücü yeterli mi?</td></tr>
+<tr id="kr-a34"><td><b>Alan, 30°–40°</b></td><td class="yk">en az 0,03 m·rad</td><td>Çok yatınca da gücü kalıyor mu?</td></tr>
+<tr id="kr-gz"><td><b>GZ, 30° veya üstünde</b></td><td class="yk">en az 0,20 m</td><td>Büyük yatmada kol yeterli mi?</td></tr>
+<tr id="kr-tepe"><td><b>Tepenin açısı</b></td><td class="yk">en az 25°</td><td>Güç çok erken bitmiyor mu?</td></tr></tbody></table></div>
+<p id="mrad"><b>m·rad ne demek?</b> Eğrinin altındaki alan, kolun boyu (metre) ile açının (radyan) çarpımıdır. <b>Radyan</b> (rad) açının başka bir birimidir: 1 rad = 57,3 derece. Örneğin GZ 30 derece boyunca hep 0,20 m olsaydı alan 0,20 × 30 ÷ 57,3 = <b>0,105 m·rad</b> olurdu.</p>
+<p id="downflooding"><b>40° yerine daha küçük bir açı kullanılabilir.</b> Gemi yatınca, su geçirmez biçimde kapatılamayan bir açıklık suya girebilir. O açıya <b>downflooding angle</b> (suyun içeri girmeye başladığı açı) denir. Bu açı 40 dereceden küçükse alanlar 40'a kadar değil, <b>o açıya kadar</b> hesaplanır.</p>
+<h3 id="kriter-dene">Sınırları kendin kır</h3>
+<p id="a-468ed">G'yi yükselt veya gemiyi daha derine yükle. Hangi satır önce kırmızı oluyor? <b>GM uygunken bile başka satırların kırıldığını</b> gör.</p>
+<div class="two" id="krk"><div><svg id="kr-s" class="gk" viewBox="0 0 480 300" role="img"></svg><div id="kr-l"></div></div>
+<div class="tool"><label for="kk"><span class="r"><span>KG, G'nin yüksekliği</span><output id="kko"></output></span></label><input type="range" id="kk" min="7.5" max="10" step="0.05" value="8.5"><label for="kt"><span class="r"><span>Draft</span><output id="kto"></output></span></label><input type="range" id="kt" min="7" max="11" step="0.1" value="9.5"><div class="btns"><button data-kr="8.5,9.5">Uygun</button><button data-kr="9.1,9.5">G biraz yüksek</button><button data-kr="9.6,9.5">G çok yüksek</button><button data-kr="8.6,10.8">Fribord az</button></div><p class="verdict" id="kr-v" aria-live="polite" style="font-size:20px"></p><p id="kr-x" style="margin:0"></p></div></div>
+<p class="src">Aynı kutu biçimli temsilî gemi. Koyu alan 0°–30°, açık alan 30°–40° arasıdır. Senin geminin sayıları başkadır.</p>
+<h3 id="hava-kriteri">Bir sınır daha: rüzgâr ve yalpa</h3>
+<p id="a-8451c"><b>Weather criterion</b> (hava kriteri) şunu sorar: gemi bordadan sürekli rüzgâr yerken dalgayla yalpalasa (yana sallansa) ve tam o anda sert bir bora gelse yine doğrulur mu?</p>
+<ul><li id="a-7837c">Sürekli rüzgârın yatırdığı açı <b>en çok 16°</b> olmalıdır. Güverte kenarının suya girdiği açının %80'i daha küçükse sınır odur.</li><li id="a-174a6">Geminin boranın verdiği enerjiyi karşılayacak kadar alanı kalmış olmalıdır.</li></ul>
+<p id="a-6c99d">Bunu elle hesaplamazsın. Loading computer sonucu "uygun" veya "uygun değil" diye verir. Sınav hesabı Hafta 13'ün konusu.</p>
+<h3 id="kural-kime">Bu sınırlar hangi gemiye?</h3>
+<ul><li id="a-61f03"><b>24 m ve daha uzun, 1 Temmuz 2010 ve sonrasında inşa edilen</b> gemiler için zorunludur.</li><li id="a-0f23a">Petrol yükü taşıyan <b>5.000 DWT ve üstü</b> tankerde ayrıca <b>limanda, yük ve ballast aktarımının her aşamasında</b> düzeltilmiş GM en az 0,15 m olmalıdır. DWT (deadweight), gemiye konulabilen toplam ağırlıktır. Kural 1 Şubat 2002 ve sonrasında teslim edilen tankerler içindir.</li><li id="a-a8ff4"><b>Senin gemin için son söz booklet'tadır.</b> Booklet'taki en küçük GM çoğunlukla 0,15'ten büyüktür, çünkü diğer sınırları da sağlaması gerekir.</li></ul>
+<p id="a-391ae"><b>Sağlam stabilite tek başına yetmez.</b> Kalkışta <b>hasar stabilitesi</b> (damage stability: gemi yara alıp su alırsa ayakta kalması) de ayrıca kontrol edilir. Onu Bölüm 5'te göreceğiz.</p>
+<p class="next">Sınırları biliyorsun. <a href="#ekran">Loading computer çıktısında bunları nasıl okurum?</a></p>
+</section>
+
+<section id="ekran">
+<h2>Ekrana bakıp kalkabilir miyim?</h2>
+<p id="a-20787">Loading computer her satırda iki sayı verir: <b>gereken</b> (required) ve <b>bulunan</b> (attained). Çoğu satırda bulunan sayı gerekenden küçük olmamalıdır. Rüzgârın yatırdığı açıda ise tersidir: orada sınır <b>en çok</b>tur.</p>
+<h3 id="ornek-rapor">Çözümlü örnek</h3>
+<div class="tw"><table class="log"><thead><tr><th>Satır</th><th>Gereken</th><th>Bulunan</th><th>Sonuç</th></tr></thead><tbody>
+<tr id="or-1"><td>Düzeltilmiş GM</td><td>en az 0,15 m</td><td>0,62 m</td><td class="yk">uygun</td></tr>
+<tr id="or-2"><td>Alan 0°–30°</td><td>en az 0,055 m·rad</td><td>0,098 m·rad</td><td class="yk">uygun</td></tr>
+<tr id="or-3"><td>Alan 0°–40°</td><td>en az 0,090 m·rad</td><td>0,121 m·rad</td><td class="yk">uygun</td></tr>
+<tr id="or-4"><td>Alan 30°–40°</td><td>en az 0,030 m·rad</td><td>0,023 m·rad</td><td class="no">uygun değil</td></tr>
+<tr id="or-5"><td>GZ, 30° veya üstünde</td><td>en az 0,20 m</td><td>0,22 m</td><td class="yk">uygun</td></tr>
+<tr id="or-6"><td>Tepenin açısı</td><td>en az 25°</td><td>26°</td><td class="yk">uygun</td></tr></tbody></table></div>
+<ol><li id="a-79c2b"><b>GM'e aldanma:</b> 0,62 m, sınırın dört katı.</li><li id="a-d2c05"><b>Satır satır in:</b> dördüncü satırda 0,023, 0,030'dan küçük.</li><li id="a-40d19"><b>Karar:</b> bu durumla kalkılmaz. Gemi az yatınca güçlü, çok yatınca zayıf.</li><li id="a-20adc"><b>Çare:</b> G'yi indir (dipteki tankı tam doldur, ağır yükü alta al), yarım tank sayısını azalt, gerekiyorsa daha az yük al. Sonra yeniden hesapla.</li></ol>
+<h3 id="rapor-dene">Şimdi sen: sayılar her seferinde değişir</h3>
+<div class="tool" id="rp"><p id="rp-t">Tutmayan satıra dokun. Hepsi tutuyorsa "Hepsi uygun" de.</p><div id="rp-l" class="q" style="border:0;padding:0"></div><div class="btns"><button id="rp-h">Hepsi uygun</button><button id="rp-n" class="main" hidden>Yeni çıktı</button></div><p id="rp-o" aria-live="polite"></p></div>
+<h3 id="ekran-tuzak">Üç tuzak</h3>
+<ul><li id="a-443fd"><b>Yanlış veri:</b> ekran, sen ne girdiysen ona göre hesaplar. Ölçülen tank değerleriyle karşılaştır.</li><li id="a-d27d9"><b>Düzeltmesiz GM:</b> baktığın sayının serbest yüzey düzeltmesi yapılmış GM olduğundan emin ol.</li><li id="a-d0075"><b>Yalnızca kalkış anı:</b> yolda yakıt ve su azalır, G yükselebilir, tanklar yarım kalır. Varış durumunu da hesapla.</li></ul>
+<p class="next">Artık hem yatan gemiyi hem ekranı okuyorsun. <a href="#gorev">Bir tahliye gecesinde kararları sen ver.</a></p>
+</section>
+
+<section id="gorev">
+<h2>Görev: gemi yatmaya başladı, altı karar</h2>
+<p>Gece tahliyesindesin. Yatmanın başından ertesi günkü kalkışa kadar gemi sende. Her kararda önce <b>doğru belgeyi aç</b>, sonra <b>karar ver</b>.</p>
+<div class="tool"><p class="src" id="gk-n"></p><h3 id="gk-t" style="margin-top:0"></h3><div id="gk-s"></div>
+<p class="verdict" id="gk-q"></p><div class="docs" id="gk-d"></div>
+<div id="gk-p" class="page" hidden></div><div class="q" style="border:0;padding:0"><div class="ans" id="gk-a"></div></div><p id="gk-m" aria-live="polite"></p>
+<div class="btns"><button id="gk-x" class="main" hidden>Devam et</button><button id="gk-r">Baştan başla</button></div></div>
+<p class="src">Gemi, sınırlar ve sayılar uydurmadır.</p>
+<p class="next">Gemiyi düzelttin ve kalkışını kontrol ettin. <a href="#kalan">Bunların hangisi her gün senin işin?</a></p>
+</section>
+
+<section id="kalan">
+<h2>2. kaptan olarak sana ne kalır?</h2>
+<ul><li id="a-fee47"><b>Plan yaparken:</b> her aşamanın GM'ini hesaplamak, eksiye yaklaşan aşamayı plandan çıkarmak.</li><li id="a-73301"><b>Operasyondan önce:</b> vardiyacıya şunu söylemek: beklenmedik yatmada <b>önce dur, bana haber ver, ballast'a dokunma</b>.</li><li id="a-d4438"><b>Kumanda odasında:</b> tehlikeli yarım tank birleşimlerini ve bu durumda yapılacak işi görünür yere asmak.</li><li id="a-f0ffd"><b>Yatma olursa:</b> list mi loll mu olduğunu bulmak, düzeltme planını hesaplamak ve terminalle anlaşmak.</li><li id="a-83fda"><b>Kalkıştan önce:</b> bütün kriter satırlarını, hem kalkış hem varış durumu için okumak ve çıktıyı saklamak.</li></ul>
+<h3 id="denetci">Denetçi sorarsa ne gösteririm?</h3>
+<p id="a-f190c">Onaylı stability booklet'ı, bu seferin kalkış ve varış durumlarının loading computer çıktısını (sağlam ve hasar stabilitesi), ara aşamaları gösteren yük ve ballast planını ve kumanda odasında asılı uyarıyı. "Gemi birden yatarsa ne yaparsın?" derse sırayı söyle: dur, teşhis et, planla, alçak taraf, yüksek taraf, kontrol.</p>
+<h3 id="goster">Gemide yap ve göster</h3>
+<p id="a-1da7a">Loading computer'da <b>kopya</b> bir durum aç. Kriter sayfasını bul ve altı satırın gereken ve bulunan değerlerini yaz. Sonra double bottom tanklarını sırayla boşalt; ilk hangi satırın kırıldığını bul. Sonucu kaptana göster. Gerçek kaydı bozma.</p>
+<h3 id="not-baslik">Kendi pratik notun</h3>
+<label for="note">Kendi geminden not al: Kriter sayfası programın neresinde? Booklet'ta loll için hangi talimat var? Kumanda odasındaki uyarıda ne yazıyor?</label><textarea id="note"></textarea>
+<p class="next">Loll'u da kriterleri de gördün. <a href="#sorular">Bakalım kapalı kitapla da çıkıyor mu?</a></p>
+</section>
+<section id="sorular">
+<h2>Kontrol soruları</h2>
+<p>Şıklar kapalı gelir. Önce cevabı kafandan söyle, sonra şıkları aç. Her soru en fazla 2 puandır: ilk denemede doğru 2, ikincide 1, sonrası 0. Açık uçlu sorularda önce cevabını yaz, sonra ölçütlerle karşılaştırıp kendin işaretle.</p>
+<div class="num" id="score"></div><p id="scoret" aria-live="polite"></p>
+<div class="btns"><button id="again">Eksik kalanları yeniden sor</button></div>
+<div id="qs"></div>
+<div class="tool" id="plan" style="margin-top:24px"><h3 style="margin-top:0">Tekrar planı</h3><p id="plant" aria-live="polite"></p><div class="btns"><button id="fin" class="main">Turu bitir ve kaydet</button><button id="newr">Yeni tur başlat</button></div><p class="src" id="planh"></p></div>
+<p class="next">Soruları bitirdin mi? <a href="#ozet">Can alıcı cümleleri bir de ezberden söyle.</a></p>
+</section>
+
+<section id="ozet">
+<h2>Hızlı tekrar</h2>
+<p id="a-00930">Cevabı sesli söyle, sonra aç ve karşılaştır.</p>
+<div class="cards">
+<details id="a-e61f9"><summary>Angle of loll nedir?</summary><p><b class="k">GM'i eksi geminin kendiliğinden yatıp durduğu açı.</b></p></details>
+<details id="a-024a6"><summary>Loll'daki gemi neden bir açıda durur?</summary><p><b class="k">Yattıkça su alanı genişler, M yükselip G'ye yetişir.</b></p></details>
+<details id="a-18907"><summary>List ile loll'un nedeni nasıl ayrılır?</summary><p><b class="k">List: yanda fazla ağırlık. Loll: G fazla yukarıda veya çok serbest yüzey.</b></p></details>
+<details id="a-afca6"><summary>Gemi bir sancağa bir iskeleye yatıyor. Hangisi?</summary><p><b class="k">Loll.</b> <span class="src">List'te gemi hep aynı tarafta kalır.</span></p></details>
+<details id="a-7c79c"><summary>Beklenmedik yatmada ilk iş?</summary><p><b class="k">Yük, ballast ve yakıt işini durdurmak.</b></p></details>
+<details id="a-7ced3"><summary>Loll'da önce hangi taraftaki double bottom tankı dolar?</summary><p><b class="k">Alçak taraftaki.</b> <span class="src">Önce yarım tanklar, sonra gerekiyorsa boş tank.</span></p></details>
+<details id="a-12e15"><summary>Yukarıdan ağırlık çıkarırken hangi taraftan başlarım?</summary><p><b class="k">Yüksek taraftan.</b></p></details>
+<details id="a-e8f4b"><summary>Boş double bottom tankı dolmaya başlayınca stabilite?</summary><p><b class="k">Önce biraz daha düşer, tank doldukça yükselir.</b></p></details>
+<details id="a-95c9a"><summary>GZ nedir?</summary><p><b class="k">Ağırlık ile kaldırma kuvveti arasındaki yatay uzaklık (m).</b></p></details>
+<details id="a-441b2"><summary>Üç alan sınırı nedir?</summary><p><b class="k">0–30°: 0,055. 0–40°: 0,09. 30–40°: 0,03 m·rad.</b></p></details>
+<details id="a-34b31"><summary>GZ'nin kendisi ve tepesi için sınır?</summary><p><b class="k">30° veya üstünde en az 0,20 m. Tepe en az 25°'de.</b></p></details>
+<details id="a-1369c"><summary>Downflooding angle 35° ise alan nereye kadar hesaplanır?</summary><p><b class="k">35°'ye kadar.</b> <span class="src">40°'den küçük olduğu için.</span></p></details>
+</div>
+<h3 id="resim-tekrar">Resimden hatırla</h3>
+<p id="a-dcd72">Yanlış resme bak ve sor: <b>nesi yanlış, neye etki eder, ben ne yaparım?</b> Sonra yeşil resmi aç.</p>
+<div class="tool" id="rk"><p id="rr-k" class="knu"></p><h3 id="rr-t" style="margin-top:0"></h3><svg id="rr" class="rs" viewBox="0 0 480 190" role="img"></svg><p id="rrc" class="rc" aria-live="polite"></p><div id="rr-a"></div><div class="btns"><button id="rr-o" class="main">Yeşil resmi göster</button><button id="rr-n">Başka resim</button></div></div>
+<p class="next">Bir önceki konuya dönmek istersen: <a href="h9b2.html">Hafta 9, Bölüm 2: Serbest yüzey ve sloshing</a>. Sırada Hafta 9, Bölüm 4: SF ve BM, yani gövdeyi zorlayan kuvvetler var.</p>
+</section>
+
+<section id="terimler">
+<h2>Sözlük: bir terimi unutursan</h2>
+<dl>
+<dt id="a-573a1">Angle of loll</dt><dd>GM'i eksi olan geminin kendiliğinden yatıp durduğu açı.</dd>
+<dt id="a-2aac7">List</dt><dd>Bir taraftaki fazla ağırlık yüzünden geminin yatık durması.</dd>
+<dt id="a-551fd">G<span>Centre of gravity</span></dt><dd>Geminin ağırlık merkezi.</dd>
+<dt id="a-471be">M<span>Metacentre, metasantr</span></dt><dd>Gemi biraz yatınca kaldırma kuvvetinin gemi orta çizgisini kestiği nokta.</dd>
+<dt id="a-2be44">KG</dt><dd>G'nin omurgadan yüksekliği (m).</dd>
+<dt id="a-1f605">GZ<span>Righting lever, doğrultma kolu</span></dt><dd>Ağırlık ile kaldırma kuvveti arasındaki yatay uzaklık (m).</dd>
+<dt id="a-6405b">GZ eğrisi<span>GZ curve</span></dt><dd>Her yatma açısındaki GZ'yi gösteren çizgi.</dd>
+<dt id="a-54da5">Range of stability<span>Stabilite aralığı</span></dt><dd>GZ'nin artı olduğu açı aralığı.</dd>
+<dt id="a-3b787">Dynamic stability<span>Dinamik stabilite</span></dt><dd>Gemiyi bir açıya yatırmak için gereken iş. GZ eğrisinin altındaki alanla ölçülür.</dd>
+<dt id="a-c46f2">m·rad<span>Metre-radyan</span></dt><dd>GZ eğrisinin altındaki alanın birimi. 1 rad = 57,3 derece.</dd>
+<dt id="a-153da">Intact stability<span>Sağlam gemi stabilitesi</span></dt><dd>Gövdesi hasarsız geminin stabilitesi.</dd>
+<dt id="a-da1b5">Weather criterion<span>Hava kriteri</span></dt><dd>Bordadan rüzgâr, yalpa ve bora bir aradayken geminin dayanıp dayanmadığını ölçen sınır.</dd>
+<dt id="a-84a81">Downflooding angle</dt><dd>Su geçirmez biçimde kapatılamayan bir açıklığın suya girdiği yatma açısı.</dd>
+<dt id="a-0b7f1">Fribord<span>Freeboard</span></dt><dd>Güverte ile su arasındaki yükseklik (m).</dd>
+<dt id="a-09214">Double bottom<span>Çift dip</span></dt><dd>Geminin dibindeki iki sac arasında kalan bölüm. Tankerde çoğunlukla ballast tankıdır.</dd>
+<dt id="a-91537">Stability booklet</dt><dd>Geminin onaylı stabilite kitabı. Sınırlar ve onaylı yükleme durumları burada yazar.</dd>
+</dl></section>
+<section id="kayit">
+<h2>İlerleme yedeği ve kaynaklar</h2>
+<div class="two"><div><h3 id="a-9c574" style="margin-top:0">Yedek</h3>
+<p id="a-258ac">Cevapların ve notun yalnızca bu cihazdaki bu tarayıcıda durur. Her bölümün yedeği ayrıdır.</p>
+<label for="json">Yedek metni (JSON)</label><textarea id="json" spellcheck="false"></textarea>
+<div class="btns"><button id="mk" class="main">Yedeği hazırla ve kopyala</button><button id="dl" hidden>Dosya olarak indir</button><button id="ld">Kutudaki yedeği yükle</button></div>
+<p id="bk" aria-live="polite"></p>
+</div><div>
+<h3 id="a-a4d35" style="margin-top:0">Kaynaklar</h3>
+<p id="kaynak-oku"><b>Madde numaraları nerede?</b> Metinden çıkarıldı, aşağıdaki listede toplandı. <b>2008 IS Code Part A</b>, <b>SOLAS</b> ve <b>MARPOL</b> kuraldır. <b>ISGOTT</b> ve <b>MCA kılavuzları</b> öneri ve açıklamadır. Stability booklet senin gemini bağlar. <b>Mantığı</b>, benzetmeler ve uydurma sayılar kaynakta yazmaz; sınavda kural diye yazma.</p>
+<details id="madde-listesi"><summary>Hangi bilgi hangi maddeden?</summary>
+<p><b>Angle of loll</b></p>
+<ul><li id="a-58cc1">Loll ve list tanımları, öbür yana savrulma, devrilme tehlikesi: <span class="src">MCA Fishing Vessel Stability Guidance, tanımlar ve "Loll" başlığı. Kılavuz balıkçı gemisi içindir; fizik bütün gemilerde aynıdır</span></li><li id="a-cbb55">Tankerde yarım yük ve ballast tanklarından ani list veya loll: <span class="src">ISGOTT 12.2.2, 12.6.3</span></li><li id="a-1ff4a">Tank tamamlandıktan sonra double bottom boşaltırken yatma ve taşma: <span class="src">ISGOTT 23.7.1</span></li><li id="a-7131a">Çizimdeki duruş açıları: <span class="src">düz bordalı gövdenin geometrisinden hesaplandı: GZ = sin φ (GM + ½ BM tan² φ). φ: yatma açısı; BM: gemi dikken kaldırma merkezi ile M arası, burada 5,05 m</span></li></ul>
+<p><b>Loll'u düzeltmek</b></p>
+<ul><li id="a-9bf21">Bütün operasyonu durdurma, kol ve hortumu ayırma, planı terminalle kararlaştırma, geminin kendi stabilite bilgisini kullanma: <span class="src">ISGOTT 14.1.2.1</span></li><li id="a-97d3e">Önce alçak, sonra yüksek taraftaki yarım double bottom; boş tankın ilk etkisi; halatla düzeltmeme: <span class="src">ISGOTT 14.1.2.1. Metin kombine taşıyıcılar içindir; aynı fizik geniş tanklı tankerde de geçerlidir</span></li><li id="a-33f06">Ağırlığı indirme, alta alçak taraftan ekleme, üstten yüksek taraftan çıkarma, serbest yüzeyi azaltma: <span class="src">MCA Fishing Vessel Stability Guidance, "To correct a loll"</span></li><li id="a-251fe">Kumanda odasına asılacak uyarı: <span class="src">ISGOTT 12.2.2</span></li><li id="a-a75dd">Alçak ve yüksek taraf oynatması: <span class="src">verilen ağırlıklardan hesaplandı. Her tanka 280 t; ağırlık merkezleri orta çizgiden 5 m uzakta; tank boyu 20 m, eni 10 m</span></li></ul>
+<p><b>GZ eğrisi ve sınırlar</b></p>
+<ul><li id="a-45fa7">Üç alan sınırı ve downflooding angle: <span class="src">2008 IS Code Part A, 2.2.1</span></li><li id="a-c7728">GZ en az 0,20 m: <span class="src">2.2.2</span></li><li id="a-d4f86">Tepenin açısı en az 25°: <span class="src">2.2.3. Sağlanamıyorsa idare eşdeğer emniyette başka bir ölçüt onaylayabilir</span></li><li id="a-4bd60">İlk GM en az 0,15 m: <span class="src">2.2.4</span>. Serbest yüzeyin hesaba katılması: <span class="src">2.1.2</span></li><li id="a-6a5da">Hava kriteri, 16° ve %80: <span class="src">2.3.1</span></li><li id="a-e6024">Güncel metin: <span class="src">MCA, Instructions to Surveyors, Intact Stability, MSIS43 Rev 05.23 ile karşılaştırıldı. 1 Ocak 2020'de yürürlüğe giren MSC.413(97) ve MSC.443(99) bu sınırları değiştirmedi</span></li><li id="a-ace98">24 m ve 1 Temmuz 2010: <span class="src">SOLAS II-1/5.1</span></li><li id="a-dbb8d">Limanda en az 0,15 m: <span class="src">MARPOL Annex I, Reg. 27.1.1. Kimyasal tanker, petrol yükü taşırken Annex I'de petrol tankeri sayılır: Reg. 1.5</span></li><li id="a-f2be3">Sağlam stabilitenin hasar stabilitesini garanti etmemesi: <span class="src">ISGOTT 12.2.5</span></li><li id="a-e5bb1">Sefer boyunca yakıt ve su azalmasının hesaba katılması: <span class="src">2008 IS Code Part A, 2.1.5</span></li></ul>
+</details>
+<p id="a-5a276">Açık metinler: <a href="https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.267(85).pdf">2008 IS Code, MSC.267(85)</a>, <a href="https://assets.publishing.service.gov.uk/media/6441189f22ef3b000f66f5dc/MSIS43_Intact_Stability_R05.23.pdf">MCA MSIS43, değişiklikler işlenmiş IS Code</a>, <a href="https://assets.publishing.service.gov.uk/media/5aaa38d040f0b66b625e2dfb/10743-MCGA-Fishing_Vessel_Stability_Guidance-WEB.pdf">MCA balıkçı gemisi stabilite kılavuzu</a>. Kılavuz: ISGOTT 6. baskı.</p>
+<p id="a-a1bd4">Üç soruyla ayırma, altı duraklı sıra, 2. kaptan listesi ve "Gemide yap ve göster" gemi uygulaması için önerimizdir. Şirketinin yazılı usulü varsa o geçerlidir.</p>
+</div></div>
+</section>
+<script>{
+const $=i=>document.getElementById(i),KEY='zabit.h9b3';
+const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const f3=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:3,maximumFractionDigits:3});
+const DEF={v:1,q:{},o:{},note:'',r:{lv:0,due:'',done:false,hist:[]}};
+let S=structuredClone(DEF);
+const valid=d=>d&&typeof d==='object'&&!Array.isArray(d);
+function merge(d){const r=structuredClone(DEF);if(!valid(d))return r;if(valid(d.q))r.q=d.q;if(valid(d.o))r.o=d.o;if(typeof d.note==='string')r.note=d.note;
+ const y=valid(d.r)?d.r:{},D=/^\d{4}-\d\d-\d\d$/;r.r={lv:Math.max(0,Math.min(5,y.lv|0)),due:D.test(y.due)?y.due:'',done:y.done===true,hist:(Array.isArray(y.hist)?y.hist:[]).filter(h=>h&&D.test(h.d)&&Number.isFinite(h.s)&&Number.isFinite(h.m)).slice(-20).map(h=>({d:h.d,s:h.s,m:h.m}))};return r}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+const nb=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:17px">${n}</text>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f2=n=>(Math.abs(n)<.005?0:n).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace('-','−'),f1=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+/* ortak çizim: kırmızı = tehlike, yeşil = uygun. Gemi kıçtan görünür */
+const KR='var(--kr)',YS='var(--ys)',IK='var(--ink)',SU='var(--water)',CE='var(--steel)',IC='var(--inside)',TU='var(--res)';
+const T=(x,y,s,z=17,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:${z}px">${s}</text>`;
+const A=(x,y,u,v,c,w=6)=>{const g=Math.atan2(v-y,u-x),p=d=>`${(u-14*Math.cos(g+d)).toFixed(1)} ${(v-14*Math.sin(g+d)).toFixed(1)}`;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}M${p(.5)}L${u.toFixed(1)} ${v.toFixed(1)}L${p(-.5)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const NK=(x,y,h,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${c}" stroke="var(--bg)" stroke-width="2.5"/><text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" style="font-size:17px;fill:var(--bg)">${h}</text>`;
+const X=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="${KR}"/><path d="M${x-7} ${y-7}l14 14m0-14l-14 14" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>`;
+const V=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="${YS}"/><path d="M${x-8} ${y}l6 7 11-13" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const GOV=(x,y,w,h,r)=>`M${x} ${y}V${y+h-r}Q${x} ${y+h} ${x+r} ${y+h}H${x+w-r}Q${x+w} ${y+h} ${x+w} ${y+h-r}V${y}Z`;
+const calm0=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+
+/* sıvı: döndürülmüş tankta yatay yüzeyi alan eşitliğiyle bulur */
+const DN=(cx,cy,a)=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180);return(x,y)=>[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]};
+const KES=(p,y)=>{const o=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length];if(a[1]>=y)o.push(a);if((a[1]>=y)!==(b[1]>=y)){const t=(y-a[1])/(b[1]-a[1]);o.push([a[0]+t*(b[0]-a[0]),y])}});return o};
+const ALN=p=>{let A=0,X=0,Y=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length],k=a[0]*b[1]-b[0]*a[1];A+=k;X+=(a[0]+b[0])*k;Y+=(a[1]+b[1])*k});return A?{a:Math.abs(A/2),x:X/3/A,y:Y/3/A}:{a:0,x:0,y:0}};
+const SIV=(p,f)=>{let a=Math.min(...p.map(q=>q[1])),b=Math.max(...p.map(q=>q[1]));const T0=ALN(p).a*f;for(let i=0;i<40;i++){const m=(a+b)/2;ALN(KES(p,m)).a>T0?a=m:b=m}const q=KES(p,a),z=q.filter(k=>Math.abs(k[1]-a)<1e-6).map(k=>k[0]);return{q,y:a,x1:Math.min(...z),x2:Math.max(...z),m:ALN(q)}};
+const PL=p=>p.length?'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z':'';
+const TNK=(R,x,y,w,h,f,c=SU,s=CE,k=5)=>{const p=[R(x,y),R(x+w,y),R(x+w,y+h),R(x,y+h)],v=f>0?SIV(p,Math.min(f,.9999)):null;return `<path d="${PL(p)}" fill="${IC}"/>${v?`<path d="${PL(v.q)}" fill="${c}"/>${f<.995?`<path d="M${v.x1.toFixed(1)} ${v.y.toFixed(1)}H${v.x2.toFixed(1)}" stroke="var(--hi)" stroke-width="5"/>`:''}`:''}<path d="${PL(p)}" fill="none" stroke="${s}" stroke-width="${k}" stroke-linejoin="round"/>`};
+const N2=(x,y,h,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${c}" stroke="var(--bg)" stroke-width="2.5"/><text x="${x.toFixed(1)}" y="${(y+5.5).toFixed(1)}" text-anchor="middle" style="font-size:15px;fill:var(--bg)">${h}</text>`;
+const NOK=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+
+/* gövde: B 24 m, yükseklik 13,5 m kutu kesit; GZ = KN − KG·sin φ */
+const RD=Math.PI/180,GB=24,GD=13.5,BM0=5.05,KNc={};
+const SU_=(T,d)=>{const s=Math.sin(d*RD),c=Math.cos(d*RD),R=(x,y)=>[x*c-y*s,x*s+y*c],p=[R(-GB/2,-GD),R(GB/2,-GD),R(GB/2,0),R(-GB/2,0)];return{R,p,v:SIV(p,T/GD)}};
+const KN=T=>KNc[T]??=Array.from({length:61},(_,d)=>d?SU_(T,d).v.m.x:0);
+const GZ=(T,K,d)=>KN(T)[d]-K*Math.sin(d*RD),KM_=T=>T/2+GB*GB/12/T;
+const ALAN=(g,a,b)=>{let s=0;for(let i=a;i<b;i++)s+=(g[i]+g[i+1])/2;return s*RD};
+const gmy=n=>f2(n)+' m',der=n=>Math.round(Math.abs(n))+'°',taraf=a=>a>0?'sancağa':'iskeleye';
+
+/* başlık: GM sürgüsü, bırakılan gemi */
+let HG=.8,HA=0,HV=0,HZ=0,HT=0,HS='dur',hz0=0,hgor=true,HF=0,HTS=0;
+const lol=g=>g<0?Math.atan(Math.sqrt(-2*g/BM0))/RD:0,kol=(g,a)=>Math.sin(a*RD)*(g+BM0/2*Math.tan(a*RD)**2);
+function yat(){const a=HA,R=DN(240,180,a),e=HG<0,my=110-110*BM0/2*Math.tan(a*RD)**2,gy=110+110*HG,M=R(240,my),G=R(240,gy),c=gy<my-1?KR:HG<.15&&HG>=0?KR:YS;
+ const L=(p,dx,h,k)=>{const q=[p[0]+dx,p[1]];return `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}H${q[0].toFixed(1)}" stroke="#fff" stroke-width="2.5"/>${NOK(...p,k)}${N2(...q,h,k)}`};
+ $('hys').innerHTML=`<path d="${PL([R(90,120),R(390,120),R(390,270),R(90,270)])}" fill="${CE}" opacity=".5" stroke="${IK}" stroke-width="4"/>${[130,244].map(x=>TNK(R,x,145,106,80,.5,TU,IK,4)).join('')}
+ <rect x="0" y="180" width="480" height="150" fill="${SU}" opacity=".32"/><path d="M0 180H480" stroke="${SU}" stroke-width="4"/><path d="M${R(240,24).map(q=>q.toFixed(1)).join(' ')}L${R(240,266).map(q=>q.toFixed(1)).join(' ')}" stroke="${IK}" stroke-width="2" stroke-dasharray="7 6"/>
+ <path d="M${G.map(q=>q.toFixed(1)).join(' ')}L${M.map(q=>q.toFixed(1)).join(' ')}" stroke="${c}" stroke-width="7"/>${L(M,-52,'M','var(--key)')}${L(G,52,'G',TU)}${HF?A(HF>0?20:460,60,HF>0?92:388,60,'#fff',7)+T(HF>0?56:424,40,'rüzgâr',18):''}${T(14,312,'iskele',17,'start')}${T(466,312,'sancak',17,'end')}`;
+ $('hy').value=a;$('hyo').textContent=(Math.abs(a)<.5?'dik':der(a)+' '+taraf(a));$('hg').value=HG;$('hgo').textContent=gmy(HG);
+ const t=HS==='tut'?'Tutuyorsun. Bırakınca ne yapacak?':HS==='ruz'?'Rüzgâr itiyor...':HS==='don'?(e?'GM eksi. Gemi, duracağı açıyı arıyor.':'Doğruluyor.'):e?`${der(a)} ${taraf(a)} yattı ve kaldı: M yükselip G'ye yetişti. Bu, angle of loll. Rüzgârı estir: öbür yana savrulur.`:HG<.15?"Dik duruyor, ama GM 0,15 m'nin altında. Çok zayıf.":'Dik duruyor. Yatırıp bıraksan da doğrulur.';
+ if($('hyt').textContent!==t)$('hyt').textContent=t;$('hys').setAttribute('aria-label',`GM ${gmy(HG)}, gemi ${der(a)} yatık. ${t}`);
+ document.querySelectorAll('[data-hg]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hg===HG))}
+function hyadim(dt){const n=Math.ceil(dt/.01),h=dt/n;for(let i=0;i<n;i++){HTS+=h;if(HF&&(HTS>4||HF*HA>(HG<0?3:9))){HF=0;HS='don'}HV+=h*(-3*kol(HG,HA)/RD-1.1*HV+HF*(HG<0?22:34));HA+=h*HV}
+ const y=lol(HG)*(Math.sign(HA)||1);if(!HF&&Math.abs(HA-y)<.3&&Math.abs(HV)<.4){HA=y;HV=0;HS='dur';return true}return false}
+function hyDon(t){HZ=0;if(!hgor){hz0=0;return}const son=hyadim(hz0?Math.min(.05,(t-hz0)/1000):.016);hz0=t;yat();if(!son)HZ=requestAnimationFrame(hyDon)}
+function hydur(){clearTimeout(HT);cancelAnimationFrame(HZ);HZ=0;hz0=0;HV=0;HF=0}
+function hybas(s){HS=s;HTS=0;if(HG<0&&Math.abs(HA)<.6)HA=HA<0?-.8:.8;if(calm0){for(let i=0;i<9000&&!hyadim(.02);i++);yat();return}yat();if(!HZ)HZ=requestAnimationFrame(hyDon)}
+function hybirak(){hydur();hybas('don')}
+function hytut(a){hydur();HA=a;HS='tut';yat()}
+function hygm(g){HG=Math.round(g*100)/100;if(HS==='tut'){clearTimeout(HT)}HF=0;hybas('don')}
+function hyruz(){hydur();HF=HA>.5?-1:1;hybas('ruz')}
+new IntersectionObserver(e=>{hgor=e[0].isIntersecting;if(hgor&&HS!=='dur'&&HS!=='tut'&&!HZ)HZ=requestAnimationFrame(hyDon)}).observe($('hys'));
+$('hy').addEventListener('change',()=>{clearTimeout(HT);HT=setTimeout(hybirak,400)});
+
+/* list ve loll yan yana */
+{const g=(x,l)=>{const R=DN(x,170,12),f=l?[.35,.8]:[.5,.5],M=R(x,l?95:138),G=l?R(x+26,150):R(x,102),c=l?YS:KR;return `<path d="${PL([R(x-120,115),R(x+120,115),R(x+120,235),R(x-120,235)])}" fill="${IC}" stroke="${CE}" stroke-width="6" stroke-linejoin="round"/>${TNK(R,x-104,150,96,70,f[0],TU,CE,4)}${TNK(R,x+8,150,96,70,f[1],TU,CE,4)}<path d="M${R(x,50).join(' ')}L${R(x,232).join(' ')}" stroke="${IK}" stroke-width="2" stroke-dasharray="6 6"/><path d="M${M.join(' ')}L${R(x,l?150:102).join(' ')}" stroke="${c}" stroke-width="7"/>${NOK(...M,'var(--key)')}${N2(M[0]-34,M[1],'M','var(--key)')}${NOK(...G,TU)}${N2(G[0]+32,G[1]-(l?4:0),'G',TU)}${T(x,28,l?'LIST':'LOLL',24)}${T(x,290,l?'yanda fazla ağırlık':'G fazla yukarıda',18)}`+(l?nb(...R(x+56,190),1)+nb(...R(x-56,190),2):nb(...R(x+56,190),3)+nb(...R(x-56,190),3))};
+$('iki-s').innerHTML=`<rect x="0" y="170" width="640" height="98" fill="${SU}" opacity=".22"/>`+g(160,1)+g(480,0)+`<path d="M320 20V276" stroke="var(--line)" stroke-width="3"/>`}
+
+/* list mi loll mu */
+const TH=[["Sancak tanklarında 300 t fazla yük var. GM 1,20 m. Gemi sancağa yatık duruyor.",0,"GM artı ve ağırlık bir tarafta fazla."],["Tanklar iki tarafta eşit. GM −0,10 m. Gemi iskeleye yatık.",1,"Yan ağırlık yok, GM eksi."],["Gemi önce sancağa yatıktı. Hafif rüzgârdan sonra iskeleye geçti ve orada kaldı.",1,"Taraf değiştiren gemi loll'dadır."],["Tahliyede bütün ballast ve yük tankları yarım. İki taraf eşit. Gemi birden yattı.",1,"Yarım tanklar toplandı, GM'i bitirdi."],["Bir ballast tankı yalnızca iskelede dolduruldu. GM 0,95 m. Gemi iskeleye yattı.",0,"Bir tarafa ağırlık alındı, GM yeterli."],["Double bottom boşaltılırken gemi 6 derece yattı. Ekranda GM −0,04 m, iki taraf eşit.",1,"Alttaki ağırlık gitti, G yükseldi."],["Vinç bordadan ağır bir parça kaldırıyor. Gemi o yana 1 derece yattı, parça inince doğruldu.",0,"Yandaki ağırlık kalkınca gemi doğruldu. GM artıdır."]];
+let TI=0,TQ=[],TP=0,TC=null;
+function thc(){if(!TQ.length)TQ=sh(TH.map((_,i)=>i));const h=TH[TQ[TI]],b=TC!==null;$('tm-n').textContent=`${TI+1}/${TH.length}. Doğru: ${TP}`;$('tm-t').textContent=h[0];document.querySelectorAll('[data-tm]').forEach(x=>x.hidden=b);$('tm-x').hidden=!b;$('tm-x').textContent=TI===TH.length-1?'Yeniden karıştır':'Sıradaki';$('tm-o').innerHTML=b?`<b style="color:var(${TC===h[1]?'--ok':'--no'})">${TC===h[1]?'Doğru.':['Değil, bu list.','Değil, bu loll.'][h[1]]}</b> ${h[2]}`:''}
+
+/* yanlış taraf: 15.000 t, GM −0,15; iki yarım tank, her birine 280 t */
+let YL=0,YA=0,YV=0,YQ=[0,0],YT=0,YZ=0,yz0=0,YE=0;const Y0=()=>lol(-.15);
+const ygm=()=>{const m=280*(YQ[0]+YQ[1]);return -.15+m*9.1/(15000+m)+[0,1].reduce((s,i)=>s+(YQ[i]>=1?1708/15000:0),0)},ytcg=()=>280*5*(YQ[0]-YQ[1])/(15000+280*(YQ[0]+YQ[1]));
+function yadim(dt){const n=Math.ceil(dt/.01),h=dt/n;for(let i=0;i<n;i++){YT+=h;const o=YL===1?[1,0]:[0,1];YQ[o[0]]=Math.min(1,YT/7);YQ[o[1]]=YL===2?Math.max(0,Math.min(1,(YT-10)/7)):0;
+ const g=ygm();YV+=h*(-6*(kol(g,YA)-ytcg()*Math.cos(YA*RD))/RD-(YL===2?2.6:1.3)*YV);YA+=h*YV;YE=YL===1?Math.min(YE,YA):Math.max(YE,YA)}return YT>(YL===1?13:23)}
+function ycz(){const R=DN(240,170,YA),g=ygm(),son=YL&&!YZ,kal=YL===1&&YA<-3,f=i=>.3+.7*YQ[i],ak=YL&&!son?(YL===1?(YQ[1]<1?1:-1):YQ[0]<1?0:YQ[1]<1?1:-1):-1;
+ const tk=(i,x)=>TNK(R,x,212,142,42,f(i)>=1?.9999:f(i),SU,i===ak?'var(--hi)':CE,i===ak?7:4);
+ $('yl-s').innerHTML=`<path d="${PL([R(90,110),R(390,110),R(390,260),R(90,260)])}" fill="${IC}" stroke="${CE}" stroke-width="6" stroke-linejoin="round"/>${[98,244].map(x=>TNK(R,x,126,138,76,.5,TU,CE,3)).join('')}${tk(1,96)}${tk(0,242)}<rect x="0" y="170" width="480" height="128" fill="${SU}" opacity=".2"/><path d="M0 170H480" stroke="${SU}" stroke-width="3"/>${nb(...R(313,233),1)}${nb(...R(167,233),2)}${T(14,320,'iskele',17,'start')}${T(466,320,'sancak',17,'end')}${T(240,320,'GM '+gmy(g),20)}${T(240,344,g<0?'GM eksi':'GM artı',16)}${kal?A(330,40,150,40,KR,8)+T(240,26,'öbür yana savruldu',19):T(240,30,ak===0?'alçak tarafa su alınıyor':ak===1?'yüksek tarafa su alınıyor':YL?'':'loll: iki tank da yarım',19)}`;
+ $('yl-a').textContent=Math.abs(YA)<.5?'dik':der(YA)+' '+(YA>0?'sancak':'iskele');$('yl-a').style.color=kal?'var(--no)':son&&YL===2?'var(--ok)':'';
+ const v=!YL?'Gemi sancağa 14° yatık. Hangi tankı önce doldurursun?':YL===1?(kal?`Savruldu: sancak 14 dereceden iskele ${Math.round(Math.abs(YE))} dereceye.`:'İskeledeki tank doluyor...'):son?'Doğruldu. GM artık artı.':YQ[0]<1?'Sancaktaki tank doluyor. Biraz daha yatması beklenir.':YQ[1]>0?'Şimdi yüksek taraf doluyor, gemi yavaşça doğruluyor.':'Alçak taraf doldu. GM artıya geçti.';
+ const x=!YL?'':YL===1?(son?'Limanda olsaydı yükleme kolu ve halatlar kopabilirdi. Gemi şimdi öbür yanda yatık, iş daha da zorlaştı.':''):son?`Yol boyunca en çok ${der(YE)} yattı, ama hiç taraf değiştirmedi.`:'';
+ if($('yl-v').textContent!==v)$('yl-v').textContent=v;$('yl-x').textContent=x;$('yl-s').setAttribute('aria-label',`Gemi ${der(YA)} ${YA>0?'sancağa':'iskeleye'} yatık, GM ${gmy(g)}. ${v} ${x}`);
+ document.querySelectorAll('[data-yl]').forEach(b=>b.className=+b.dataset.yl===YL&&YL?'main':'')}
+function ydon(t){YZ=0;const s=yadim(yz0?Math.min(.05,(t-yz0)/1000):.016);yz0=t;if(!s)YZ=requestAnimationFrame(ydon);ycz()}
+function ybas(i){cancelAnimationFrame(YZ);YZ=0;yz0=0;YL=i;YA=YE=Y0();YV=YT=0;YQ=[0,0];if(i){if(calm0){while(!yadim(.05));}else YZ=requestAnimationFrame(ydon)}ycz()}
+
+/* GZ: kesit ve eğri */
+const EGX=d=>50+d*6.9,egri=(T,K)=>Array.from({length:61},(_,d)=>GZ(T,K,d));
+function eks(y0,yb,yt,z){return `<path d="M50 ${yt}V${yb}" stroke="${IK}" stroke-width="3"/><path d="M50 ${y0}H470" stroke="${IK}" stroke-width="3"/>${[10,20,30,40,50,60].map(d=>`<path d="M${EGX(d)} ${y0-4}v8" stroke="${IK}" stroke-width="2"/>${T(EGX(d),yb+18,d+'°',15)}`).join('')}${T(44,yt+4,'GZ',16,'end')}${T(470,yt+4,z,16,'end')}`}
+/* eğriyi çizim alanından çıktığı yerde keser */
+const kes=(g,y,alt)=>{let i=g.findIndex((n,k)=>k>8&&y(n)>alt);return g.slice(0,i<0?undefined:i)};
+function gzc(){const a=+$('ga').value,K=+$('gk').value,T0=9.5,g=egri(T0,K),z=g[a],gm=KM_(T0)-K,{R,p,v}=SU_(T0,a),k=8.6,cx=230,cy=150,wy=v.y,G=R(0,-K),B=[v.m.x,v.m.y],X=x=>cx+(x-G[0])*k,Y=y=>cy+(y-wy)*k*1,q=p.map(c=>[X(c[0]),Y(c[1])]),s=v.q.map(c=>[X(c[0]),Y(c[1])]),gx=X(G[0]),gy=Y(G[1]),bx=X(B[0]),by=Y(B[1]),c=z<0?KR:YS;
+ const ly=226;
+ $('gz-g').innerHTML=`<path d="${PL(q)}" fill="${IC}"/><rect x="0" y="${cy}" width="480" height="120" fill="${SU}" opacity=".22"/><path d="${PL(s)}" fill="${SU}" opacity=".45"/><path d="${PL(q)}" fill="none" stroke="${CE}" stroke-width="6" stroke-linejoin="round"/><path d="M0 ${cy}H480" stroke="${SU}" stroke-width="3"/>${A(gx,gy,gx,Math.min(262,gy+74),TU,6)}${A(bx,by,bx,by-84,'var(--key)',6)}<path d="M${gx.toFixed(1)} ${gy.toFixed(1)}H${bx.toFixed(1)}" stroke="${c}" stroke-width="9"/>${N2(gx-(z<0?-28:28),gy,'G',TU)}${N2(bx+(z<0?-26:26),by,'B','var(--key)')}${T(470,26,'GZ '+gmy(z),22,'end')}${T(12,26,a?a+'° yatık':'dik',18,'start')}${T(12,50,'mavi alan: sudaki gövde',15,'start')}`;
+ const y=n=>200-n*150,yb=242,mx=Math.max(...g),im=g.indexOf(mx),son=g.findIndex((n,i)=>i>im&&n<0),lo=gm<0?g.findIndex((n,i)=>i>1&&n>0):-1;
+ const yy=n=>Math.max(34,Math.min(yb-2,y(n)));
+ $('gz-s').innerHTML=eks(200,yb,34,'')+`<path d="M${kes(g,y,yb-2).map((n,i)=>EGX(i).toFixed(1)+' '+yy(n).toFixed(1)).join('L')}" fill="none" stroke="var(--key)" stroke-width="6" stroke-linejoin="round"/><path d="M${EGX(a)} 200V${yy(z).toFixed(1)}" stroke="${c}" stroke-width="7"/><circle cx="${EGX(a)}" cy="${yy(z).toFixed(1)}" r="9" fill="${c}" stroke="var(--bg)" stroke-width="3"/>${mx>.05?`${yy(mx)>50?`<path d="M${EGX(im)} ${yy(mx)-6}v-12" stroke="${IK}" stroke-width="3"/>`:''}${T(EGX(im),Math.max(20,yy(mx)-24),'tepe '+im+'°',16)}`:''}${son>0?T(Math.min(EGX(son)+4,420),190,'0: '+son+'°',15,'start'):''}${lo>0?`<circle cx="${EGX(lol2(T0,K)).toFixed(1)}" cy="200" r="8" fill="${KR}"/>${T(EGX(lo),y(0)+30,'loll '+Math.round(lol2(T0,K))+'°',16)}`:''}${T(260,284,'yatma açısı',16)}`;
+ $('gao').textContent=a+'°';$('gko').textContent=gmy(K);
+ $('gz-g').setAttribute('aria-label',`Gemi ${a} derece yatık, GZ ${gmy(z)}`);$('gz-s').setAttribute('aria-label',`GZ eğrisi: tepe ${im} derecede ${gmy(mx)}`);
+ $('gz-v').textContent=!a?'Gemi dik, kol sıfır.':z<0?`GZ eksi: ${gmy(z)}. Gemiyi daha da yatırır.`:`GZ ${gmy(z)}. Gemiyi doğrultur.`;$('gz-v').style.color=z<0&&a?'var(--no)':'';
+ $('gz-x').textContent=`GM ${gmy(gm)}. `+(gm<0?'GM eksi: eğri önce sıfırın altına iner.':a>im?`Tepeyi (${im}°) geçtin, gemi zayıflıyor.`:`Tepe ${im}° ve ${gmy(mx)}.`)}
+/* gerçek kesitten loll açısı: ince aralıkla */
+const lol2=(T,K)=>{let a=1,b=45;const f=d=>SU_(T,d).v.m.x-K*Math.sin(d*RD);let i=1;while(i<45&&f(i)<0)i++;a=i-1||.2;b=i;for(let k=0;k<20;k++){const m=(a+b)/2;f(m)<0?a=m:b=m}return a};
+
+/* kriterler */
+const n3=n=>f3(Math.abs(n)<.0005?0:n).replace('-','−');
+function KRT(T,K){const g=egri(T,K),mx=Math.max(...g),im=g.indexOf(mx),gm=KM_(T)-K,g3=Math.max(...g.slice(30));return{g,r:[['İlk GM',gm,.15,gmy(gm),'0,15 m'],['Alan 0°–30°',ALAN(g,0,30),.055,n3(ALAN(g,0,30)),'0,055 m·rad'],['Alan 0°–40°',ALAN(g,0,40),.09,n3(ALAN(g,0,40)),'0,090 m·rad'],['Alan 30°–40°',ALAN(g,30,40),.03,n3(ALAN(g,30,40)),'0,030 m·rad'],['GZ, 30° veya üstünde',g3,.2,gmy(g3),'0,20 m'],['Tepenin açısı',im,25,im+'°','25°']].map(x=>[...x,x[1]>=x[2]-1e-9])}}
+function krc(){const K=+$('kk').value,T0=+(+$('kt').value).toFixed(1),{g,r}=KRT(T0,K),y0=n=>214-n*150,y=n=>Math.max(30,Math.min(250,y0(n))),al=(a,b,c,o)=>`<path d="M${EGX(a)} 214${g.slice(a,b+1).map((n,i)=>`L${EGX(a+i).toFixed(1)} ${y(Math.max(0,n)).toFixed(1)}`).join('')}L${EGX(b)} 214Z" fill="${c}" opacity="${o}"/>`,mx=Math.max(...g),im=g.indexOf(mx),kt=r.filter(x=>!x[5]),a1=r[1][5]?YS:KR,a2=r[3][5]?YS:KR;
+ $('kr-s').innerHTML=al(0,30,a1,.6)+al(30,40,a2,.3)+`<path d="M${EGX(30)} 30V214M${EGX(40)} 30V214" stroke="${IK}" stroke-width="2" stroke-dasharray="5 6"/>`+eks(214,250,30,'')+`<path d="M${EGX(30)} ${y(.2)}H${EGX(60)}" stroke="${r[4][5]?YS:KR}" stroke-width="4" stroke-dasharray="10 6"/>${T(468,y(.2)-8,'0,20 m',15,'end')}<path d="M${kes(g,y0,250).map((n,i)=>EGX(i).toFixed(1)+' '+y(n).toFixed(1)).join('L')}" fill="none" stroke="var(--key)" stroke-width="6" stroke-linejoin="round"/>${mx>.03?`<circle cx="${EGX(im)}" cy="${y(mx)}" r="9" fill="${r[5][5]?YS:KR}" stroke="var(--bg)" stroke-width="3"/>${T(EGX(im),y(mx)-15,'tepe '+im+'°',16)}`:''}${T(260,293,'yatma açısı',16)}`;
+ $('kr-s').setAttribute('aria-label',`GZ eğrisi, ${6-kt.length} sınır uygun, ${kt.length} sınır uygun değil`);
+ $('kr-l').innerHTML=`<div class="tw"><table><thead><tr><th>Satır</th><th>Bulunan</th><th>En az</th></tr></thead><tbody>${r.map(x=>`<tr><td>${x[0]}</td><td class="${x[5]?'yk':'no'}">${x[3]} ${x[5]?'✓':'✗'}</td><td>${x[4].replace(' m·rad','')}</td></tr>`).join('')}</tbody></table></div>`;
+ $('kko').textContent=gmy(K);$('kto').textContent=f1(T0)+' m';
+ $('kr-v').textContent=!kt.length?'Altı satır da uygun.':kt.length===6?'Hiçbir satır tutmuyor.':`Kalkılmaz: ${kt.length} satır tutmuyor.`;$('kr-v').style.color=kt.length?'var(--no)':'var(--ok)';
+ $('kr-x').textContent=!kt.length?`Fribord ${f1(GD-T0)} m. G'yi yavaşça yükselt.`:r[0][5]?`GM ${r[0][3]}, yani sınırın üstünde. Ama yetmiyor: ${kt.map(x=>x[0]).join(', ')}.`:'GM de sınırın altında. '+(r[0][1]<0?'Bu gemi dik bile duramaz, loll açısına yatar.':'Gemi dik durur, ama çok zayıftır.')}
+
+/* rapor okuma */
+let RP=null;const RS_=[['Düzeltilmiş GM','en az',.15,2,'m',[.35,1.6],[.04,.14]],['Alan 0°–30°','en az',.055,3,'m·rad',[.07,.2],[.035,.053]],['Alan 0°–40°','en az',.09,3,'m·rad',[.13,.3],[.06,.088]],['Alan 30°–40°','en az',.03,3,'m·rad',[.036,.09],[.012,.028]],['GZ, 30° veya üstünde','en az',.2,2,'m',[.24,.8],[.1,.19]],['Tepenin açısı','en az',25,0,'°',[26,40],[17,24]],['Sürekli rüzgârda yatma','en çok',16,0,'°',[3,13],[17,21]]];
+const YR=['GM çok küçük. Yarım tankları azalt, G\'yi indir.','Küçük yatmada güç yetersiz. G\'yi indir.','Toplam güç yetersiz. G\'yi indir, gerekiyorsa daha az yük al.','Gemi çok yatınca zayıf. G\'yi indir, fribordu artırmak için daha az yük al.','Büyük yatmada kol kısa. G\'yi indir.','Tepe çok erken. G\'yi indir veya fribordu artır.','Burada sınır "en çok"tur: rüzgâr gemiyi fazla yatırıyor. Yükleme durumunu değiştirip yeniden hesapla.'];
+const bic=(v,d,u)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})+(u==='°'?u:' '+u);
+function rpN(){const k=RP?.k;let y;do y=Math.random()<.22?-1:rnd(0,6);while(y===k);const al=(a,d)=>Math.round((a[0]+Math.random()*(a[1]-a[0]))*10**d)/10**d,v=RS_.map((r,i)=>al(r[i===y?6:5],r[3]));if(y!==1&&y!==2&&y!==3&&y>=-1)v[2]=Math.round((v[1]+v[3])*1e3)/1e3;if(y===1){v[3]=.052+rnd(0,20)/1e3;v[2]=Math.round((v[1]+v[3])*1e3)/1e3;if(v[2]<.092){v[3]=Math.round((.092-v[1])*1e3)/1e3;v[2]=.092}}if(y===3){v[1]=Math.max(v[1],.085);v[2]=Math.round((v[1]+v[3])*1e3)/1e3}
+ if(y===2){v[1]=.056;v[3]=.031;v[2]=.087}RP={k:y,v,b:null};rpC()}
+function rpC(){const b=RP.b!==null;$('rp-l').innerHTML='<div class="ans">'+RS_.map((r,i)=>`<button data-rp="${i}" ${b?'disabled':''} class="${b&&i===RP.k?'ok':''}"><b>${r[0]}</b><br>gereken ${r[1]} ${bic(r[2],r[3],r[4])}, bulunan <b>${bic(RP.v[i],r[3],r[4])}</b></button>`).join('')+'</div>';$('rp-h').hidden=b;$('rp-n').hidden=!b;if(!b)$('rp-o').textContent=''}
+function rpS(i){const k=RP.k;if(i===k){RP.b=i;rpC();$('rp-o').innerHTML=k<0?'<b>Doğru.</b> Yedi satır da tutuyor. Hasar stabilitesi ve gövde gerilmeleri de uygunsa kalkabilirsin.':`<b>Doğru.</b> ${YR[k]}`;$('rp-n').focus({preventScroll:true})}else if(i<0)$('rp-o').textContent='Değil. Bir satır tutmuyor. "En az" mı "en çok" mu, ona da bak.';else{const r=RS_[i];$('rp-o').textContent=`${r[0]} uygun: sınır ${r[1]} ${bic(r[2],r[3],r[4])}, bulunan ${bic(RP.v[i],r[3],r[4])}.`}}
+
+/* altı adım */
+let U=0;const us=[
+["Dur","Yük, ballast ve yakıt işini durdur. Kaptana ve terminale haber ver. Yükleme kollarını veya hortumları ayır.","Her aktarma GM'i değiştirir. Kol bağlıyken gemi savrulursa kol kırılır, yük dökülür.",'DUR','her şeyi durdur, kolu ayır'],
+["List mi, loll mu?","Bütün tankları ölç, gerçek değerleri loading computer'a gir. GM'i ve sancak–iskele farkını oku.","List'in çaresi loll'da gemiyi savurur. Bilmeden su alma.",'TEŞHİS','GM kaç, iki taraf eşit mi?'],
+["Planı yaz","Hangi tankın, hangi sırayla dolacağını geminin kendi stabilite bilgisiyle hesapla. Her adımda en çok ne kadar yatacağını yaz. Planı terminalle kararlaştır.","Alçak taraf dolarken gemi biraz daha yatacak. Bunu önceden bilen panik yapmaz.",'PLANLA','her adımın açısını yaz'],
+["Önce alçak taraf","Alçak taraftaki yarım double bottom tankını doldur.","Ağırlık dibe iner, tankın serbest yüzeyi biter ve gemi yattığı tarafta kalır.",'ALÇAK TARAF','yattığı taraf önce'],
+["Sonra yüksek taraf","GM'in artıya geçtiğini hesapla gör. Sonra yüksek taraftaki yarım double bottom tankını doldur.","GM artıyken yüksek tarafa alınan ağırlık gemiyi savurmaz, yavaşça doğrultur.",'YÜKSEK TARAF','GM artı olunca'],
+["Yeniden kontrol et","GM'i, draftı ve gövdedeki gerilmeleri yeniden hesapla. Nedenini bul ve planı değiştir. Kaptanın onayıyla işe dön.","Aynı planla devam edersen gemi aynı yerde yine yatar.",'KONTROL','neden oldu, planı değiştir']];
+let PR=null;const N=us.length,UB=['Dur','List mi, loll mu?','Planı yaz','Önce alçak taraf','Sonra yüksek taraf','Yeniden kontrol et'];
+const mg=(a,l,r)=>{const R=DN(0,0,a);return `<path d="${PL([R(-50,-28),R(50,-28),R(50,30),R(-50,30)])}" fill="${IC}" stroke="${CE}" stroke-width="4"/>${TNK(R,-46,6,44,20,l,SU,CE,3)}${TNK(R,2,6,44,20,r,SU,CE,3)}<path d="M-60 0H60" stroke="${SU}" stroke-width="2"/>`};
+const DR=[
+()=>`<path d="M-16 -40H16L40 -16V16L16 40H-16L-40 16V-16Z" fill="var(--no)"/><g style="--ink:var(--bg)">${T(0,8,'DUR',22)}</g>`,
+()=>mg(12,.5,.5)+T(0,-8,'?',34),
+()=>`<path d="M-32 -42H32V42H-32Z" fill="${IC}" stroke="${CE}" stroke-width="5"/>${[1,2,3].map(i=>T(-20,-42+i*24,i,16)+`<path d="M-8 ${-48+i*24}H22" stroke="${CE}" stroke-width="5"/>`).join('')}`,
+()=>mg(14,.4,.9999)+A(34,-50,34,-16,'var(--key)',6),
+()=>mg(6,.9999,.9999)+A(-34,-52,-34,-22,'var(--key)',6),
+()=>mg(0,.9999,.9999)+`<path d="M-14 -12l10 11 18-22" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`];
+function pumpDraw(){const n=PR?PR.n-1:U,p=i=>[84+(i%3)*156,i<3?76:216],k=n<0?['BAŞLA','ilk nereye gidersin?']:us[n].slice(3);
+ $('wash').innerHTML=`<path d="M84 76H396V146H84V216H396" fill="none" stroke="var(--line)" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>`+us.map((_,i)=>{const[x,y]=p(i),o=i===n;return `<g transform="translate(${x} ${y})" ><rect x="-68" y="-58" width="136" height="112" rx="14" fill="var(--bg)" stroke="${o?'var(--key)':'var(--line)'}" stroke-width="${o?7:2}"/><g opacity="${i>n?.45:1}">${DR[i]()}</g></g>${PR&&i>n?'':nb(x-56,y-46,i+1)}`}).join('')+`<circle cx="28" cy="318" r="19" fill="var(--key)"/><text x="28" y="325" text-anchor="middle" style="fill:var(--keyink);font-size:20px">${n<0?'?':n+1}</text><text class="w" x="58" y="316">${k[0]}</text><text x="58" y="344" style="font-size:18px">${k[1]}</text>`;
+ const done=PR&&PR.n===N,see=!PR||PR.n>0;$('ub').hidden=$('uf').hidden=!!PR;$('uo').hidden=!PR||done;$('up').textContent=PR?(done?'Bir daha dene':'Vazgeç, adımlara dön'):'Sırayı ezberden yap';
+ if(see){const [t,a,q]=us[n];$('un').textContent=`Adım ${n+1}/6`;$('ut').textContent=t;$('ux').textContent=a;$('uw').innerHTML=`<b>Mantığı:</b> ${q}`}else{$('un').textContent='Ezberden deneme';$('ut').textContent='Sıra sende';$('ux').textContent='İşin altı adımını doğru sırayla seç.';$('uw').textContent=''}
+ $('ub').disabled=!U;$('uf').textContent=U===N-1?'Baştan başla':'Sonraki adım';
+ if(PR&&!done)$('uo').innerHTML=PR.o.map(i=>`<button data-u="${i}" ${i<PR.n?'disabled':''}>${UB[i]}</button>`).join('');
+ if(!PR)$('um').textContent=''}
+const UH=["Gemi yatarken yük akmaya devam etsin mi?","İş durdu. Neyle karşı karşıya olduğunu biliyor musun?","Loll olduğunu biliyorsun. Valfi açmadan önce ne kadar yatacağını nereden bileceksin?","Plan hazır. Gemi hangi tarafta kalmalı?","Alçak taraf doldu, GM artı. Şimdi gemiyi ne doğrultur?","Gemi doğruldu. Aynı şey yeniden olmasın diye ne yaparsın?"];
+function pick(i){if(i===PR.n){PR.n++;$('um').textContent=PR.n===N?(PR.e?`Bitti, ${PR.e} yanlış seçim yaptın. Bir daha dene; hatasız olunca aklında kalmış demektir.`:'Hatasız! Bunu birkaç gün sonra bir daha dene.'):'Doğru.';pumpDraw();$('uo').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}else{PR.e++;$('um').textContent='Henüz değil. '+UH[PR.n]}}
+function practice(){if(PR&&PR.n<N)PR=null;else{let o;do o=sh(us.map((_,i)=>i));while(o.every((x,i)=>x===i));PR={n:0,e:0,o};$('um').textContent=''}pumpDraw()}
+
+/* resimden hatırla */
+const HL=(x,y,a,c,ic)=>{const R=DN(x,y,a);return `<path d="${PL([R(x-86,y-48),R(x+86,y-48),R(x+86,y+50),R(x-86,y+50)])}" fill="${IC}" stroke="${c}" stroke-width="7" stroke-linejoin="round"/>${ic(R)}`},SV=`<rect x="0" y="112" width="480" height="78" fill="${SU}" opacity=".3"/>`,YZ2=(a,b,o)=>T(372,54,a,19)+T(372,80,b,19)+(o?V(430,146):X(430,146));
+const mgk=(R,m,g,c)=>{const M=R(150,m),G=R(150,g);return `<path d="M${M.join(' ')}L${G.join(' ')}" stroke="${c}" stroke-width="7"/>${NOK(...M,'var(--key)')}${N2(M[0]-26,M[1],'M','var(--key)')}${NOK(...G,TU)}${N2(G[0]+26,G[1],'G',TU)}`};
+const IKT=(R,l,r)=>TNK(R,70,112,76,32,l,SU,CE,4)+TNK(R,154,112,76,32,r,SU,CE,4);
+const EGR=(K,T0,o)=>{const g=egri(T0,K).slice(0,51),x=d=>30+d*5,y=n=>Math.min(182,150-n*150),c=o?YS:KR,mx=Math.max(...g),im=g.indexOf(mx);return `<path d="M30 20V150H290" fill="none" stroke="${IK}" stroke-width="3"/><path d="M${x(25)} 22V156" stroke="${IK}" stroke-width="2" stroke-dasharray="5 5"/>${T(x(25),174,'25°',15)}<path d="M${kes(g,n=>150-n*150,181).map((n,i)=>x(i)+' '+y(n).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"/><circle cx="${x(im)}" cy="${y(mx)}" r="9" fill="${c}" stroke="var(--bg)" stroke-width="3"/>`};
+const KNU=[["Angle of loll: G ile M'nin yeri","<b>Geminin dik durmasına.</b> G, M'nin üstüne çıkınca GM eksi olur. Gemi dik duramaz, bir yana yatar ve orada kalır.","<a href=\"#loll\">Gemi neden yatar ve öyle kalır?</a>"],
+["Loll'u düzeltirken ilk tank","<b>Geminin öbür yana savrulup savrulmayacağına.</b> Yüksek taraftan başlarsan gemi bir anda karşı tarafa geçer. Alçak taraftan başlarsan yattığı tarafta kalır, G iner.","<a href=\"#yanlis\">Yüksek tarafa su alırsam ne olur?</a>"],
+["Yatan gemi ve halatlar","<b>Halatlara, yükleme koluna ve geminin savrulmasına.</b> Halat GM'i değiştirmez. Gerginlikle düzeltmeye kalkarsan gemi birden öbür yana gidebilir.","<a href=\"#halat\">Halatla çekip düzeltsem?</a>"],
+["GZ eğrisinin altındaki alan","<b>Geminin büyük yatmada dayanmasına.</b> GM sınırın üstünde olsa bile eğri basıksa dalga ve rüzgâr gemiyi kolay yatırır.","<a href=\"#kriter\">Kalkmak için hangi sınırlar sağlanmalı?</a>"],
+["Fribord ve eğrinin tepesi","<b>Gemi hangi açıda en güçlü, ona.</b> Fribord azsa güverte erken suya girer, tepe 25 derecenin altına düşer ve gemi erken zayıflar.","<a href=\"#tepe-neden\">Eğri neden bir yerden sonra düşer?</a>"]];
+const RS=[
+["Dik duramayan gemi",o=>HL(150,100,o?0:13,o?YS:KR,R=>mgk(R,o?66:106,o?116:70,o?YS:KR))+SV+YZ2(o?'G, M\'nin altında':'G, M\'nin üstünde',o?'gemi dik':'yatık kaldı',o),'G, M\'nin üstünde. GM eksi, gemi yatmış ve öyle kalmış.','G, M\'nin altında. GM artı, gemi dik duruyor.','Beklenmedik yatmada işi durdurur, GM\'i gerçek tank ölçüleriyle hesaplarım.'],
+["Hangi tank önce?",o=>HL(150,100,o?13:-15,o?YS:KR,R=>o?IKT(R,.4,.9999):IKT(R,.9999,.4))+SV+(o?A(268,22,240,92,YS):A(230,20,70,20,KR))+YZ2(o?'önce alçak taraf':'önce yüksek taraf',o?'yerinde kaldı':'öbür yana savruldu',o),'Yüksek taraf önce doldu. Gemi bir anda öbür yana savruldu.','Alçak taraf önce doldu. Gemi yattığı tarafta kaldı, G indi.','Yarım double bottom tanklarını önce alçak, sonra yüksek tarafta doldururum. Her adımı önceden hesaplarım.'],
+["Halatlar",o=>`<path d="M20 60V186" stroke="${CE}" stroke-width="26"/>`+HL(170,100,12,o?YS:KR,R=>IKT((x,y)=>R(x+20,y),.5,.5))+SV+(o?`<path d="M30 62Q60 104 92 40" fill="none" stroke="${IK}" stroke-width="4"/>`:`<path d="M30 62L92 40" stroke="${KR}" stroke-width="9"/>${A(88,22,34,44,KR,5)}`)+YZ2(o?'iş durdu':'halat gerildi',o?'GM hesaplanıyor':'gemi savrulur',o),'Gemi halatla çekilip düzeltilmeye çalışılıyor. GM hâlâ eksi.','Halat normal, iş durdu. Önce GM hesaplanıyor.','Halata yüklenmem, çok boş da bırakmam. Ağırlığı aşağı indiririm.'],
+["GM var, güç yok",o=>EGR(o?8.4:9.5,9.5,o)+YZ2(o?'GM 1,40 m':'GM 0,30 m',o?'alan yeterli':'alan yetersiz',o),'GM 0,15 m\'nin üstünde, ama eğri basık. Alan sınırları tutmuyor.','Eğri yüksek. Altındaki alan sınırları geçiyor.','Yalnızca GM\'e bakmam, altı satırın hepsini okurum.'],
+["Derin yüklü gemi",o=>EGR(o?8.4:8.6,o?9.5:10.8,o)+YZ2(o?'fribord 4,0 m':'fribord 2,7 m',o?'tepe yeterli açıda':'tepe erken geldi',o),'Fribord az. Güverte erken suya girdi, tepe 25 dereceden önce geldi.','Fribord yeterli. Tepe 25 dereceden sonra.','Daha az yük alır veya G\'yi indirir, yeniden hesaplarım.']];
+let RI=0,RO=false;
+function rNew(){const i=RI;do RI=rnd(0,RS.length-1);while(RI===i);RO=false;rCiz()}
+function rCiz(){const r=RS[RI],o=RO?1:0;$('rr').innerHTML=r[1](o);$('rr').setAttribute('aria-label',r[2+o]);$('rrc').innerHTML=`<b style="color:var(${o?'--ys':'--kr'})">${o?'Doğru resim:':'Yanlış resim:'}</b> ${r[2+o]}`;const k=KNU[RI];$('rr-k').textContent='Konu: '+k[0];$('rr-t').textContent=r[0];$('rr-a').innerHTML=o?`<p class="etk"><b>Neye etki eder?</b> ${k[1]}</p><p><b>Ben ne yaparım?</b> ${r[4]}</p><p>Konuyu aç: ${k[2]}</p>`:'';$('rr-o').hidden=RO;$('rr-n').className=RO?'main':''}
+
+/* sorular */
+const Q=[
+["Angle of loll nedir?",["Yalpanın en büyük açısı","GM'i eksi geminin kendiliğinden yatıp durduğu açı","Güvertenin suya girdiği açı","Bir taraftaki fazla yükün yatırdığı açı"],1,"Son şık list'in tanımıdır.","loll"],
+["Loll'daki gemi neden devrilmeden bir açıda durabilir?",["G kendiliğinden aşağı iner","Draft azalır","Yük karşı tarafa geçer","Su alanı genişler, M yükselip G'ye yetişir"],3,"M ile G buluşunca yatıran etki biter. Destek yetmezse gemi yine devrilebilir.","loll"],
+["Tanklar iki tarafta eşit, gemi 7° yatık, GM −0,05 m. Bu nedir?",["Loll","List","Trim","Yalpa"],0,"Yan ağırlık yok ve GM eksi.","ayirt"],
+["Hangisi list'i gösterir?",["Geminin taraf değiştirmesi","GM'in eksi olması","GM 1,10 m ve sancakta 200 t fazla yük","Bütün tankların yarım olması"],2,"GM artı, ağırlık bir tarafta fazla.","ayirt"],
+["Loll'da yüksek taraftaki ballast tankını doldurursan ne beklersin?",["Yavaşça doğrulmasını","Birden öbür yana savrulmasını","Hiçbir şey olmamasını","Yalnızca draftın artmasını"],1,"Az miktarda su bile gemiyi karşı tarafa geçirebilir.","yanlis"],
+["Alçak taraftaki tank dolarken gemi biraz daha yattı. Ne düşünürsün?",["Planda beklenen buysa normaldir, GM'i izlerim","Hemen yüksek tarafı doldururum","Halatları gererim","Suyu denize basarım"],0,"Ağırlık o tarafa ekleniyor, ama G iniyor. Ne kadar yatacağını önceden hesaplamış olmalısın.","yanlis"],
+["Beklenmedik yatmada ilk hareketin ne?",["Karşı tarafa ballast","Tahliyeyi hızlandırmak","Halatları germek","Yük, ballast ve yakıt işini durdurmak"],3,"Önce dur, sonra teşhis et.","sira"],
+["Loll'da önce hangi tank doldurulur?",["Yüksek taraftaki boş tank","Alçak taraftaki yarım double bottom tankı","Yüksek taraftaki yarım double bottom tankı","Güvertedeki tank"],1,"Ağırlık dibe iner, yarım tankın serbest yüzeyi biter, gemi yattığı tarafta kalır.","sira"],
+["Boş bir double bottom tankı dolmaya başlayınca stabilite ilk anda ne yapar?",["Hemen artar","Değişmez","Biraz daha düşer","Sıfır olur"],2,"Yeni bir serbest yüzey açılır. Tank doldukça dipteki ağırlık bunu geri alır.","sira"],
+["Yukarıdaki ağırlığı çıkararak loll'u düzelteceksin. Hangi taraftan başlarsın?",["Yüksek taraftan","Alçak taraftan","Baştan","Fark etmez"],0,"Böylece gemi yattığı tarafta kalır ve savrulmaz.","sira"],
+["GZ nedir?",["G ile M arasındaki uzaklık","G'nin omurgadan yüksekliği","Güverte ile su arası","Ağırlık ile kaldırma kuvveti arasındaki yatay uzaklık"],3,"İlk şık GM, ikinci şık KG, üçüncü şık friborddur.","gz"],
+["0°–30° ve 0°–40° alanları en az kaç m·rad olmalı?",["0,03 ve 0,055","0,055 ve 0,09","0,09 ve 0,15","0,15 ve 0,20"],1,"30°–40° arası için ayrıca en az 0,03 m·rad istenir.","kriter"],
+["GZ için hangi sınır doğrudur?",["10°'de en az 0,15 m","30°'den önce en az 0,20 m","30° veya daha büyük bir açıda en az 0,20 m","40°'de en çok 0,20 m"],2,"Kol büyük yatmada da yeterli kalmalıdır.","kriter"],
+["GZ eğrisinin tepesi en az hangi açıda olmalı?",["25°","15°","40°","10°"],0,"Tepe erken gelirse gemi büyük yatmada zayıflar.","kriter"],
+["Downflooding angle 35°. 0°–40° alanını nereye kadar hesaplarsın?",["40°'ye kadar","30°'ye kadar","45°'ye kadar","35°'ye kadar"],3,"40°'den küçükse o açı kullanılır. O açıda su içeri girmeye başlar.","kriter"],
+["Çıktıda GM 0,70 m, 30°–40° alanı 0,021 m·rad. Kararın?",["GM yeterli, kalkarım","Kalkmam, G'yi indirir ve yeniden hesaplarım","Hava iyiyse kalkarım","Yalnızca kaptana sözle bildirir, kalkarım"],1,"Bütün satırlar birlikte tutmalı. 0,021, 0,030'dan küçük.","ekran"],
+["Fribord azalırsa GZ eğrisinin tepesi nasıl değişir?",["Daha büyük açıya kayar","Değişmez","Daha erken gelir","Kaybolur, eğri düz olur"],2,"Güverte kenarı erken suya girer.","gz"]];
+const O=[
+["Senaryo: Tahliyede gemi birden 8° sancağa yattı. Vardiyacı telsizde: \"İskele ballast tankını açayım mı, hemen düzelir.\" Ne dersin, sonra ne yaparsın?",["İskele tankını açtırmadım ve bütün yük, ballast ve yakıt işini durdurdum","Nedenini söyledim: loll ise yüksek tarafa alınan su gemiyi öbür yana savurur","Tankları ölçtürüp GM'i hesaplayacağımı, loll ise önce alçak taraftaki yarım double bottom'ı dolduracağımı söyledim"],"Örnek cevap: Hayır, hiçbir valfi açma. Yükü, ballast'ı ve yakıtı durdur. Gemi loll'daysa iskeleye alacağın az miktarda su bizi bir anda iskeleye savurur, kol kırılır. Kaptana ve terminale haber veriyorum, kolu ayırıyoruz. Bütün tankları ölç. GM'i hesaplayacağım. Eksi çıkarsa önce sancaktaki yarım double bottom tankını, GM artıya geçince iskeledekini dolduracağız. Sancak dolarken biraz daha yatabiliriz, bunu önceden hesaplayacağım."],
+["Senaryo: Genç zabit kalkış çıktısını getirdi: \"GM 0,55 m, sınır 0,15. Uygun.\" Sen GZ tepesinin 22°'de, 30°–40° alanının 0,024 m·rad olduğunu görüyorsun. Ona nasıl anlatırsın?",["GM'in yalnızca küçük yatmayı anlattığını söyledim","Tepe için 25°, 30°–40° alanı için 0,03 m·rad sınırını söyledim","Bu durumla kalkılmayacağını, G'yi indirip veya yükü azaltıp yeniden hesap yapılacağını söyledim"],"Örnek cevap: GM doğru, ama GM yalnızca ilk birkaç dereceyi anlatır. Denizde 25–30 derece yatarsak GZ eğrisine bakarız. Tepe en az 25 derecede olmalı, bizde 22. 30 ile 40 derece arasındaki alan en az 0,03 olmalı, bizde 0,024. Yani gemi çok yatınca çabuk zayıflıyor. Bu durumla kalkmayız. Dipteki tankları tam doldurup yarım tankları azaltalım, yetmezse yükü azaltalım. Sonra kalkış ve varış için yeniden hesaplayıp kaptana götürelim."]];
+const tries=i=>Array.isArray(S.q[i])?S.q[i]:[];
+const qp=i=>{const t=tries(i),k=t.indexOf(Q[i][2]);return k===0?2:k===1?1:k>1||t.length>=2?0:null};
+const oq=i=>valid(S.o[i])?S.o[i]:{};
+const op=i=>{const o=oq(i);if(!o.done)return null;const c=[0,1,2].filter(k=>o.c?.[k]).length;return c===3?2:c?1:0};
+const pt=p=>p===null?'':`<span class="pts">${p}/2 puan</span>`;
+function score(){const a=[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))],d=a.filter(x=>x!==null),s=d.reduce((x,y)=>x+y,0),m=a.length*2;
+ $('score').textContent=`${s}/${m}`;plan();
+ $('scoret').textContent=d.length<a.length?`${a.length} sorudan ${d.length} tanesi değerlendirildi.`:s===m?'Hepsi tam. Turu kaydet. Sırada Bölüm 4, SF ve BM var.':'Tam puan almadığın sorular var. Açıklamalarını oku, sonra onları yeniden sor.'}
+const SEC=Q.map(q=>q[4]),open=new Set;
+function qhtml(i){const q=Q[i],t=tries(i),p=qp(i),end=p!==null;if(!end&&!t.length&&!open.has(i))return `<p>${i+1}. ${q[0]}</p><button data-open="${i}">Cevabımı düşündüm, şıkları göster</button>`;return `${pt(p)}<p>${i+1}. ${q[0]}</p><div class="ans">${q[1].map((a,k)=>`<button data-q="${i}" data-k="${k}" class="${end&&k===q[2]?'ok':t.includes(k)?'bad':''}" ${end||t.includes(k)?'disabled':''}>${a}</button>`).join('')}</div><div class="fb" aria-live="polite">${end?`<p>${p===2?'Doğru.':p===1?'İkinci denemede doğru.':'Doğru cevap işaretli.'} ${q[3]}${p<2?` <a href="#${SEC[i]}">İlgili kısmı yeniden oku.</a>`:''}</p>`:t.length?'<p>Bu değil. Bir hakkın daha var.</p>':''}</div>`}
+function ohtml(i){const q=O[i],o=oq(i);return `${pt(op(i))}<p>${Q.length+i+1}. ${q[0]}</p><textarea id="o${i}" data-o="${i}" aria-label="Cevabın"></textarea>${o.done?`<div class="fb"><p>${q[2]}</p><p>Cevabında bulunanları işaretle:</p>${q[1].map((c,k)=>`<label class="check"><input type="checkbox" id="o${i}c${k}" data-oc="${i}" data-k="${k}" ${o.c?.[k]?'checked':''}> ${c}</label>`).join('')}</div>`:`<button data-show="${i}">Örnek cevapla karşılaştır</button>`}`}
+const fillO=i=>{$('o'+i).value=typeof oq(i).t==='string'?oq(i).t:''};
+function quiz(){$('qs').innerHTML=Q.map((_,i)=>`<div class="q" id="q${i}">${qhtml(i)}</div>`).join('')+O.map((_,i)=>`<div class="q" id="oq${i}">${ohtml(i)}</div>`).join('');O.forEach((_,i)=>fillO(i));score()}
+/* aralıklı tekrar */
+const GAP=[1,3,7,21,60],iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tr=x=>x.split('-').reverse().join('.');
+const pts=()=>[...Q.map((_,i)=>qp(i)),...O.map((_,i)=>op(i))];
+function plan(){const a=pts(),left=a.filter(x=>x===null).length,r=S.r,now=iso(new Date()),isDue=r.done&&r.due&&r.due<=now;
+ $('fin').hidden=r.done;$('fin').disabled=left>0;$('newr').hidden=!r.done;$('again').disabled=r.done||!a.some(x=>x!==null&&x<2);
+ $('plant').textContent=r.done?(isDue?'Bugün tekrar günü. Yeni tur başlat ve bölümü yeniden okumadan çöz.':`Tur kaydedildi. Sıradaki tekrar: ${tr(r.due)}. O gün bölümü yeniden okumadan önce soruları çöz; unuttuklarını böyle yakalarsın.`):left?`Turu kaydetmek için ${left} soru daha değerlendirilmeli. Kaydedince sana bir tekrar günü verilir.`:'Bütün soruları değerlendirdin. Turu kaydet, tekrar günün belli olsun.';
+ $('planh').textContent=r.hist.length?'Önceki turlar: '+r.hist.map(h=>`${tr(h.d)}: ${h.s}/${h.m}`).join(', '):'';
+ $('due').hidden=!isDue;$('due').innerHTML='Bugün bu bölümün tekrar günü. <a href="#sorular" style="color:inherit">Önce soruları çöz</a>, sonra eksik kalan yeri oku.'}
+function all(){$('note').value=S.note;hygm(HG);thc();ybas(0);gzc();krc();rpN();rNew();open.clear();quiz();pumpDraw()}
+const SR={hy:()=>hytut(+$('hy').value),hg:()=>hygm(+$('hg').value),ga:()=>gzc(),gk:()=>gzc(),kk:()=>krc(),kt:()=>krc()};
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(SR[i]){SR[i]();return}
+ if(i==='note')S.note=t.value;
+ else if(t.dataset.o){S.o[t.dataset.o]={...oq(t.dataset.o),t:t.value}}
+ else if(t.dataset.oc){const k=t.dataset.oc,o=oq(k);S.o[k]={...o,c:{...o.c,[t.dataset.k]:t.checked}};const p=$('oq'+k).querySelector('.pts');if(p)p.textContent=op(k)+'/2 puan';score()}
+ else return;save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q){S.q[d.q]=[...tries(d.q),+d.k];$('q'+d.q).innerHTML=qhtml(+d.q);score();($('q'+d.q).querySelector('button:not(:disabled)')||$('q'+(+d.q+1))?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+ else if(d.show){S.o[d.show]={...oq(d.show),done:true};$('oq'+d.show).innerHTML=ohtml(+d.show);fillO(d.show);score()}
+ else if(d.open){open.add(+d.open);$('q'+d.open).innerHTML=qhtml(+d.open);$('q'+d.open).querySelector('.ans button').focus({preventScroll:true})}
+ else if(d.u)pick(+d.u);else if(d.hg){hygm(+d.hg);return}else if(b.id==='hy-r'){hyruz();return}else if(d.yl){ybas(+d.yl);return}else if(d.gk){$('gk').value=d.gk;gzc();return}else if(d.kr){const[k,t]=d.kr.split(',');$('kk').value=k;$('kt').value=t;krc();return}else if(d.rp){rpS(+d.rp);return}else if(b.id==='rp-h'){rpS(-1);return}else if(b.id==='rp-n'){rpN();return}
+ else if(d.tm){TC=+d.tm;if(TH[TQ[TI]][1]===TC)TP++;thc();$('tm-x').focus({preventScroll:true});return}else if(b.id==='tm-x'){TC=null;if(++TI===TH.length){TI=TP=0;TQ=[]}thc();document.querySelector('[data-tm]').focus({preventScroll:true});return}
+ else if(b.id==='rr-o'){RO=true;rCiz();$('rr-n').focus({preventScroll:true});return}else if(b.id==='rr-n'){rNew();$('rr-o').focus({preventScroll:true});return}
+ else if(b.id==='up')practice();
+ else if(b.id==='uf'){U=(U+1)%N;pumpDraw()}else if(b.id==='ub'){U=Math.max(0,U-1);pumpDraw()}
+ 
+ else if(b.id==='fin'){const s=pts().reduce((x,y)=>x+y,0),m=pts().length*2,ok=s*6>=m*5,t=new Date;S.r.hist.push({d:iso(t),s,m});S.r.lv=ok?Math.min(5,S.r.lv+1):1;t.setDate(t.getDate()+GAP[S.r.lv-1]);S.r.due=iso(t);S.r.done=true;plan()}
+ else if(b.id==='newr'){S.q={};S.o={};S.r.done=false;open.clear();quiz();$('sorular').scrollIntoView()}
+ else if(b.id==='again'){open.clear();Q.forEach((_,i)=>{if(qp(i)!==null&&qp(i)<2)delete S.q[i]});O.forEach((_,i)=>{if(op(i)!==null&&op(i)<2)S.o[i]={t:oq(i).t}});quiz()}
+ else if(b.id==='mk'){$('json').value=JSON.stringify({app:KEY,v:1,data:S});const m=x=>$('bk').textContent=x;$('json').select();navigator.clipboard?.writeText($('json').value).then(()=>m('Yedek panoya kopyalandı.'),()=>m('Yedek kutuda hazır; seçip elle kopyala.'))??m('Yedek kutuda hazır; seçip elle kopyala.')}
+ else if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,data:S})],{type:'application/json'}));a.download='hafta9-bolum3-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+ else if(b.id==='ld'){let j;try{j=JSON.parse($('json').value)}catch{}if(j?.app!==KEY||!valid(j.data)){$('bk').textContent='Bu metin bu bölümün yedeği değil. Mevcut ilerlemen değişmedi.';return}S=merge(j.data);all();$('bk').textContent='Yedek yüklendi.'}
+ else return;save()});
+
+function start(d){let v=d&&d.S;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=merge(v);all()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+/* görev: önce belge, sonra karar */
+(()=>{const DOC=["Loading computer","Stability booklet","Tank ölçü listesi","Yük ve ballast planı","Kriter çıktısı","Gemi jurnali"],DW=["Loading computer, girdiğin duruma göre hesap yapar. Aradığın orada değil.","Stability booklet sınırları ve yazılı talimatları verir. Aradığın orada değil.","Tank ölçü listesi, tankların gerçekte ne kadar dolu olduğunu gösterir. Bu soruya o cevap vermez.","Yük ve ballast planı, işin sırasını gösterir. Bu soruya o cevap vermez.","Kriter çıktısı, kalkış ve varış stabilitesini satır satır gösterir. Şimdi aradığın o değil.","Jurnal olanı kaydeder. Bu karar için oraya bakılmaz."],G=[
+["Birden yatma","Saat 02.10. Tahliye sürüyor. Gemi birkaç saniyede 7 derece sancağa yattı. Vardiyacı iskele ballast valfinin başında, senden emir bekliyor.","İlk emrin ne?",null,"",["İskele tankını aç, düzelsin","Yük, ballast ve yakıtı durdur. Valfe dokunma","Halatları vira et, gemiyi çek"],1,"Neden bilinmeden alınan su gemiyi öbür yana savurabilir. Kaptana ve terminale haber verildi, kollar ayrılıyor."],
+["Gerçek durum","İş durdu. Hesap yapacaksın. Ekrandaki tank değerleri iki saat önce girilmiş.","Tankların şu anki gerçek doluluğunu nerede bulursun?",2,"<b>Tank ölçü listesi, 02.25</b><br>No.1–5 double bottom ballast: sancak ve iskele hepsi <b>%45</b><br>Yük tankları: hepsi %50, iki taraf eşit",["Ekranı bu değerlerle yeniler, GM'i yeniden hesaplarım","İki saatlik değer yeter, zaman kaybetmem","Yalnızca sancak tanklarını girerim"],0,"Ekran, sen ne girersen ona göre hesaplar. On ballast tankı ve bütün yük tankları yarım."],
+["List mi, loll mu?","Gerçek değerler girildi.","GM'i nerede okursun?",0,"<b>Loading computer, şu anki durum</b><br>Düzeltilmiş GM: <b>−0,06 m</b><br>Sancak–iskele ağırlık farkı: 0 t",["Bu list: iskeleye 200 t alırım","GM sıfıra yakın, sorun yok, devam ederim","Bu loll: G'yi indireceğim, yüksek taraftan başlamam"],2,"Yan ağırlık yok, GM eksi. Çare gemiyi yandan dengelemek değil, G'yi indirmektir."],
+["Hangi tank önce?","Düzeltme planını yazıyorsun.","Geminin loll için yazılı talimatını nerede bulursun?",1,"<b>Stability booklet, acil durum</b><br>GM eksiyse: yarım double bottom tanklarını <b>tek tek</b>, <b>alçak taraftan</b> başlayarak doldur",["No.3 iskele (yüksek taraf), çünkü boş yer orada","No.3 sancak (alçak taraf), dolunca GM artıysa No.3 iskele","Beş çifti birden, çabuk bitsin"],1,"Gemi önce biraz daha yatacak, bunu plana yazdın. Yattığı tarafta kalacağı için savrulmayacak."],
+["Yeniden aynı hataya düşme","Gemi doğruldu, GM 0,85 m. Terminal tahliyeye dönmek istiyor.","Yatmaya yol açan sırayı nerede görürsün?",3,"<b>Yük ve ballast planı</b><br>Adım 3: bütün yük tankları birlikte<br>Adım 3: No.1–5 double bottom <b>birlikte</b>",["Aynı planla, daha yavaş devam ederim","Tankları sırayla bitiren yeni plan yapar, her aşamanın GM'ini hesaplar, kaptana onaylatırım","Ballast almadan tahliyeyi bitiririm"],1,"Hızı düşürmek GM'i değiştirmez. Aynı anda yarım kalan tank sayısını azaltmak değiştirir."],
+["Kalkış","Ertesi gün yeni yük alındı. Genç zabit \"GM 0,48, kalkabiliriz\" diyor.","Bütün sınırları nerede kontrol edersin?",4,"<b>Kriter çıktısı, kalkış</b><br>GM 0,48 m (en az 0,15)<br>Alan 0°–30°: 0,071 (en az 0,055)<br>Alan 0°–40°: 0,093 (en az 0,090)<br>Alan 30°–40°: <b>0,022</b> (en az 0,030)<br>GZ 30°: 0,21 m (en az 0,20)<br>Tepe: 26° (en az 25°)",["Beş satır uygun, biri az eksik, kalkarız","Hava iyi, yolda düzeltiriz","Kalkmayız. G'yi indiren yeni bir yükleme durumu hesaplar, bütün satırları yeniden okurum"],2,"Sınırların hepsi birlikte sağlanmalı. Biri tutmuyorsa durum uygun değildir."]],
+T={hint:'Bu değil. Kendine sor: GM artı mı, eksi mi ve bu iş gemiyi hangi tarafa götürür?',done:'Yatan gemiyi düzelttin ve kalkışını doğru değerlendirdin',end:'Önce dur, sonra teşhis et. Loll\'da alçak taraftan başla. Kalkışta GM\'e değil, bütün satırlara bak.'};
+const g$=i=>$('gk-'+i);let I=0,P=0,E=0;
+function draw(){const g=G[I],end=P===2,nd=g[3]===null;g$('n').textContent=`Karar ${I+1}/${G.length}`;g$('t').textContent=g[0];g$('s').innerHTML=`<p>${g[1]}</p>`;g$('q').textContent=P&&!nd?'Bu bilgiyle ne yaparsın?':g[2];
+ g$('d').innerHTML=P||nd?'':DOC.map((d,i)=>`<button data-gd="${i}">${d}</button>`).join('');g$('p').hidden=!P||nd;g$('p').innerHTML=g[4];
+ g$('a').innerHTML=P||nd?g[5].map((a,i)=>`<button data-ga="${i}" class="${end&&i===g[6]?'ok':''}" ${end?'disabled':''}>${a}</button>`).join(''):'';
+ g$('x').hidden=!end;g$('x').textContent=I===G.length-1?'Görevi bitir':'Devam et'}
+function start(){I=P=E=0;g$('m').textContent='';draw()}
+$('gorev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const d=b.dataset,g=G[I];
+ if(d.gd){if(+d.gd===g[3]){P=1;g$('m').textContent='Doğru belge.';draw();g$('a').querySelector('button').focus({preventScroll:true})}else{E++;g$('m').textContent=DW[d.gd]}}
+ else if(d.ga){if(+d.ga===g[6]){P=2;g$('m').textContent='Doğru karar. '+g[7];draw();g$('x').focus({preventScroll:true})}else{E++;b.className='bad';b.disabled=true;g$('m').textContent=T.hint}}
+ else if(b.id==='gk-r')start();
+ else if(b.id==='gk-x'){if(I<G.length-1){I++;P=0;g$('m').textContent='';draw();g$('t').tabIndex=-1;g$('t').focus({preventScroll:true})}
+  else{g$('n').textContent='Görev bitti';g$('t').textContent=T.done;g$('s').textContent=E?`${E} yanlış seçim yaptın. Baştan başla ve belgeyi aramadan seçmeyi dene.`:'Hiç yanlış yapmadın. Birkaç gün sonra bir daha dene.';g$('q').textContent='';g$('p').hidden=true;g$('a').innerHTML='';g$('x').hidden=true;g$('m').textContent=T.end;g$('r').focus({preventScroll:true})}}});
+start()})();
+
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+/* rota çubuğu */
+{const R=$('rail'),A=[...R.children],T=A.map(a=>document.querySelector(a.getAttribute('href')));let cur=-2,t=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=x=>R.scrollTo({left:x,behavior:calm?'auto':'smooth'});
+const edge=()=>{const m=R.scrollWidth-R.clientWidth,l=R.scrollLeft>4,r=R.scrollLeft<m-4;R.classList.toggle('fl',l);R.classList.toggle('fr',r);$('nl').disabled=!l;$('nr').disabled=!r};
+const spy=()=>{t=0;let i=T.findLastIndex(s=>s.getBoundingClientRect().top<140);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=T.length-1;
+if(i!==cur){cur=i;A.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});const a=A[Math.max(i,0)];go(a.offsetLeft-(R.clientWidth-a.offsetWidth)/2)}};
+const q=()=>{t||(t=requestAnimationFrame(spy))};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{edge();q()});R.addEventListener('scroll',edge,{passive:true});
+for(const [b,d] of [['nl',-1],['nr',1]])$(b).addEventListener('click',e=>{e.stopPropagation();go(R.scrollLeft+d*R.clientWidth*.7)});
+document.fonts?.ready.then(edge);edge();spy()}
+/* aramadan gelen adres: ilgili satırı açar, gösterir ve işaretler */
+{const git=()=>{const h=location.hash.slice(1);let e,m;
+if((m=h.match(/^adim-(\d+)$/))&&us[m[1]]){U=+m[1];PR=null;pumpDraw();e=$('ut')}
+else if(h)e=document.getElementById(h);
+if(!e||e.tagName==='SECTION')return;for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+document.querySelectorAll('.bul').forEach(x=>x.classList.remove('bul'));const k=e.closest('tr')||e;[k,k.tagName==='DT'?k.nextElementSibling:null].forEach(x=>x?.classList.add('bul'));
+const y=()=>k.scrollIntoView({block:'start'});y();let el=0;addEventListener('wheel',()=>el=1,{once:true,passive:true});addEventListener('touchmove',()=>el=1,{once:true,passive:true});document.fonts?.ready.then(()=>requestAnimationFrame(()=>el||y()));document.documentElement.dataset.ara=h};
+addEventListener('hashchange',git);git()}
+/* ana sayfa için: son konu ve görülen konular */
+{const YK='zabit.yer',N=93;let id=null,n=0;
+const oku=()=>{let y;try{y=JSON.parse(localStorage.getItem(YK))}catch{}return y&&typeof y==='object'&&y.b&&typeof y.b==='object'?y:{v:1,b:{}}};
+setInterval(()=>{if(document.hidden)return;const a=document.querySelector('#rail a.on'),c=a?a.getAttribute('href').slice(1):'';if(c!==id){id=c;n=0}n++;
+if(n!==2&&n!==5)return;const y=oku(),b=y.b[N]&&typeof y.b[N]==='object'?y.b[N]:{},g=Array.isArray(b.g)?b.g:[];
+if(n===2){if(c)b.id=c;b.t=Date.now();y.son=N}else if(c&&!g.includes(c))g.push(c);else return;
+b.g=g;y.b[N]=b;try{localStorage.setItem(YK,JSON.stringify(y))}catch{}},1000)}
+if(!window.claude&&window.top===window){$('dl').hidden=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}</script></body></html>
